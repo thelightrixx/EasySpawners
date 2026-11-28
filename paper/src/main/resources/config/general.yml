@@ -47,7 +47,8 @@ update:
   channel: Release
   auto-check-beim-start: true
   intervall-minuten: 60
-  bestaetigung-fuer-apply: true
+  # update apply benötigt immer confirm. Der bisherige Schlüssel
+  # bestaetigung-fuer-apply wird aus älteren Dateien weiter gelesen, aber nicht mehr ausgewertet.
 
 # Eine Permission easyspawners.<gruppe> aktiviert das zugehörige Bündel.
 # Besitzrechte werden dadurch nicht umgangen.

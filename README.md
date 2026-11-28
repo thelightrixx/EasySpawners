@@ -1,4 +1,4 @@
-# EasySpawners v0.3.1
+# EasySpawners v0.4.0
 
 EasySpawners macht normale Minecraft-Spawner zu einer Einnahmequelle ohne physische Mobs. Spieler bauen Naturspawner mit Behutsamkeit ab, platzieren sie an ihrem Standort und fassen gleiche Typen zu einem Stack zusammen. Der erzeugte Loot bleibt zunächst virtuell und lässt sich im Menü verkaufen oder als Item entnehmen.
 
@@ -15,6 +15,10 @@ Installiere genau eine Variante. Auch EconomySystem muss zu deiner Serverversion
 
 ## Benutzen
 
+<!-- COMMAND-QUICKSTART -->
+Mit `/easyspawners` oder `/easyspawners help [Seite]` siehst du die für deine Rechte verfügbaren Befehle. Die Verwaltung folgt `/easyspawners version`, `reload`, `diagnostics` und `update`. Ein Aufruf ohne Unterbefehl zeigt die Hilfe.
+<!-- /COMMAND-QUICKSTART -->
+
 Rechtsklick öffnet das Spawner-Menü. Gleiche Spawner-Items vergrößern den Stack; produziert wird nur bei geladenem Chunk und einem Spieler in Reichweite. Es gibt keine Offline-Nachberechnung.
 
 Mit `/easyspawners trust <Spieler>` gibst du den angesehenen Spawner frei. Mitverwalter können unter anderem verkaufen und leere Spawner abbauen. Verkaufserlöse werden zwischen ihnen und dem Besitzer aufgeteilt. [Freigaben und Auszahlungen](docs/index.html#/permissions) beschreiben die Einzelheiten.
@@ -24,6 +28,10 @@ Mit `/easyspawners list [Seite]` findest du deine gespeicherten Spawner auch in 
 Eine Übergabe beginnt mit `/easyspawners transfer Spieler` am angesehenen Spawner. Der Empfänger muss innerhalb von 60 Sekunden ebenfalls am Spawner `/easyspawners accept` eingeben. Stack, Loot und Guthaben gehen mit; alte Mitverwalter werden entfernt. `/easyspawners transfer cancel` zieht eigene offene Angebote zurück.
 
 ## Betrieb und Updates
+
+<!-- COMMAND-MIGRATION -->
+Reload, Diagnose und Updates haben eigene Rechte; easyspawners.admin und die vorhandenen Rangbündel gewähren sie weiterhin, sofern kein ausdrückliches Einzelverbot vorliegt. update apply braucht immer confirm. Der bisherige Schalter update.bestaetigung-fuer-apply kann die Bestätigung nicht mehr abschalten.
+<!-- /COMMAND-MIGRATION -->
 
 Mit `/easyspawners update check` prüfst du auf Updates; `status` zeigt den Stand. `/easyspawners update apply confirm` legt die geprüfte JAR der laufenden Plattformvariante für den nächsten normalen Serverstart in Papers Update-Ordner. Die Einstellungen stehen in `update` in `config/general.yml`.
 
@@ -43,7 +51,7 @@ Direkt zu [Installation](docs/index.html#/installation), [Schnellstart](docs/ind
 
 ## Download und eigener Build
 
-Im [Release v0.3.1](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.3.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.4.0](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.4.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 <!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.

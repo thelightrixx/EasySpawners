@@ -41,6 +41,7 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             if (action.equals("version")) {
+                if (args.length != 1) { usage(sender, "/easyspawners version"); return true; }
                 if (!plugin.hasPermission(sender, "easyspawners.version")) {
                     plugin.messages().send(sender, "no-permission");
                     return true;
@@ -70,26 +71,28 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                                     "diagnostics",
                                     "update")
                             .contains(action);
-            if (!plugin.hasPermission(sender, admin ? "easyspawners.admin" : "easyspawners.use")) {
+            String permission = List.of("reload", "diagnostics", "update").contains(action)
+                    ? "easyspawners." + action : admin ? "easyspawners.admin" : "easyspawners.use";
+            if (!plugin.hasPermission(sender, permission)) {
                 plugin.messages().send(sender, "no-permission");
                 return true;
             }
             if (action.equals("reload")) {
+                if (args.length != 1) { usage(sender, "/easyspawners reload"); return true; }
                 plugin.reloadSettings(sender);
                 return true;
             }
             if (action.equals("update")) {
-                String operation = args.length > 1 ? args[1] : "status";
-                if (operation.equals("check")) plugin.checkUpdate(sender);
-                else if (operation.equals("status"))
+                String operation = args.length > 1 ? args[1].toLowerCase(java.util.Locale.ROOT) : "status";
+                if (operation.equals("check") && args.length == 2) plugin.checkUpdate(sender);
+                else if (operation.equals("status") && args.length <= 2)
                     plugin.messages()
                             .send(
                                     sender,
                                     "update-status",
                                     Map.of("status", plugin.updates().status().text()));
                 else if (operation.equals("apply")) {
-                    if (plugin.settings().update().confirmation()
-                            && (args.length != 3 || !args[2].equals("confirm")))
+                    if (args.length != 3 || !args[2].equalsIgnoreCase("confirm"))
                         plugin.messages().send(sender, "update-confirm");
                     else plugin.stageUpdate(sender);
                 } else usage(sender, "/easyspawners update check|status|apply confirm");
@@ -118,6 +121,7 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                 case "transfer", "accept" -> handover(sender, action, args, manager);
                 case "stats" -> plugin.messages().send(sender, "stats", manager.stats());
                 case "diagnostics" -> {
+                    if (args.length != 1) { usage(sender, "/easyspawners diagnostics"); break; }
                     plugin.messages().send(sender, "stats", manager.stats());
                     plugin.messages()
                             .send(

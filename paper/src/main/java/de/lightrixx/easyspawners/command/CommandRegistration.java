@@ -4,6 +4,7 @@ import de.lightrixx.easyspawners.EasySpawnersPlugin;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabExecutor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ public final class CommandRegistration implements AutoCloseable {
     private final EasySpawnersPlugin plugin;
     private final List<Command> registered = new ArrayList<>();
 
-    public CommandRegistration(EasySpawnersPlugin plugin, SpawnerCommand executor) {
+    public CommandRegistration(EasySpawnersPlugin plugin, TabExecutor executor) {
         this.plugin = plugin;
         for (String action : List.of("root", "version", "reload", "diagnostics", "update")) {
             for (String alias : plugin.settings().commands().getStringList("aliases." + action)) {

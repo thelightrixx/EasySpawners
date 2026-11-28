@@ -24,6 +24,8 @@ import java.time.Duration;
 import java.util.Objects;
 
 public final class EasySpawnersPlugin extends JavaPlugin {
+    private de.lightrixx.easyspawners.command.FamilienBefehle familienBefehle;
+    private long updateGeneration;
     private volatile Settings settings;
     private volatile MysqlStore store;
     private IoQueue io;
@@ -62,7 +64,9 @@ public final class EasySpawnersPlugin extends JavaPlugin {
             var root = Objects.requireNonNull(getCommand("easyspawners"));
             root.setExecutor(command);
             root.setTabCompleter(command);
-            aliases = new CommandRegistration(this, command);
+            familienBefehle = de.lightrixx.easyspawners.command.FamilienBefehle.registrieren(this,
+                    (sender, key, werte) -> messages.send(sender, key, werte), this::hasPermission);
+            aliases = new CommandRegistration(this, familienBefehle);
             if (settings.update().checkOnStart() && !settings.update().repository().isEmpty())
                 checkUpdate(null);
             Bukkit.getScheduler()
@@ -168,9 +172,11 @@ public final class EasySpawnersPlugin extends JavaPlugin {
                                                 return;
                                             }
                                             menus.close();
+                                            updateGeneration++;
+                                            updates.invalidate();
                                             settings = next;
                                             aliases.close();
-                                            aliases = new CommandRegistration(this, command);
+                                            aliases = new CommandRegistration(this, familienBefehle);
                                             if (manager != null)
                                                 for (var world : Bukkit.getWorlds())
                                                     for (var chunk : world.getLoadedChunks())
@@ -185,7 +191,9 @@ public final class EasySpawnersPlugin extends JavaPlugin {
 
     public boolean hasPermission(CommandSender sender, String permission) {
         if (sender.isPermissionSet(permission) && !sender.hasPermission(permission)) return false;
-        return RangBuendel.erlaubt(permission, settings.ranks(), sender::hasPermission);
+        return RangBuendel.erlaubt(permission, settings.ranks(), sender::hasPermission)
+                || (java.util.List.of("easyspawners.reload", "easyspawners.diagnostics", "easyspawners.update").contains(permission)
+                    && RangBuendel.erlaubt("easyspawners.admin", settings.ranks(), sender::hasPermission));
     }
 
     public String version() {
@@ -203,11 +211,13 @@ public final class EasySpawnersPlugin extends JavaPlugin {
     }
 
     public void checkUpdate(CommandSender sender) {
+        long stand = updateGeneration;
         updates.check(settings.update())
                 .whenComplete(
                         (status, failure) ->
                                 main(
                                         () -> {
+                                            if (stand != updateGeneration) return;
                                             if (failure != null) {
                                                 failure("Update-Prüfung fehlgeschlagen", failure);
                                                 if (sender != null)
@@ -228,6 +238,7 @@ public final class EasySpawnersPlugin extends JavaPlugin {
     }
 
     public void stageUpdate(CommandSender sender) {
+        long stand = updateGeneration;
         if (getServer().getUpdateFolder() == null || getServer().getUpdateFolder().isBlank()) {
             messages.send(sender, "update-status", java.util.Map.of("status", "Papers Update-Ordner ist deaktiviert. Bitte in bukkit.yml einen eigenen Update-Ordner einrichten."));
             return;
@@ -240,6 +251,7 @@ public final class EasySpawnersPlugin extends JavaPlugin {
                         (status, failure) ->
                                 main(
                                         () -> {
+                                            if (stand != updateGeneration) return;
                                             if (failure != null) {
                                                 failure(
                                                         "Update-Datei wurde nicht vorbereitet",

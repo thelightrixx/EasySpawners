@@ -44,6 +44,28 @@ public final class UpdateService implements AutoCloseable {
     private final Transport transport;
     private final ThreadPoolExecutor executor;
     private volatile Status status = new Status("noch nicht geprüft", null, 0);
+    private long generation;
+    private boolean closed;
+
+    /** Verwirft Ergebnisse und Downloads aus dem bisherigen Konfigurationsstand. */
+    public synchronized void invalidate() {
+        generation++;
+        status = new Status("noch nicht geprüft", null, 0);
+    }
+
+    private synchronized long generation() {
+        return generation;
+    }
+
+    private void requireCurrent(long expected) throws IOException {
+        if (closed || generation != expected) throw new IOException("Die Update-Einstellungen wurden während des Abrufs geändert.");
+    }
+
+    private synchronized Status publish(long expected, Status result) throws IOException {
+        requireCurrent(expected);
+        status = result;
+        return result;
+    }
 
     public UpdateService(String version) {
         this(version, http());
@@ -81,7 +103,8 @@ public final class UpdateService implements AutoCloseable {
     }
 
     public CompletableFuture<Status> check(UpdateKonfiguration config) {
-        return submit(() -> checkNow(config));
+        long expected = generation();
+        return submit(expected, () -> checkNow(config, expected));
     }
 
     public CompletableFuture<Status> stage(
@@ -91,9 +114,10 @@ public final class UpdateService implements AutoCloseable {
 
     public CompletableFuture<Status> stage(
             UpdateKonfiguration config, Path updateFolder, String installedFilename, Path original) {
-        return submit(
+        long expectedGeneration = generation();
+        return submit(expectedGeneration,
                 () -> {
-                    Status checked = checkNow(config);
+                    Status checked = checkNow(config, expectedGeneration);
                     Candidate candidate = checked.candidate();
                     if (candidate == null || candidate.version().compareTo(current) <= 0) {
                         return checked;
@@ -137,39 +161,33 @@ public final class UpdateService implements AutoCloseable {
                     Path temp = Files.createTempFile(folder, "EasySpawners-", ".tmp");
                     try {
                         Files.write(temp, jar);
-                        try {
-                            Files.move(
-                                    temp,
-                                    target,
-                                    StandardCopyOption.ATOMIC_MOVE,
-                                    StandardCopyOption.REPLACE_EXISTING);
-                        } catch (java.nio.file.AtomicMoveNotSupportedException failure) {
-                            org.slf4j.LoggerFactory.getLogger(UpdateService.class)
-                                    .warn(
-                                            "Atomarer Update-Dateiersatz nicht unterstützt; verwende Dateiersatz.");
-                            Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+                        synchronized (this) {
+                            requireCurrent(expectedGeneration);
+                            try {
+                                Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                            } catch (java.nio.file.AtomicMoveNotSupportedException failure) {
+                                org.slf4j.LoggerFactory.getLogger(UpdateService.class)
+                                        .warn("Atomarer Update-Dateiersatz nicht unterstützt; verwende Dateiersatz.");
+                                Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
+                            }
+                            status = new Status(candidate.version().voll()
+                                    + " geprüft und für den nächsten normalen Neustart vorbereitet",
+                                    candidate, System.currentTimeMillis());
+                            return status;
                         }
                     } finally {
                         Files.deleteIfExists(temp);
                     }
-                    status =
-                            new Status(
-                                    candidate.version().voll()
-                                            + " geprüft und für den nächsten normalen Neustart vorbereitet",
-                                    candidate,
-                                    System.currentTimeMillis());
-                    return status;
                 });
     }
 
-    private Status checkNow(UpdateKonfiguration config) throws Exception {
+    private Status checkNow(UpdateKonfiguration config, long expected) throws Exception {
         if (config.repository().isEmpty()) {
-            status =
+            return publish(expected,
                     new Status(
                             "GitHub-Repository ist nicht eingerichtet",
                             null,
-                            System.currentTimeMillis());
-            return status;
+                            System.currentTimeMillis()));
         }
         URI api =
                 URI.create(
@@ -205,14 +223,13 @@ public final class UpdateService implements AutoCloseable {
             }
         }
         boolean available = newest != null && newest.version().compareTo(current) > 0;
-        status =
+        return publish(expected,
                 new Status(
                         available
                                 ? "neue Version verfügbar: " + newest.version().voll()
                                 : "kein neuerer vollständiger Release gefunden",
                         available ? newest : null,
-                        System.currentTimeMillis());
-        return status;
+                        System.currentTimeMillis()));
     }
 
     private static boolean accepts(String channel, PluginVersion version) {
@@ -268,7 +285,7 @@ public final class UpdateService implements AutoCloseable {
         throw new IOException("Update enthält keine plugin.yml.");
     }
 
-    private <T> CompletableFuture<T> submit(java.util.concurrent.Callable<T> job) {
+    private <T> CompletableFuture<T> submit(long expected, java.util.concurrent.Callable<T> job) {
         var future = new CompletableFuture<T>();
         try {
             executor.execute(
@@ -276,11 +293,13 @@ public final class UpdateService implements AutoCloseable {
                         try {
                             future.complete(job.call());
                         } catch (Exception failure) {
-                            status =
+                            synchronized (this) {
+                                if (!closed && generation == expected) status =
                                     new Status(
                                             "Vorgang fehlgeschlagen; siehe Serverlog",
                                             null,
                                             System.currentTimeMillis());
+                            }
                             future.completeExceptionally(failure);
                         }
                     });
@@ -316,7 +335,9 @@ public final class UpdateService implements AutoCloseable {
     }
 
     @Override
-    public void close() {
+    public synchronized void close() {
+        closed = true;
+        generation++;
         executor.shutdown();
     }
 }

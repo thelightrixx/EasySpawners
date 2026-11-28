@@ -17,6 +17,8 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.Map;
 import java.util.concurrent.CompletionException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -24,6 +26,28 @@ class UpdateServiceTest {
     private static final String REPOSITORY = "example/EasySpawners";
     private static final String BASE = "https://github.com/" + REPOSITORY + "/releases/download/";
     @TempDir Path folder;
+
+    @Test
+    void reloadDuringDownloadPreservesExistingStagedJarAndClearsOldStatus() throws Exception {
+        byte[] jar = jar("v0.1.1-alpha");
+        var downloading = new CountDownLatch(1);
+        var resume = new CountDownLatch(1);
+        Files.writeString(folder.resolve("MeinPlugin.jar"), "vorher");
+        try (var service = new UpdateService("v0.1.0-alpha", (uri, limit) -> {
+            if (uri.getPath().contains("/repos/")) return ("[" + release("v0.1.1-alpha", true) + "]").getBytes(StandardCharsets.UTF_8);
+            if (uri.getPath().endsWith("SHA256SUMS.txt")) return (checksum(jar) + "  EasySpawners-v0.1.1-alpha-paper.jar\n").getBytes(StandardCharsets.UTF_8);
+            downloading.countDown(); assertTrue(resume.await(5, TimeUnit.SECONDS));
+            return jar;
+        })) {
+            var result = service.stage(config("Alpha"), folder, "MeinPlugin.jar");
+            assertTrue(downloading.await(5, TimeUnit.SECONDS));
+            try { service.invalidate(); } finally { resume.countDown(); }
+            assertThrows(CompletionException.class, result::join);
+            assertEquals("vorher", Files.readString(folder.resolve("MeinPlugin.jar")));
+            assertNull(service.status().candidate());
+            assertEquals("noch nicht geprüft", service.status().text());
+        }
+    }
 
     private static UpdateKonfiguration config(String channel) {
         return new UpdateKonfiguration(REPOSITORY, channel, true, 60, true);

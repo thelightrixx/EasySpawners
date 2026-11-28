@@ -562,7 +562,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#99620a"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 9 5v10l-9 4-9-4V10l9-5ZM5 10l9 4 9-4M14 14v10M9 8v14M19 8v14M5 15l9 4 9-4"/><path d="m14 9-2 3 2 2 2-2-2-3Z" fill="white" stroke="none"/></g></svg>EasySpawners <small>Handbuch</small></button>
-  <span class="ver">v0.3.1</span>
+  <span class="ver">v0.4.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -635,13 +635,13 @@ details>div{padding:14px 18px 2px}
 <!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.3.1-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.3.1-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.4.0-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.4.0-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
 <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
 <div class="tbl"><table>
   <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
   <tbody>
-    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.3.1-paper-1.21.jar"><code>EasySpawners-v0.3.1-paper-1.21.jar</code></a></td></tr>
-    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.3.1-paper.jar"><code>EasySpawners-v0.3.1-paper.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.4.0-paper-1.21.jar"><code>EasySpawners-v0.4.0-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.4.0-paper.jar"><code>EasySpawners-v0.4.0-paper.jar</code></a></td></tr>
   </tbody>
 </table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
 <h2 data-anchor="einrichtung">Einrichtung</h2><ol><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
@@ -658,15 +658,15 @@ details>div{padding:14px 18px 2px}
 <h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
 <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
 <p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.3.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.4.0-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
 <h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.3.1-paper.jar
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.4.0-paper.jar
 Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
 <h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum EasySpawners-v0.3.1-paper.jar
+<pre data-lang="shell">sha256sum EasySpawners-v0.4.0-paper.jar
 cat SHA256SUMS.txt</pre>
 <h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 EasySpawners-v0.3.1-paper.jar
+<pre data-lang="shell">shasum -a 256 EasySpawners-v0.4.0-paper.jar
 cat SHA256SUMS.txt</pre>
 <p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 </section>
@@ -735,7 +735,27 @@ cat SHA256SUMS.txt</pre>
 </table></div>
 <p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
 <!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p><p class="lead">Hauptbefehl: /easyspawners. Zusätzliche Kurzformen stehen in commands.yml.</p>
-<div id="commandIndex"><div class="tbl"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Berechtigung</th></tr></thead><tbody><tr><td><code>help</code></td><td>Hilfe und Bedienung.</td><td>öffentlich</td></tr><tr><td><code>version</code></td><td>Plugin-, Common-, Paper- und Java-Version.</td><td>easyspawners.version</td></tr><tr><td><code>info</code></td><td>Angesehener Spawner, max. 6 Blöcke.</td><td>easyspawners.use + Zugriff</td></tr><tr><td><code>trust|untrust Spieler|UUID</code></td><td>Freigaben verwalten.</td><td>easyspawners.use + Besitzer</td></tr><tr><td><code>give Spieler Typ [Anzahl]</code></td><td>Markierte Items für Tests und Administration.</td><td>easyspawners.admin</td></tr><tr><td><code>reload</code></td><td>Konfiguration prüfen und laden.</td><td>easyspawners.admin</td></tr><tr><td><code>stats</code></td><td>Aktive/geladene Spawner und offene Vorgänge.</td><td>easyspawners.admin</td></tr><tr><td><code>diagnostics</code></td><td>Status, Versionen und Instanz.</td><td>easyspawners.admin</td></tr><tr><td><code>transactions</code></td><td>Offene Verkäufe und Item-Übergaben.</td><td>easyspawners.admin</td></tr><tr><td><code>resolve ID accept|rollback confirm</code></td><td>Manuell geprüften Item-Vorgang abschließen.</td><td>easyspawners.admin</td></tr><tr><td><code>update check|status|apply confirm</code></td><td>Releases prüfen und vorbereiten.</td><td>easyspawners.admin</td></tr><tr><td><code>list [Seite]</code></td><td>Eigene gespeicherte Spawner, zwölf pro Seite; auch ungeladene Chunks.</td><td><code>easyspawners.use</code></td></tr><tr><td><code>list Spieler|UUID [Seite]</code></td><td>Gespeicherte Spawner eines anderen Besitzers lesen.</td><td><code>easyspawners.admin</code></td></tr><tr><td><code>transfer Spieler|cancel</code></td><td>Übergabe anbieten oder eigene Angebote zurückziehen.</td><td>use + tatsächlicher Besitzer</td></tr><tr><td><code>accept</code></td><td>Offenes Angebot am Spawner annehmen.</td><td><code>easyspawners.use</code></td></tr></tbody></table></div></div><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
+<!-- COMMAND-STANDARD -->
+<p><code>/easyspawners</code> und <code>/easyspawners help [Seite]</code> zeigen die für deine Rechte verfügbaren Befehle, zehn pro Seite. TAB bietet nur erlaubte Befehle und passende Argumente an. Ein Aufruf ohne Unterbefehl führt keine Spielaktion aus.</p>
+<p>Verwaltung: <code>/easyspawners version</code>, <code>/easyspawners reload</code>, <code>/easyspawners diagnostics</code> und <code>/easyspawners update</code>. Der Reload prüft auch die Update-Einstellungen. Ein Download braucht <code>update apply confirm</code>; übernommen wird die JAR beim nächsten normalen Serverstart.</p>
+<div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th><th scope="col">Ausführung</th></tr></thead><tbody>
+<tr><td><code>/easyspawners help [Seite]</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>easyspawners.help</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners version</code></td><td>Installierte Plugin-Version anzeigen.</td><td><code>easyspawners.version</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners info</code></td><td>Den anvisierten Money-Spawner prüfen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners trust &lt;Spieler&gt;</code></td><td>Einen Spieler am anvisierten Spawner freigeben.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners untrust &lt;Spieler&gt;</code></td><td>Eine Spawner-Freigabe entfernen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners list [Spieler|UUID] [Seite]</code></td><td>Eigene Spawner auflisten; fremde Bestände brauchen Adminrechte.</td><td><code>easyspawners.use</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners transfer &lt;Spieler|cancel&gt;</code></td><td>Den anvisierten Spawner übertragen oder das Angebot zurückziehen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners accept</code></td><td>Ein angebotenes Spawner-Eigentum übernehmen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners give &lt;Spieler&gt; &lt;Typ&gt; [Anzahl]</code></td><td>Money-Spawner an einen Online-Spieler ausgeben.</td><td><code>easyspawners.admin</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners stats</code></td><td>Spawnerbestand und Produktionsaufträge anzeigen.</td><td><code>easyspawners.admin</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners transactions</code></td><td>Offene Wirtschaftstransaktionen prüfen.</td><td><code>easyspawners.admin</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners resolve &lt;ID&gt; &lt;accept|rollback&gt; confirm</code></td><td>Eine zuvor extern geklärte Transaktion abschließen.</td><td><code>easyspawners.admin</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners reload</code></td><td>Konfiguration nach vollständiger Prüfung neu laden.</td><td><code>easyspawners.reload</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners diagnostics</code></td><td>Betriebszustand und Anbindungen prüfen.</td><td><code>easyspawners.diagnostics</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners update [status|check|apply confirm]</code></td><td>Updates prüfen und für den nächsten Start vorbereiten.</td><td><code>easyspawners.update</code></td><td>Spiel und Konsole</td></tr>
+</tbody></table></div>
+<!-- /COMMAND-STANDARD --><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
 <h2 data-anchor="aliase">Aliase</h2><p>Standard: <code>/espawners</code>, <code>/es</code>, <code>/es-version</code>, <code>/es-reload</code>, <code>/es-diagnostics</code>, <code>/es-update</code> sowie längere Varianten. Bereits belegte Aliase werden mit Loghinweis übersprungen. <code>/es-update check</code> entspricht <code>/easyspawners update check</code>.</p>
 <h2 data-anchor="freigabe-eingaben">Freigabe-Eingaben</h2><p>Spielernamen müssen online oder im Servercache bekannt sein. Verwende für andere Spieler eine UUID. Es gibt keine blockierende externe Namensabfrage.</p>
 </section>
@@ -748,7 +768,19 @@ cat SHA256SUMS.txt</pre>
 </section>
 
 <section class="page" data-id="rechte" data-aliases="permissions" data-group="Konfiguration und Rechte" data-title="Berechtigungen"><h1>Berechtigungen</h1><p class="lead">Ein Serverrecht erlaubt einen Befehl. Ob du einen bestimmten Spawner verwalten darfst, hängt zusätzlich von Besitz oder Freigabe ab.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Berechtigung</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr></thead><tbody><tr><td>easyspawners.use</td><td>alle Spieler</td><td>Platzieren und Bedienung.</td></tr><tr><td>easyspawners.mine</td><td>alle Spieler</td><td>Abbau mit passendem Werkzeug.</td></tr><tr><td>easyspawners.version</td><td>alle Spieler</td><td>Versionsinformationen.</td></tr><tr><td>easyspawners.admin</td><td>Operatoren</td><td>Verwaltung, Diagnose und Updates.</td></tr></tbody></table></div>
+<!-- PERMISSION-STANDARD -->
+<p><code>true</code> ist standardmäßig erlaubt, <code>op</code> gilt für Operatoren. Rechte mit <code>false</code> müssen ausdrücklich vergeben werden. Administrative Bündel enthalten keine Schutzumgehung.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th><th scope="col">Enthaltene Rechte</th></tr></thead><tbody>
+<tr><td><code>easyspawners.help</code></td><td><code>true</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td>–</td></tr>
+<tr><td><code>easyspawners.reload</code></td><td><code>op</code></td><td>Konfiguration nach vollständiger Prüfung neu laden.</td><td>–</td></tr>
+<tr><td><code>easyspawners.diagnostics</code></td><td><code>op</code></td><td>Betriebszustand prüfen.</td><td>–</td></tr>
+<tr><td><code>easyspawners.update</code></td><td><code>op</code></td><td>Updates prüfen und bestätigt für den nächsten Start vorbereiten.</td><td>–</td></tr>
+<tr><td><code>easyspawners.use</code></td><td><code>true</code></td><td></td><td>–</td></tr>
+<tr><td><code>easyspawners.mine</code></td><td><code>true</code></td><td></td><td>–</td></tr>
+<tr><td><code>easyspawners.admin</code></td><td><code>op</code></td><td></td><td><details><summary>7 Rechte</summary><p><code>easyspawners.mine</code>, <code>easyspawners.use</code>, <code>easyspawners.update</code>, <code>easyspawners.diagnostics</code>, <code>easyspawners.reload</code>, <code>easyspawners.version</code>, <code>easyspawners.help</code></p></details></td></tr>
+<tr><td><code>easyspawners.version</code></td><td><code>true</code></td><td></td><td>–</td></tr>
+</tbody></table></div>
+<!-- /PERMISSION-STANDARD -->
 <h2 data-anchor="buendel">Bündel</h2><p>Ein Spieler mit <code>easyspawners.team</code> erhält die Einträge des Bündels <code>team</code>. <code>.*</code> gilt für passende Unterknoten. Ausdrückliche Verweigerung der abgefragten Permission geht vor.</p><pre data-lang="yaml" data-file="general.yml (Beispiel)">rang-buendel:
   team:
     - easyspawners.use
@@ -808,7 +840,8 @@ update:
   channel: Release
   auto-check-beim-start: true
   intervall-minuten: 60
-  bestaetigung-fuer-apply: true
+  # update apply benötigt immer confirm. Der bisherige Schlüssel
+  # bestaetigung-fuer-apply wird aus älteren Dateien weiter gelesen, aber nicht mehr ausgewertet.
 
 # Eine Permission easyspawners.&lt;gruppe&gt; aktiviert das zugehörige Bündel.
 # Besitzrechte werden dadurch nicht umgangen.
@@ -937,7 +970,32 @@ help:
   - &#x27;&lt;gray&gt;Admin: give Spieler Typ [Anzahl], reload, stats, transactions&#x27;
   - &#x27;&lt;gray&gt;Projekt: version, diagnostics, update check|status|apply confirm&#x27;
   - &#x27;&lt;gray&gt;Admin nach manueller Prüfung: resolve ID accept|rollback confirm&#x27;
-help-ownership: &#x27;&lt;yellow&gt;/easyspawners list [Seite]&lt;/yellow&gt; · &lt;yellow&gt;transfer Spieler|cancel&lt;/yellow&gt; · &lt;yellow&gt;accept&lt;/yellow&gt; · Admin: &lt;yellow&gt;list Spieler|UUID [Seite]&lt;/yellow&gt;&#x27;</pre>
+help-ownership: &#x27;&lt;yellow&gt;/easyspawners list [Seite]&lt;/yellow&gt; · &lt;yellow&gt;transfer Spieler|cancel&lt;/yellow&gt; · &lt;yellow&gt;accept&lt;/yellow&gt; · Admin: &lt;yellow&gt;list Spieler|UUID [Seite]&lt;/yellow&gt;&#x27;
+
+# Gemeinsame Befehlsoberfläche
+standard-kopf: &#x27;&lt;white&gt;&lt;befehl&gt;&lt;/white&gt; &lt;gray&gt;· Befehle · Seite &lt;seite&gt;/&lt;seiten&gt;&lt;/gray&gt;&#x27;
+standard-fuss: &#x27;&lt;gray&gt;Weitere Seiten: &lt;white&gt;&lt;befehl&gt; [Seite]&lt;/white&gt; · &lt;seiten&gt; Seite(n). Details und Argumente per TAB.&lt;/gray&gt;&#x27;
+standard-leer: &#x27;&lt;gray&gt;Für deine Rechte sind keine Befehle verfügbar.&lt;/gray&gt;&#x27;
+standard-syntax: &#x27;&lt;yellow&gt;Verwendung: &lt;befehl&gt;&lt;/yellow&gt;&#x27;
+standard-seite: &#x27;&lt;yellow&gt;Gültige Seiten: 1–&lt;seiten&gt;. Verwendung: &lt;befehl&gt;&lt;/yellow&gt;&#x27;
+standard-unbekannt: &#x27;&lt;red&gt;Unbekannter Unterbefehl: &lt;eingabe&gt;.&lt;/red&gt; &lt;gray&gt;Hilfe: &lt;befehl&gt;&lt;/gray&gt;&#x27;
+standard-kein-recht: &#x27;&lt;red&gt;Dafür fehlt dir die Berechtigung.&lt;/red&gt;&#x27;
+standard-nur-spieler: &#x27;&lt;red&gt;Diesen Befehl kannst du nur im Spiel ausführen.&lt;/red&gt;&#x27;
+standard-help: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Erlaubte Befehle und ihre Verwendung anzeigen.&lt;/gray&gt;&#x27;
+standard-version: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Installierte Plugin-Version anzeigen.&lt;/gray&gt;&#x27;
+standard-info: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Den anvisierten Money-Spawner prüfen.&lt;/gray&gt;&#x27;
+standard-trust: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Einen Spieler am anvisierten Spawner freigeben.&lt;/gray&gt;&#x27;
+standard-untrust: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eine Spawner-Freigabe entfernen.&lt;/gray&gt;&#x27;
+standard-list: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eigene Spawner auflisten; fremde Bestände brauchen Adminrechte.&lt;/gray&gt;&#x27;
+standard-transfer: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Den anvisierten Spawner übertragen oder das Angebot zurückziehen.&lt;/gray&gt;&#x27;
+standard-accept: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Ein angebotenes Spawner-Eigentum übernehmen.&lt;/gray&gt;&#x27;
+standard-give: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Money-Spawner an einen Online-Spieler ausgeben.&lt;/gray&gt;&#x27;
+standard-stats: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Spawnerbestand und Produktionsaufträge anzeigen.&lt;/gray&gt;&#x27;
+standard-transactions: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Offene Wirtschaftstransaktionen prüfen.&lt;/gray&gt;&#x27;
+standard-resolve: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eine zuvor extern geklärte Transaktion abschließen.&lt;/gray&gt;&#x27;
+standard-reload: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Konfiguration nach vollständiger Prüfung neu laden.&lt;/gray&gt;&#x27;
+standard-diagnostics: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Betriebszustand und Anbindungen prüfen.&lt;/gray&gt;&#x27;
+standard-update: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Updates prüfen und für den nächsten Start vorbereiten.&lt;/gray&gt;&#x27;</pre>
 </section>
 
 <section class="page" data-id="gui-konfiguration" data-group="Konfiguration und Rechte" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du den Inventartitel, Item-Materialien und die Plätze der sechs Bedienknöpfe. Chatnachrichten stehen in einer eigenen Datei.</p>
@@ -983,7 +1041,19 @@ aliases:
 <h2 data-anchor="besitzerindex">Datenbankindex beim Update</h2><p>Beim Start wird der Index <code>es_owner</code> für Instanz, Besitzer und Spawner-ID ergänzt. Der Datenbanknutzer braucht dafür die entsprechenden Indexrechte. Die Spawnerdaten und ihre Transaktionskennungen bleiben erhalten. Die Übersicht selbst arbeitet asynchron, mit begrenzten Seiten und Zeitlimit, ohne Weltzugriffe auf dem Datenbankthread.</p>
 </section>
 
-<section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1>
+<h2>v0.4.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time></p>
+<ul>
+<li>Gemeinsame Befehlsbedienung mit help [Seite], version, reload, diagnostics und update. Ein leerer Aufruf zeigt die Hilfe.</li>
+<li>Hilfe und TAB berücksichtigen Rechte und Spielerpflicht. Syntax und Argumentzahl werden vor der Ausführung geprüft; Update-Downloads brauchen apply confirm.</li>
+<li>Der normale Reload prüft auch die Update-Konfiguration. Ungültige Dateien werden nicht teilweise aktiviert; veraltete Update-Antworten nach einem Reload werden verworfen.</li>
+<li>Befehlsübersicht und README-Einstieg werden aus dem geprüften Katalog gepflegt. Gemeinsame Quellen und Regressionstests verhindern Abweichungen zwischen Plugins und Plattformvarianten.</li>
+</ul>
+<h3>Update-Hinweise</h3>
+<p>Reload, Diagnose und Updates haben eigene Rechte; easyspawners.admin und die vorhandenen Rangbündel gewähren sie weiterhin, sofern kein ausdrückliches Einzelverbot vorliegt. update apply braucht immer confirm. Der bisherige Schalter update.bestaetigung-fuer-apply kann die Bestätigung nicht mehr abschalten.</p>
+<p>Vor dem Update Datenordner sichern und genau die bisher verwendete Plattformvariante ersetzen. Neue Rechte: <code>easyspawners.help</code>, <code>easyspawners.version</code>, <code>easyspawners.reload</code>, <code>easyspawners.diagnostics</code>, <code>easyspawners.update</code>. Hilfe und Version sind standardmäßig erlaubt, die drei Verwaltungsrechte standardmäßig OP. Das Bündel <code>easyspawners.admin</code> enthält die Verwaltungsrechte und keine Schutzumgehung.</p>
+<div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v0-3-1">v0.3.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Das Startbanner verwendet die bernsteinfarbene Handbuchfarbe.</li><li>Updates behalten die installierte Paper-Variante. Ein deaktivierter Update-Ordner oder ein Ziel im laufenden Pluginordner wird abgewiesen.</li></ul>
@@ -1047,6 +1117,8 @@ python scripts/prepare-release.py</pre>
 <p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
 <h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
 <p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
+<p>Die sieben eigenständigen Paper-Plugins verwenden <code>/plugin unterbefehl</code> mit <code>help [Seite]</code>, <code>version</code>, <code>reload</code>, <code>diagnostics</code> und <code>update</code>. PunishSystem behält seine eigenständigen Verwaltungsbefehle, weil <code>/punish</code> Strafvorlagen vorschlägt. Bypässe und Schutzumgehungen gehören nicht in die Verwaltungsbündel.</p>
+<p>Der Abschnitt <code>commands</code> in <code>scripts/project.json</code> beschreibt Namen, Syntax, Rechte, Spielerpflicht und Weiterleitungen der Paper-Plugins. Gemeinsame Java-Vorlagen liegen unter <code>scripts/templates/</code>. <code>sync-standard.py --write</code> überträgt sie und erzeugt den Befehlsindex sowie die README-Einstiege. <code>check-standard.py</code> prüft auch diese Quellen, Rechte, Hilfetexte und Übersichten. Fachlogik und Plattformanbindungen bleiben in den eigenen Modulen.</p>
 <h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
 <p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
@@ -1083,7 +1155,7 @@ python scripts/prepare-release.py</pre>
 Copyright (c) 2026 lightrixx (de.lightrixx)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
+of this software and associated documentation files (the &quot;Software&quot;), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
@@ -1092,14 +1164,13 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-</pre></div></details>
+SOFTWARE.</pre></div></details>
 <!-- SHARED:interface-license -->
 <h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
 <p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>

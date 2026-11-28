@@ -9,12 +9,24 @@ commands:
     description: Hilfe, Freigaben und Verwaltung der Money-Spawner
     usage: /easyspawners help
 permissions:
+  easyspawners.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
+  easyspawners.reload: { description: Konfiguration nach vollständiger Prüfung neu laden., default: op }
+  easyspawners.diagnostics: { description: Betriebszustand prüfen., default: op }
+  easyspawners.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   easyspawners.use:
     default: true
   easyspawners.mine:
     default: true
   easyspawners.admin:
     default: op
+    children:
+      easyspawners.mine: true
+      easyspawners.use: true
+      easyspawners.update: true
+      easyspawners.diagnostics: true
+      easyspawners.reload: true
+      easyspawners.version: true
+      easyspawners.help: true
   easyspawners.version:
     default: true
 

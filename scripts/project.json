@@ -13,5 +13,225 @@
       "module": "paper-1.21",
       "metadata": "plugin.yml"
     }
-  ]
+  ],
+  "commands": {
+    "root": "easyspawners",
+    "package": "de.lightrixx.easyspawners.command",
+    "entries": [
+      {
+        "name": "help",
+        "syntax": "help [Seite]",
+        "description": "Erlaubte Befehle und ihre Verwendung anzeigen.",
+        "permissions": [
+          "easyspawners.help"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 1,
+        "route": [
+          "help"
+        ],
+        "aliases": [
+          "hilfe"
+        ]
+      },
+      {
+        "name": "version",
+        "syntax": "version",
+        "description": "Installierte Plugin-Version anzeigen.",
+        "permissions": [
+          "easyspawners.version"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "version"
+        ]
+      },
+      {
+        "name": "info",
+        "syntax": "info",
+        "description": "Den anvisierten Money-Spawner prüfen.",
+        "permissions": [
+          "easyspawners.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "info"
+        ]
+      },
+      {
+        "name": "trust",
+        "syntax": "trust <Spieler>",
+        "description": "Einen Spieler am anvisierten Spawner freigeben.",
+        "permissions": [
+          "easyspawners.use"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "trust"
+        ]
+      },
+      {
+        "name": "untrust",
+        "syntax": "untrust <Spieler>",
+        "description": "Eine Spawner-Freigabe entfernen.",
+        "permissions": [
+          "easyspawners.use"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "untrust"
+        ]
+      },
+      {
+        "name": "list",
+        "syntax": "list [Spieler|UUID] [Seite]",
+        "description": "Eigene Spawner auflisten; fremde Bestände brauchen Adminrechte.",
+        "permissions": [
+          "easyspawners.use"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 2,
+        "route": [
+          "list"
+        ]
+      },
+      {
+        "name": "transfer",
+        "syntax": "transfer <Spieler|cancel>",
+        "description": "Den anvisierten Spawner übertragen oder das Angebot zurückziehen.",
+        "permissions": [
+          "easyspawners.use"
+        ],
+        "playerOnly": true,
+        "min": 1,
+        "max": 1,
+        "route": [
+          "transfer"
+        ]
+      },
+      {
+        "name": "accept",
+        "syntax": "accept",
+        "description": "Ein angebotenes Spawner-Eigentum übernehmen.",
+        "permissions": [
+          "easyspawners.use"
+        ],
+        "playerOnly": true,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "accept"
+        ]
+      },
+      {
+        "name": "give",
+        "syntax": "give <Spieler> <Typ> [Anzahl]",
+        "description": "Money-Spawner an einen Online-Spieler ausgeben.",
+        "permissions": [
+          "easyspawners.admin"
+        ],
+        "playerOnly": false,
+        "min": 2,
+        "max": 3,
+        "route": [
+          "give"
+        ]
+      },
+      {
+        "name": "stats",
+        "syntax": "stats",
+        "description": "Spawnerbestand und Produktionsaufträge anzeigen.",
+        "permissions": [
+          "easyspawners.admin"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "stats"
+        ]
+      },
+      {
+        "name": "transactions",
+        "syntax": "transactions",
+        "description": "Offene Wirtschaftstransaktionen prüfen.",
+        "permissions": [
+          "easyspawners.admin"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "transactions"
+        ]
+      },
+      {
+        "name": "resolve",
+        "syntax": "resolve <ID> <accept|rollback> confirm",
+        "description": "Eine zuvor extern geklärte Transaktion abschließen.",
+        "permissions": [
+          "easyspawners.admin"
+        ],
+        "playerOnly": false,
+        "min": 3,
+        "max": 3,
+        "route": [
+          "resolve"
+        ]
+      },
+      {
+        "name": "reload",
+        "syntax": "reload",
+        "description": "Konfiguration nach vollständiger Prüfung neu laden.",
+        "permissions": [
+          "easyspawners.reload"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "reload"
+        ]
+      },
+      {
+        "name": "diagnostics",
+        "syntax": "diagnostics",
+        "description": "Betriebszustand und Anbindungen prüfen.",
+        "permissions": [
+          "easyspawners.diagnostics"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 0,
+        "route": [
+          "diagnostics"
+        ]
+      },
+      {
+        "name": "update",
+        "syntax": "update [status|check|apply confirm]",
+        "description": "Updates prüfen und für den nächsten Start vorbereiten.",
+        "permissions": [
+          "easyspawners.update"
+        ],
+        "playerOnly": false,
+        "min": 0,
+        "max": 2,
+        "route": [
+          "update"
+        ]
+      }
+    ],
+    "messages": "paper/src/main/resources/config/messages.yml"
+  }
 }
