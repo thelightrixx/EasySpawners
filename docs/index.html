@@ -29,7 +29,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EasySpawners Handbuch</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2028%2028%22%3E%3Crect%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%227%22%20fill%3D%22%2399620a%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m14%205%209%205v10l-9%204-9-4V10l9-5ZM5%2010l9%204%209-4M14%2014v10M9%208v14M19%208v14M5%2015l9%204%209-4%22%2F%3E%3Cpath%20d%3D%22m14%209-2%203%202%202%202-2-2-3Z%22%20fill%3D%22white%22%20stroke%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="description" content="Virtuelle Money-Spawner mit MySQL und direkter EconomySystem-Anbindung. Deutsches Offline-Handbuch.">
+<meta name="description" content="EasySpawners lässt normale Spawner virtuellen Loot erzeugen. Du kannst ihn im Menü verkaufen oder als Item entnehmen. Auszahlungen laufen direkt über EconomySystem. Deutsches Offline-Handbuch.">
 <script>
 (function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
 </script>
@@ -324,6 +324,7 @@ details>div{padding:14px 18px 2px}
 .hero-art .bs-chat i{font-style:normal;color:#7a7a7a}
 .hero-art .bs-chat em{font-style:normal;color:#ff5555}
 .hero-art .bs-chat b{font-weight:400;color:#fff}
+.hero-art .project-emblem{display:block;width:112px;height:112px;margin:16px auto}
 @container (min-width:560px){
   .hero{grid-template-columns:minmax(0,1fr) 244px;gap:28px}
 }
@@ -581,16 +582,69 @@ details>div{padding:14px 18px 2px}
 
 <!-- =============================== START =============================== -->
 
-<section class="page" data-id="ueberblick" data-group="Start" data-title="Überblick und Wegweiser"><h1>EasySpawners Handbuch</h1><p class="lead">EasySpawners lässt normale Spawner virtuellen Loot erzeugen. Du kannst ihn im Menü verkaufen oder als Item entnehmen. Auszahlungen laufen direkt über EconomySystem.</p>
-<div class="hero"><div class="hero-copy"><h2 data-anchor="finden-platzieren-sammeln">Finden. Platzieren. Sammeln.</h2><p>Mehrere Spawner desselben Typs lassen sich in einem Block zusammenfassen und gemeinsam verwalten. Physische Mobs entstehen dabei nicht.</p><p><strong>Aktueller Stand: v0.3.1</strong> · Entwickelt von lightrixx</p></div><div class="hero-art"><svg viewBox="0 0 244 214" role="img" aria-label="Ein Stack sammelt virtuellen Loot"><rect x="29" y="15" width="164" height="164" rx="20" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="3"/><path d="M29 58h164M29 97h164M29 136h164M70 15v164M111 15v164M152 15v164" stroke="var(--line-2)" stroke-width="3"/><rect x="82" y="69" width="58" height="58" rx="12" fill="#ffffff" stroke="var(--line-2)"/><path d="M98 86h25m-25 12h19m-19 12h25M98 86v24" stroke="#171717" stroke-width="4" stroke-linecap="round"/><rect x="115" y="153" width="106" height="41" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="168" y="179" text-anchor="middle" fill="var(--text)" font-family="system-ui" font-size="17">64 × Spawner</text></svg></div></div>
-<div class="cards"><a class="card" href="#/installation"><b>Plugin einrichten</b><span>Voraussetzungen, MySQL und erster Start.</span></a><a class="card" href="#/schnellstart"><b>Als Spieler beginnen</b><span>Behutsamkeit, Stacking, GUI und Freigaben.</span></a><a class="card" href="#/konfiguration"><b>Server abstimmen</b><span>Produktion, Preise, Rechte und Gestaltung.</span></a><a class="card" href="#/betrieb"><b>Zuverlässig betreiben</b><span>Sicherung, Diagnose und Wiederherstellung.</span></a></div>
-<h2 data-anchor="funktionsumfang">Funktionsumfang</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Verhalten</th></tr></thead><tbody><tr><td>Beschaffung</td><td>Neue und vorhandene Standard-Spawner beim Chunkladen erkennen.</td></tr><tr><td>Produktion</td><td>Geladener Chunk und Spieler innerhalb von 16 Blöcken; keine Offline-Nachberechnung.</td></tr><tr><td>Skalierung</td><td>Manuelles Stacking gleicher Typen, standardmäßig bis 64.</td></tr><tr><td>Bedienung</td><td>Loot ansehen, verkaufen, ins Inventar entnehmen oder auswerfen.</td></tr><tr><td>Wirtschaft</td><td>Direkte EconomyApi und 40/60-Aufteilung bei Mitverwaltern.</td></tr><tr><td>Speicherung</td><td>MySQL, asynchrone Checkpoints, Revisionen und Übergabejournale.</td></tr></tbody></table></div>
-<h2 data-anchor="offline">Offline lesen</h2><p>Die Suche öffnest du mit <kbd>Strg K</kbd> oder <kbd>/</kbd>. Codeblöcke lassen sich kopieren, Kapitel direkt verlinken. Das Handbuch funktioniert lokal ohne Internet. Das Farbschema wechselt zwischen System, Hell und Dunkel.</p><div class="callout warn"><div><strong class="ttl">Vor dem Einsatz prüfen</strong><p>Automatisierte Tests ersetzen keinen gemeinsamen Livetest mit Paper, echtem MySQL, EconomySystem und deinen Claim-Plugins.</p></div></div>
+<section class="page" data-id="ueberblick" data-anchor-aliases="finden-platzieren-sammeln: funktionsumfang:funktionen" data-group="Start" data-title="Überblick und Wegweiser">
+<h1>EasySpawners Handbuch</h1>
+<p class="lead">EasySpawners lässt normale Spawner virtuellen Loot erzeugen. Du kannst ihn im Menü verkaufen oder als Item entnehmen. Auszahlungen laufen direkt über EconomySystem.</p>
+<div class="hero"><div class="hero-copy"><p><strong>Finden. Platzieren. Sammeln.</strong></p><p>Mehrere Spawner desselben Typs lassen sich in einem Block zusammenfassen und gemeinsam verwalten. Physische Mobs entstehen dabei nicht.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Installation starten</a><a class="hero-action" href="#/schnellstart">Erste Schritte</a></div></div><div class="hero-art"><svg viewBox="0 0 244 214" role="img" aria-label="Ein Stack sammelt virtuellen Loot"><rect x="29" y="15" width="164" height="164" rx="20" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="3"/><path d="M29 58h164M29 97h164M29 136h164M70 15v164M111 15v164M152 15v164" stroke="var(--line-2)" stroke-width="3"/><rect x="82" y="69" width="58" height="58" rx="12" fill="#ffffff" stroke="var(--line-2)"/><path d="M98 86h25m-25 12h19m-19 12h25M98 86v24" stroke="#171717" stroke-width="4" stroke-linecap="round"/><rect x="115" y="153" width="106" height="41" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="168" y="179" text-anchor="middle" fill="var(--text)" font-family="system-ui" font-size="17">64 × Spawner</text></svg></div></div>
+<p class="doc-meta">Handbuchstand: <time datetime="2026-11-28">28.11.2026</time> · v0.3.1 · Paper/Purpur</p>
+<!-- SHARED:overview-cards -->
+<h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
+<div class="cards">
+  <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Voraussetzungen, passende JARs und den ersten Start prüfen.</span></a>
+  <a class="card" href="#/schnellstart"><b>Die ersten Schritte machen</b><span>Ein Beispiel durchspielen und das Ergebnis im Spiel prüfen.</span></a>
+  <a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, Rechte, Aliase und Beispiele finden.</span></a>
+  <a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die zuständige Datei und die richtige Übernahme der Änderung finden.</span></a>
+  <a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Updates vorbereiten, Daten sichern und einen Stand wiederherstellen.</span></a>
+  <a class="card" href="#/fehlerbehebung"><b>Ein Problem lösen</b><span>Symptome eingrenzen und die passende Prüfung durchführen.</span></a>
+</div>
+<!-- /SHARED:overview-cards -->
+<!-- SHARED:navigation-help -->
+<h2 data-anchor="navigation-und-suche">Navigation und Suche</h2>
+<p>Links stehen die Themen nach Aufgaben. Öffne eine Gruppe, um ihre Kapitel zu sehen. Rechts findest du die Abschnitte der aktuellen Seite; auf schmalen Bildschirmen stehen sie unter der Einleitung. Die Menütaste öffnet dort die Navigation.</p>
+<p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, auf macOS <kbd>⌘</kbd> + <kbd>K</kbd>, oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Berechtigungen und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie. Das <code>#</code> an einer Überschrift verlinkt direkt auf den Abschnitt.</p>
+<p>Die <a href="#/befehle">Befehlsreferenz</a> und der <a href="#/changelog">Changelog</a> haben eigene Filter. Der Farbschalter in der Kopfzeile wechselt zwischen System, Hell und Dunkel.</p>
+<!-- /SHARED:navigation-help -->
+<h2 data-anchor="funktionen">Was EasySpawners kann</h2>
+<ul>
+  <li><strong>Produktion:</strong> <a href="#/produktion">Gleiche Spawner zusammenfassen und virtuellen Loot ohne physische Mobs erzeugen.</a></li>
+  <li><strong>Bedienung:</strong> <a href="#/gui">Loot im Menü verkaufen oder entnehmen und Spawner mit Mitverwaltern teilen.</a></li>
+  <li><strong>Wirtschaft:</strong> <a href="#/economy">MySQL, Instanzkennung und direkte Auszahlungen über EconomySystem einrichten.</a></li>
+</ul>
+<!-- SHARED:wayfinder -->
+<h2 data-anchor="wo-finde-ich-was">Wo finde ich was?</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Aufgabe</th><th scope="col">Einstieg</th></tr></thead>
+  <tbody>
+    <tr><td>Einrichten</td><td><a href="#/installation">Installation</a> und <a href="#/schnellstart">Schnellstart</a>.</td></tr>
+    <tr><td>Nachschlagen</td><td><a href="#/befehle">Befehlsreferenz</a>, <a href="#/rechte">Berechtigungen</a> und <a href="#/config-uebersicht">Dateien und Zuständigkeiten</a>.</td></tr>
+    <tr><td>Betreiben</td><td><a href="#/speicher">Speicherung und Sicherungen</a>, <a href="#/betrieb">Betrieb und Updates</a> und <a href="#/changelog">Changelog</a>.</td></tr>
+    <tr><td>Hilfe finden</td><td><a href="#/fehlerbehebung">Fehlerbehebung</a> und <a href="#/faq">häufige Fragen</a>.</td></tr>
+    <tr><td>Am Projekt arbeiten</td><td><a href="#/projektstandard">Entwicklung</a> und <a href="#/lizenz">Lizenzen</a>.</td></tr>
+  </tbody>
+</table></div>
+<h2 data-anchor="einstieg-nach-aufgabe">Einstieg nach Aufgabe</h2>
+<ul>
+  <li><strong>Administration:</strong> <a href="#/installation">installieren und prüfen</a> → <a href="#/rechte">Rechte vergeben</a> → <a href="#/config-uebersicht">Einstellungen pflegen</a> → <a href="#/betrieb">Updates und Sicherungen vorbereiten</a>.</li>
+  <li><strong>Benutzung:</strong> <a href="#/schnellstart">ein Beispiel durchspielen</a> → <a href="#/befehle">Befehle nachschlagen</a> → <a href="#/faq">offene Fragen klären</a>.</li>
+</ul>
+<!-- /SHARED:wayfinder -->
+<!-- SHARED:offline-help -->
+<h2 data-anchor="offline">Offline lesen und drucken</h2>
+<p>Öffne <code>docs/index.html</code> direkt im Browser. Inhalte, Suche, Schriften und interaktive Beispiele sind in der Datei enthalten und funktionieren ohne Server oder Internet. Beispiele führen keine Befehle auf deinem Server aus. Downloads, GitHub und externe Referenzen benötigen eine Verbindung.</p>
+<p>Die Druckfunktion des Browsers gibt das ganze Handbuch aus, öffnet Detailabschnitte und hebt aktive Befehls- und Changelogfilter für den Druck auf. Über den Druckdialog kannst du das Handbuch als PDF speichern. Die Filtereinstellungen werden nach dem Druck wiederhergestellt.</p>
+<!-- /SHARED:offline-help -->
 </section>
 
 <section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.3.1-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.3.1-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
-<h2 data-anchor="voraussetzungen">Voraussetzungen</h2><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
-<h2 data-anchor="einrichtung">Einrichtung</h2><ol class="steps"><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
+<h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
+  <tbody>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.3.1-paper-1.21.jar"><code>EasySpawners-v0.3.1-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.3.1-paper.jar"><code>EasySpawners-v0.3.1-paper.jar</code></a></td></tr>
+  </tbody>
+</table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
+<h2 data-anchor="einrichtung">Einrichtung</h2><ol><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
 <h2 data-anchor="verbindung">Verbindung</h2><pre data-lang="yaml" data-file="config/general.yml (Auszug)">speicher:
   typ: mysql
   mysql:
@@ -602,9 +656,22 @@ details>div{padding:14px 18px 2px}
     use-ssl: false
     pool-max: 4</pre><p>Der Datenbankbenutzer benötigt Lesen, Einfügen, Ändern, Löschen und das Anlegen der Tabellen im EasySpawners-Schema. Spätere Schemaänderungen können weitere DDL-Rechte erfordern.</p>
 <h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
+<h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.3.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.3.1-paper.jar
+Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
+<h3 data-anchor="linux">Linux</h3>
+<pre data-lang="shell">sha256sum EasySpawners-v0.3.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<h3 data-anchor="macos">macOS</h3>
+<pre data-lang="shell">shasum -a 256 EasySpawners-v0.3.1-paper.jar
+cat SHA256SUMS.txt</pre>
+<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 </section>
 
-<section class="page" data-id="schnellstart" data-group="Start" data-title="Schnellstart für Spieler"><h1>Schnellstart für Spieler</h1><p class="lead">So wird aus einem gefundenen Naturspawner deine erste Einnahmequelle.</p>
+<section class="page" data-id="schnellstart" data-group="Start" data-title="Schnellstart"><h1>Schnellstart</h1><p class="lead">So wird aus einem gefundenen Naturspawner deine erste Einnahmequelle.</p>
 <ol class="steps"><li><strong>Spawner finden</strong>Ein unplatzierter Naturspawner produziert noch nichts.</li><li><strong>Mit Behutsamkeit abbauen</strong>Nutze eine Behutsamkeits-Spitzhacke und ausreichend Inventarplatz.</li><li><strong>Am Wunschort platzieren</strong>Du wirst Besitzer. Ein Spieler in Reichweite und ein geladener Chunk aktivieren die Produktion.</li><li><strong>Rechtsklick: GUI</strong>Verkaufe den Bestand oder entnimm als Besitzer echte Items.</li><li><strong>Stack vergrößern</strong>Rechtsklick mit gleichem Spawner-Item fügt eines hinzu, schleichend den möglichen Handbestand.</li></ol>
 <h2 data-anchor="mitverwalter">Mitverwalter</h2><p>Sieh den Spawner aus höchstens sechs Blöcken Entfernung an: <code>/easyspawners trust Spielername</code>. Mit <code>untrust</code> entfernst du die Freigabe. Nur der Besitzer ändert Freigaben.</p><div class="callout"><div><strong class="ttl">Was eine Freigabe erlaubt</strong><p>Mitverwalter dürfen stacken, verkaufen und leere Spawner abbauen. Nur der Besitzer entnimmt oder verwirft physischen Loot. Vertraue deshalb nur Spielern, denen du auch den Spawner selbst anvertrauen möchtest.</p></div></div>
 <h2 data-anchor="umziehen">Umziehen</h2><p>Leere den Speicher. Normaler Abbau nimmt einen Spawner mit; schleichender Abbau den gesamten Stack. Beim Neuplatzieren wird der platzierende Spieler Besitzer.</p>
@@ -655,14 +722,33 @@ details>div{padding:14px 18px 2px}
 <h2 data-anchor="abstimmen">Abstimmen</h2><p>Miss eine aktive Farmstunde. Nimm davon 10–20 % als Ziel für 64 Spawner und teile durch 64. Beobachte die aktiven Blöcke und Geldmenge im Testbetrieb, bevor du die Rate erhöhst.</p>
 </section>
 
-<section class="page" data-id="befehle" data-group="Verwaltung" data-title="Befehle und Aliase"><h1>Befehle und Aliase</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p><p class="lead">Hauptbefehl: /easyspawners. Zusätzliche Kurzformen stehen in commands.yml.</p>
-<div id="commandIndex"><div class="tbl"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Permission</th></tr></thead><tbody><tr><td><code>help</code></td><td>Hilfe und Bedienung.</td><td>öffentlich</td></tr><tr><td><code>version</code></td><td>Plugin-, Common-, Paper- und Java-Version.</td><td>easyspawners.version</td></tr><tr><td><code>info</code></td><td>Angesehener Spawner, max. 6 Blöcke.</td><td>easyspawners.use + Zugriff</td></tr><tr><td><code>trust|untrust Spieler|UUID</code></td><td>Freigaben verwalten.</td><td>easyspawners.use + Besitzer</td></tr><tr><td><code>give Spieler Typ [Anzahl]</code></td><td>Markierte Items für Tests und Administration.</td><td>easyspawners.admin</td></tr><tr><td><code>reload</code></td><td>Konfiguration prüfen und laden.</td><td>easyspawners.admin</td></tr><tr><td><code>stats</code></td><td>Aktive/geladene Spawner und offene Vorgänge.</td><td>easyspawners.admin</td></tr><tr><td><code>diagnostics</code></td><td>Status, Versionen und Instanz.</td><td>easyspawners.admin</td></tr><tr><td><code>transactions</code></td><td>Offene Verkäufe und Item-Übergaben.</td><td>easyspawners.admin</td></tr><tr><td><code>resolve ID accept|rollback confirm</code></td><td>Manuell geprüften Item-Vorgang abschließen.</td><td>easyspawners.admin</td></tr><tr><td><code>update check|status|apply confirm</code></td><td>Releases prüfen und vorbereiten.</td><td>easyspawners.admin</td></tr><tr><td><code>list [Seite]</code></td><td>Eigene gespeicherte Spawner, zwölf pro Seite; auch ungeladene Chunks.</td><td><code>easyspawners.use</code></td></tr><tr><td><code>list Spieler|UUID [Seite]</code></td><td>Gespeicherte Spawner eines anderen Besitzers lesen.</td><td><code>easyspawners.admin</code></td></tr><tr><td><code>transfer Spieler|cancel</code></td><td>Übergabe anbieten oder eigene Angebote zurückziehen.</td><td>use + tatsächlicher Besitzer</td></tr><tr><td><code>accept</code></td><td>Offenes Angebot am Spawner annehmen.</td><td><code>easyspawners.use</code></td></tr></tbody></table></div></div><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
+<section class="page" data-id="befehle" data-group="Befehlsreferenz" data-title="Befehlsreferenz"><h1>Befehlsreferenz</h1>
+<!-- SHARED:command-syntax -->
+<h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Schreibweise</th><th scope="col">Bedeutung</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;Wert&gt;</code></td><td>Pflichtangabe. Ersetze den Platzhalter durch den passenden Wert.</td></tr>
+    <tr><td><code>[Wert]</code></td><td>Optionale Angabe. Ohne sie gilt die beim Befehl beschriebene Vorgabe.</td></tr>
+    <tr><td><code>a|b</code></td><td>Wähle eine der angegebenen Alternativen.</td></tr>
+  </tbody>
+</table></div>
+<p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
+<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p><p class="lead">Hauptbefehl: /easyspawners. Zusätzliche Kurzformen stehen in commands.yml.</p>
+<div id="commandIndex"><div class="tbl"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Berechtigung</th></tr></thead><tbody><tr><td><code>help</code></td><td>Hilfe und Bedienung.</td><td>öffentlich</td></tr><tr><td><code>version</code></td><td>Plugin-, Common-, Paper- und Java-Version.</td><td>easyspawners.version</td></tr><tr><td><code>info</code></td><td>Angesehener Spawner, max. 6 Blöcke.</td><td>easyspawners.use + Zugriff</td></tr><tr><td><code>trust|untrust Spieler|UUID</code></td><td>Freigaben verwalten.</td><td>easyspawners.use + Besitzer</td></tr><tr><td><code>give Spieler Typ [Anzahl]</code></td><td>Markierte Items für Tests und Administration.</td><td>easyspawners.admin</td></tr><tr><td><code>reload</code></td><td>Konfiguration prüfen und laden.</td><td>easyspawners.admin</td></tr><tr><td><code>stats</code></td><td>Aktive/geladene Spawner und offene Vorgänge.</td><td>easyspawners.admin</td></tr><tr><td><code>diagnostics</code></td><td>Status, Versionen und Instanz.</td><td>easyspawners.admin</td></tr><tr><td><code>transactions</code></td><td>Offene Verkäufe und Item-Übergaben.</td><td>easyspawners.admin</td></tr><tr><td><code>resolve ID accept|rollback confirm</code></td><td>Manuell geprüften Item-Vorgang abschließen.</td><td>easyspawners.admin</td></tr><tr><td><code>update check|status|apply confirm</code></td><td>Releases prüfen und vorbereiten.</td><td>easyspawners.admin</td></tr><tr><td><code>list [Seite]</code></td><td>Eigene gespeicherte Spawner, zwölf pro Seite; auch ungeladene Chunks.</td><td><code>easyspawners.use</code></td></tr><tr><td><code>list Spieler|UUID [Seite]</code></td><td>Gespeicherte Spawner eines anderen Besitzers lesen.</td><td><code>easyspawners.admin</code></td></tr><tr><td><code>transfer Spieler|cancel</code></td><td>Übergabe anbieten oder eigene Angebote zurückziehen.</td><td>use + tatsächlicher Besitzer</td></tr><tr><td><code>accept</code></td><td>Offenes Angebot am Spawner annehmen.</td><td><code>easyspawners.use</code></td></tr></tbody></table></div></div><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
 <h2 data-anchor="aliase">Aliase</h2><p>Standard: <code>/espawners</code>, <code>/es</code>, <code>/es-version</code>, <code>/es-reload</code>, <code>/es-diagnostics</code>, <code>/es-update</code> sowie längere Varianten. Bereits belegte Aliase werden mit Loghinweis übersprungen. <code>/es-update check</code> entspricht <code>/easyspawners update check</code>.</p>
 <h2 data-anchor="freigabe-eingaben">Freigabe-Eingaben</h2><p>Spielernamen müssen online oder im Servercache bekannt sein. Verwende für andere Spieler eine UUID. Es gibt keine blockierende externe Namensabfrage.</p>
 </section>
 
-<section class="page" data-id="permissions" data-group="Verwaltung" data-title="Permissions und Rang-Bündel"><h1>Permissions und Rang-Bündel</h1><p class="lead">Ein Serverrecht erlaubt einen Befehl. Ob du einen bestimmten Spawner verwalten darfst, hängt zusätzlich von Besitz oder Freigabe ab.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Permission</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr></thead><tbody><tr><td>easyspawners.use</td><td>alle Spieler</td><td>Platzieren und Bedienung.</td></tr><tr><td>easyspawners.mine</td><td>alle Spieler</td><td>Abbau mit passendem Werkzeug.</td></tr><tr><td>easyspawners.version</td><td>alle Spieler</td><td>Versionsinformationen.</td></tr><tr><td>easyspawners.admin</td><td>Operatoren</td><td>Verwaltung, Diagnose und Updates.</td></tr></tbody></table></div>
+<section class="page" data-id="config-uebersicht" data-aliases="konfiguration" data-group="Konfiguration und Rechte" data-title="Dateien und Zuständigkeiten"><h1>Dateien und Zuständigkeiten</h1><p class="lead">Die Einstellungen verteilen sich auf fünf YAML-Dateien im Ordner <code>plugins/EasySpawners/config/</code>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><a href='#/general-konfiguration'>config/general.yml</a></td><td>MySQL, Produktion, Economy, Updates, Rang-Bündel.</td></tr><tr><td><a href='#/profile'>config/spawners.yml</a></td><td>Mobtypen, Loot, Preise und Stundenraten.</td></tr><tr><td><a href='#/nachrichten'>config/messages.yml</a></td><td>MiniMessage und Prefix.</td></tr><tr><td><a href='#/gui-konfiguration'>config/gui.yml</a></td><td>Titel und Bedienknöpfe.</td></tr><tr><td><a href='#/aliase'>config/commands.yml</a></td><td>Befehlsaliase.</td></tr></tbody></table></div>
+<h2 data-anchor="ergaenzen-und-validieren">Ergänzen und validieren</h2><p>Start und Reload ergänzen fehlende Standardschlüssel. Eigene Werte, Listen und zusätzliche Schlüssel bleiben erhalten. Standardkommentare werden aktualisiert. Erst nach Prüfung von Wertebereichen, Profilen, Materialien und GUI-Plätzen wird der vorbereitete Dateisatz geschrieben.</p><p>Doppelte Schlüssel und ungültiges YAML werden abgewiesen. Geänderte vorhandene Dateien erhalten <code>.vor-config-update.bak</code>. Temporäre Dateien und atomarer Ersatz werden verwendet, soweit das Dateisystem dies unterstützt.</p>
+<h2 data-anchor="reload">Reload</h2><p><code>/easyspawners reload</code> oder <code>/easyspawners-reload</code> lädt Einstellungen und schließt offene Menüs. MySQL, Instanzkennung und Queue-Größe benötigen Neustart. Bei Fehlern bleibt die bisher aktive Konfiguration bestehen.</p>
+<h2 data-anchor="migration">Migration</h2><p>Alte <code>config.yml</code>, <code>messages.yml</code>, <code>gui.yml</code> und <code>spawners.yml</code> direkt im Pluginordner werden bei Bedarf übernommen. MySQL-Schlüssel werden übersetzt. Quellen bleiben als <code>.vor-config-split.bak</code> erhalten. Vorhandene neue Dateien haben Vorrang.</p>
+</section>
+
+<section class="page" data-id="rechte" data-aliases="permissions" data-group="Konfiguration und Rechte" data-title="Berechtigungen"><h1>Berechtigungen</h1><p class="lead">Ein Serverrecht erlaubt einen Befehl. Ob du einen bestimmten Spawner verwalten darfst, hängt zusätzlich von Besitz oder Freigabe ab.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Berechtigung</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr></thead><tbody><tr><td>easyspawners.use</td><td>alle Spieler</td><td>Platzieren und Bedienung.</td></tr><tr><td>easyspawners.mine</td><td>alle Spieler</td><td>Abbau mit passendem Werkzeug.</td></tr><tr><td>easyspawners.version</td><td>alle Spieler</td><td>Versionsinformationen.</td></tr><tr><td>easyspawners.admin</td><td>Operatoren</td><td>Verwaltung, Diagnose und Updates.</td></tr></tbody></table></div>
 <h2 data-anchor="buendel">Bündel</h2><p>Ein Spieler mit <code>easyspawners.team</code> erhält die Einträge des Bündels <code>team</code>. <code>.*</code> gilt für passende Unterknoten. Ausdrückliche Verweigerung der abgefragten Permission geht vor.</p><pre data-lang="yaml" data-file="general.yml (Beispiel)">rang-buendel:
   team:
     - easyspawners.use
@@ -672,14 +758,7 @@ details>div{padding:14px 18px 2px}
 <p>Für Übergaben reichen Verwaltungsrechte allein ebenfalls nicht: Der Absender muss tatsächlicher Besitzer sein. Nur Administratoren dürfen die gespeicherte Übersicht eines anderen Spielers abfragen.</p>
 </section>
 
-<section class="page" data-id="konfiguration" data-group="Konfiguration" data-title="Konfigurationsübersicht"><h1>Konfigurationsübersicht</h1><p class="lead">Die Einstellungen verteilen sich auf fünf YAML-Dateien im Ordner <code>plugins/EasySpawners/config/</code>.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><a href='#/general-konfiguration'>config/general.yml</a></td><td>MySQL, Produktion, Economy, Updates, Rang-Bündel.</td></tr><tr><td><a href='#/profile'>config/spawners.yml</a></td><td>Mobtypen, Loot, Preise und Stundenraten.</td></tr><tr><td><a href='#/nachrichten'>config/messages.yml</a></td><td>MiniMessage und Prefix.</td></tr><tr><td><a href='#/gui-konfiguration'>config/gui.yml</a></td><td>Titel und Bedienknöpfe.</td></tr><tr><td><a href='#/aliase'>config/commands.yml</a></td><td>Befehlsaliase.</td></tr></tbody></table></div>
-<h2 data-anchor="ergaenzen-und-validieren">Ergänzen und validieren</h2><p>Start und Reload ergänzen fehlende Standardschlüssel. Eigene Werte, Listen und zusätzliche Schlüssel bleiben erhalten. Standardkommentare werden aktualisiert. Erst nach Prüfung von Wertebereichen, Profilen, Materialien und GUI-Plätzen wird der vorbereitete Dateisatz geschrieben.</p><p>Doppelte Schlüssel und ungültiges YAML werden abgewiesen. Geänderte vorhandene Dateien erhalten <code>.vor-config-update.bak</code>. Temporäre Dateien und atomarer Ersatz werden verwendet, soweit das Dateisystem dies unterstützt.</p>
-<h2 data-anchor="reload">Reload</h2><p><code>/easyspawners reload</code> oder <code>/easyspawners-reload</code> lädt Einstellungen und schließt offene Menüs. MySQL, Instanzkennung und Queue-Größe benötigen Neustart. Bei Fehlern bleibt die bisher aktive Konfiguration bestehen.</p>
-<h2 data-anchor="migration">Migration</h2><p>Alte <code>config.yml</code>, <code>messages.yml</code>, <code>gui.yml</code> und <code>spawners.yml</code> direkt im Pluginordner werden bei Bedarf übernommen. MySQL-Schlüssel werden übersetzt. Quellen bleiben als <code>.vor-config-split.bak</code> erhalten. Vorhandene neue Dateien haben Vorrang.</p>
-</section>
-
-<section class="page" data-id="general-konfiguration" data-group="Konfiguration" data-title="Allgemeine Einstellungen"><h1>Allgemeine Einstellungen</h1><p class="lead">In <code>general.yml</code> stehen die MySQL-Verbindung, Serverkennung, Produktionseinstellungen und Wartungsgrenzen.</p>
+<section class="page" data-id="general-konfiguration" data-group="Konfiguration und Rechte" data-title="Allgemeine Einstellungen"><h1>Allgemeine Einstellungen</h1><p class="lead">In <code>general.yml</code> stehen die MySQL-Verbindung, Serverkennung, Produktionseinstellungen und Wartungsgrenzen.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p><code>instance-id</code> bleibt gewöhnlich leer. Die automatisch erzeugte <code>instance-id.txt</code> bleibt über Neustarts stabil. Ein geklonter zweiter Server braucht eine andere Kennung. Das Passwort wird nicht in der Diagnose ausgegeben.</p><p>Die Update-Quelle ist auf das öffentliche Repository thelightrixx/EasySpawners eingestellt. Ein leerer Wert deaktiviert die Netzwerkanfragen.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/general.yml" data-source="paper/src/main/resources/config/general.yml"># =========================================================
 # EasySpawners - Allgemeine Konfiguration (Paper)
 # Entwickelt von: lightrixx
@@ -738,7 +817,7 @@ rang-buendel:
   admin: [easyspawners.admin, easyspawners.use, easyspawners.mine, easyspawners.version]</pre>
 </section>
 
-<section class="page" data-id="profile" data-group="Konfiguration" data-title="Lootprofile und Preise"><h1>Lootprofile und Preise</h1><p class="lead">Ein Profil bestimmt den Spawner-Typ, seinen erwarteten Stundenwert und die Auswahl des erzeugten Loots.</p>
+<section class="page" data-id="profile" data-group="Konfiguration und Rechte" data-title="Lootprofile und Preise"><h1>Lootprofile und Preise</h1><p class="lead">Ein Profil bestimmt den Spawner-Typ, seinen erwarteten Stundenwert und die Auswahl des erzeugten Loots.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p><code>entity</code> benennt den Bukkit-EntityType, <code>money-per-hour</code> den Erwartungswert je Einzelspawner. Jedes Lootmaterial braucht einen positiven Preis und ein relatives Gewicht.</p><p>Silberfischchen haben keinen normalen Itemdrop. Eisennuggets sind ausdrücklich eigener Loot. Alle Startpreise außer dem genannten Rotten-Flesh-Preis sind Vorschläge für deine Shopwirtschaft.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/spawners.yml" data-source="paper/src/main/resources/config/spawners.yml"># Der Zielwert ist der erwartete Verkaufswert bei 20 TPS und dauerhafter
 # Aktivierung. Lootmengen werden aus Zielwert, Gewichten und Stückpreisen abgeleitet.
 # Zombie: bestätigter Shoppreis 0.15 -&gt; 60 Rotten Flesh/Stunde -&gt; 9.00 Spielgeld.
@@ -794,7 +873,7 @@ types:
       IRON_NUGGET: {price: &#x27;0.05&#x27;, weight: 1}</pre>
 </section>
 
-<section class="page" data-id="nachrichten" data-group="Konfiguration" data-title="Nachrichten und Prefix"><h1>Nachrichten und Prefix</h1><p class="lead">Die Nachrichtenvorlagen nutzen MiniMessage. Du kannst Texte und Farben ändern, während Namen, Mengen und andere eingesetzte Werte als Text erhalten bleiben.</p>
+<section class="page" data-id="nachrichten" data-group="Konfiguration und Rechte" data-title="Nachrichten und Prefix"><h1>Nachrichten und Prefix</h1><p class="lead">Die Nachrichtenvorlagen nutzen MiniMessage. Du kannst Texte und Farben ändern, während Namen, Mengen und andere eingesetzte Werte als Text erhalten bleiben.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Je nach Nachricht sind <code>&lt;amount&gt;</code>, <code>&lt;type&gt;</code>, <code>&lt;count&gt;</code>, <code>&lt;owner&gt;</code>, <code>&lt;version&gt;</code> und weitere benannte Werte verfügbar. Eingesetzte Werte werden als Text behandelt; MiniMessage gestaltet die Vorlage.</p><p>Eigene Listen bleiben vollständig erhalten. Neue Standardzeilen werden daher nicht in eine angepasste Hilfeliste hineingemischt.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/messages.yml" data-source="paper/src/main/resources/config/messages.yml"># =========================================================
 # EasySpawners - Nachrichten (Adventure / MiniMessage)
 # Eigene Werte und Listen bleiben beim Konfigurationsabgleich erhalten.
@@ -861,7 +940,7 @@ help:
 help-ownership: &#x27;&lt;yellow&gt;/easyspawners list [Seite]&lt;/yellow&gt; · &lt;yellow&gt;transfer Spieler|cancel&lt;/yellow&gt; · &lt;yellow&gt;accept&lt;/yellow&gt; · Admin: &lt;yellow&gt;list Spieler|UUID [Seite]&lt;/yellow&gt;&#x27;</pre>
 </section>
 
-<section class="page" data-id="gui-konfiguration" data-group="Konfiguration" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du den Inventartitel, Item-Materialien und die Plätze der sechs Bedienknöpfe. Chatnachrichten stehen in einer eigenen Datei.</p>
+<section class="page" data-id="gui-konfiguration" data-group="Konfiguration und Rechte" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du den Inventartitel, Item-Materialien und die Plätze der sechs Bedienknöpfe. Chatnachrichten stehen in einer eigenen Datei.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Knopfplätze müssen eindeutig zwischen 45 und 53 liegen. Materialien müssen gültige Items sein. Der Titel nutzt <code>&lt;type&gt;</code>, <code>&lt;page&gt;</code> und <code>&lt;pages&gt;</code>.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/gui.yml" data-source="paper/src/main/resources/config/gui.yml"># EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
 config-version: &#x27;2026-11-28&#x27;
 title: &#x27;&lt;dark_gray&gt;Spawner · &lt;red&gt;&lt;type&gt;&lt;/red&gt; · &lt;page&gt;/&lt;pages&gt;&#x27;
@@ -874,7 +953,7 @@ buttons:
   next: {slot: 53, material: ARROW, name: &#x27;&lt;yellow&gt;Nächste Seite&#x27;}</pre>
 </section>
 
-<section class="page" data-id="aliase" data-group="Konfiguration" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Lege zusätzliche Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updateverwaltung fest.</p>
+<section class="page" data-id="aliase" data-group="Konfiguration und Rechte" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Lege zusätzliche Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updateverwaltung fest.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Erlaubt sind kleine Buchstaben, Ziffern, Unterstriche und Bindestriche. Belegte Namen werden nicht überschrieben. Eine leere Liste deaktiviert die zusätzlichen Aliase der Aktion.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/commands.yml" data-source="paper/src/main/resources/config/commands.yml"># =========================================================
 # EasySpawners - Befehle und Aliase
 # Aliase werden beim Start registriert; Änderungen benötigen Neustart.
@@ -888,14 +967,14 @@ aliases:
   update: [easyspawners-update, es-update]</pre>
 </section>
 
-<section class="page" data-id="speicherung" data-group="Betrieb" data-title="MySQL und Instanzidentität"><h1>MySQL und Instanzidentität</h1><p class="lead">MySQL speichert Spawner, Freigaben, Loot und noch nicht abgeschlossene Verkäufe oder Übergaben.</p>
+<section class="page" data-id="speicher" data-aliases="speicherung" data-group="Betrieb" data-title="Speicherung und Sicherungen"><h1>Speicherung und Sicherungen</h1><p class="lead">MySQL speichert Spawner, Freigaben, Loot und noch nicht abgeschlossene Verkäufe oder Übergaben.</p>
 <h2 data-anchor="tabellen">Tabellen</h2><div class="tbl"><table><thead><tr><th scope="col">Tabellen</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td>es_spawner, es_stock, es_trust</td><td>Zustand, Lootmengen und Freigaben.</td></tr><tr><td>es_sale, es_payment</td><td>Verkäufe und feste Teilzahlungen.</td></tr><tr><td>es_transfer</td><td>Vorher-/Nachher-Zustände physischer Übergaben.</td></tr><tr><td>es_meta, es_instance</td><td>Schema und Instanz-Leases.</td></tr></tbody></table></div>
 <h2 data-anchor="speichervertrag">Speichervertrag</h2><p>Eine begrenzte Queue mit einem Worker führt SQL-Aufgaben aus. Der Serverthread wartet nicht blockierend auf Futures. Schreibvorgänge vergleichen Revisionen; Konflikte sperren den Spawner zum Abgleich. Produktion erhält standardmäßig alle fünf Sekunden einen Checkpoint. Ein harter Abbruch kann unbestätigte Produktion verlieren.</p>
 <h2 data-anchor="mehrere-server">Mehrere Server</h2><p>Jeder Paper-Server hat eine dauerhafte Instanzkennung. Daten sind nach Instanz und Welt getrennt. Ein Lease verhindert gleichzeitige Schreibzugriffe zweier Prozesse auf dieselbe Instanz.</p><p>Beim Klonen für einen anderen Server entferne dessen kopierte <code>instance-id.txt</code> und leere eine manuell gesetzte Kennung. Bei Wiederherstellung desselben Servers gehören Kennung, Welten und Datenbank zusammen.</p>
 <h2 data-anchor="ausfallverhalten">Ausfallverhalten</h2><p>Blockmarkierungen helfen bei unterbrochener Erstregistrierung. Bereits registrierte, aber fehlende Daten werden nicht als leere neue Spawner angelegt. Während einer Datenbankstörung pausieren betroffene Aktionen und Produktion.</p>
 </section>
 
-<section class="page" data-id="betrieb" data-group="Betrieb" data-title="Sicherung und Wiederherstellung"><h1>Sicherung und Wiederherstellung</h1><p class="lead">Sichere Datenbank, Welt und Serverkennung gemeinsam. Nur so passen die platzierten Spawner und die gespeicherten Vorgänge nach einer Wiederherstellung zusammen.</p>
+<section class="page" data-id="betrieb" data-group="Betrieb" data-title="Betrieb und Updates"><h1>Betrieb und Updates</h1><p class="lead">Sichere Datenbank, Welt und Serverkennung gemeinsam. Nur so passen die platzierten Spawner und die gespeicherten Vorgänge nach einer Wiederherstellung zusammen.</p>
 <h2 data-anchor="backups">Backups</h2><p>Stoppe den Server regulär und sichere Welten, EasySpawners-Schema, Pluginordner inklusive <code>instance-id.txt</code> und die passende EconomySystem-Datenbank gemäß deren Dokumentation. Zugangsdaten bleiben geschützt.</p><p>Automatische YAML-Sicherungen ersetzen kein vollständiges Backup. <code>.pre-boot.bak.1</code> und <code>.pre-boot.bak.2</code> halten zwei Startstände.</p>
 <h2 data-anchor="offene-verkaeufe">Offene Verkäufe</h2><p><code>/easyspawners transactions</code> zeigt offene Vorgänge. Auszahlungen werden mit gespeicherten IDs wiederholt. Verändere ihre IDs und Empfänger nicht manuell. Bei zwei Empfängern kann eine Zahlung bereits bestätigt sein.</p>
 <h2 data-anchor="unklare-item-uebergaben">Unklare Item-Übergaben</h2><p>MySQL und Bukkit-Inventarzugriff können nicht gemeinsam atomar committen. Nach ungünstigem Absturz bleibt ein Übergang zur Prüfung gesperrt. Prüfe Journalbeschreibung, Block und Inventar auf die tatsächlich erfolgte Ausgabe.</p><pre data-lang="cmd" data-file="Manuelle Prüfung">/easyspawners transactions\n/easyspawners resolve VORGANGS-UUID accept confirm\n/easyspawners resolve VORGANGS-UUID rollback confirm</pre>
@@ -904,132 +983,7 @@ aliases:
 <h2 data-anchor="besitzerindex">Datenbankindex beim Update</h2><p>Beim Start wird der Index <code>es_owner</code> für Instanz, Besitzer und Spawner-ID ergänzt. Der Datenbanknutzer braucht dafür die entsprechenden Indexrechte. Die Spawnerdaten und ihre Transaktionskennungen bleiben erhalten. Die Übersicht selbst arbeitet asynchron, mit begrenzten Seiten und Zeitlimit, ohne Weltzugriffe auf dem Datenbankthread.</p>
 </section>
 
-<section class="page" data-id="updates" data-group="Betrieb" data-title="Update-Prüfung und Releases"><h1>Update-Prüfung und Releases</h1><p class="lead">Du kannst nach Updates suchen, ihren Status ansehen und eine geprüfte JAR für den nächsten Neustart bereitstellen.</p>
-<h2 data-anchor="quelle">Quelle</h2><p>Standardquelle ist <code>thelightrixx/EasySpawners</code>. Du kannst <code>update.github-repository</code> ändern oder leeren; leer bedeutet keine Netzwerkanfrage. Der Updater wählt <code>EasySpawners-VERSION-paper.jar</code> oder <code>EasySpawners-VERSION-paper-1.21.jar</code> passend zur laufenden Variante und prüft <code>SHA256SUMS.txt</code>.</p>
-<h2 data-anchor="kanaele">Kanäle</h2><div class="tbl"><table><thead><tr><th scope="col">Kanal</th><th scope="col">Akzeptierte Versionen</th></tr></thead><tbody><tr><td>Release</td><td>stabil</td></tr><tr><td>RC</td><td>RC und stabil</td></tr><tr><td>Preview</td><td>Preview, RC und stabil</td></tr><tr><td>Beta</td><td>Beta, Preview, RC und stabil</td></tr><tr><td>Alpha</td><td>alle unterstützten Kanäle</td></tr></tbody></table></div>
-<h2 data-anchor="bedienung">Bedienung</h2><pre data-lang="cmd" data-file="Admin">/easyspawners update check\n/easyspawners update status\n/easyspawners update apply confirm</pre>
-<p><code>apply</code> prüft erneut. Größenbegrenzung, SHA256 und Plugin-Metadaten müssen passen. Die Datei landet unter dem installierten Dateinamen im Paper-Update-Ordner. Es gibt keinen automatischen Neustart oder Live-Austausch.</p>
-<h2 data-anchor="release-workflow">Release-Workflow</h2><p>Der vorbereitete Workflow veröffentlicht erst bei einem Git-Tag, der exakt der POM-Version entspricht. Neue Versionen sind stabil. Ältere Vorabversionen bleiben für den Updater lesbar. Quellcode und Downloads liegen auf <a href="https://github.com/thelightrixx/EasySpawners">GitHub</a>; das Handbuch wird über den Pages-Workflow veröffentlicht.</p>
-</section>
-
-<section class="page" data-id="architektur" data-group="Projekt" data-title="Architektur und Projektstruktur">
-<h1>Architektur und Projektstruktur</h1><p>Die Berechnungen und Speicherung liegen in <code>common</code>. Zwei Paper-Module bauen daraus die JARs für Minecraft 1.21.8 und 26.1.</p>
-<h2 data-anchor="modulgrenze">Module</h2><p><code>common</code> enthält Modelle, Produktion, Verkaufsplanung und SQL. Es hängt nicht von Bukkit oder Paper ab. <code>paper</code> verbindet diese Logik mit Welt, Inventaren und Befehlen. <code>paper-1.21</code> kompiliert dieselben Quellen gegen die ältere API. Installiert wird nur die zum Server passende JAR; sie enthält den gemeinsamen Code bereits.</p>
-<h2 data-anchor="threads">Threads</h2><p>Welt, Spieler und Inventare werden auf dem Serverthread verändert. SQL und Updates haben eigene begrenzte Warteschlangen. Ein Produktionsscheduler betreut alle aktiven Spawner.</p>
-<h2 data-anchor="build">Abhängigkeiten</h2><p>Hikari und der MySQL-Treiber werden mit eigenen Paketnamen eingebettet. Paper-Bibliotheken bleiben außerhalb der JAR. Beide Plattformmodule erzeugen Java-21-Bytecode.</p>
-<h2 data-anchor="referenz">Werkzeuge</h2><p>Die gemeinsamen Build- und Release-Schritte stehen unter <a href="#/projektstandard">Entwicklung</a>. Speicher- und Wiederanlaufregeln findest du unter <a href="#/speicherung">Speicherung</a>.</p>
-</section>
-
-<section class="page" data-id="entwicklung" data-group="Projekt" data-title="Entwicklung und Tests">
-<h1>Entwickeln und testen</h1><p>Der vollständige Build und die Veröffentlichung sind unter <a href="#/projektstandard">Entwicklung</a> beschrieben. Diese Seite ergänzt die EasySpawners-spezifischen Tests.</p>
-<h2 data-anchor="build">Build</h2><pre data-lang="shell">build_all_jars.bat nobump ci</pre><p>Der Build prüft beide Paper-Module und ändert keine Version. Für einen kürzeren Entwicklungsdurchlauf kannst du Maven direkt verwenden.</p>
-<h2 data-anchor="ergebnisse">Ergebnisse</h2><p>In <code>dist/</code> liegen beide JARs, das Quellarchiv, Prüfsummen und Release-Hinweise. In der Projektwurzel entstehen lokale JAR-Kopien mit dem Modulnamen in Klammern.</p>
-<h2 data-anchor="versionierung">Versionierung</h2><p>Die Reihe verwendet stabile Versionen im Format <code>v0.Minor.Patch</code>. Der Versionshelfer ändert Maven und Plugin-Metadaten; README und Changelog werden anschließend von Hand angepasst. Das Handbuch wird direkt in <code>docs/index.html</code> gepflegt.</p>
-<h2 data-anchor="testserver">Ein getrennter Testserver</h2><p><code>scripts/dev-test.ps1</code> erwartet eine Paper-JAR und die passende EconomySystem-JAR. Wähle mit <code>-Variant paper</code> oder <code>-Variant paper-1.21</code> den Plugin-Build dazu. Das Skript bereitet einen neuen, leeren Ordner mit Bindung an <code>127.0.0.1:25566</code> vor. Trage dort die Testdatenbank ein. Ein Start benötigt die ausdrückliche EULA-Annahme; vorhandene Server werden nicht zurückgesetzt.</p>
-<h2 data-anchor="verifikation">Was getestet wird</h2><p>JUnit prüft unter anderem Produktion, Verkaufsplanung, Transaktionskennungen, Wiederanlauf und Konfigurationsübernahmen. SQL-Tests verwenden H2 im MySQL-Modus. Für echtes MySQL, EconomySystem, Minecraft-Ereignisse und Claim-Plugins ist zusätzlich ein gemeinsamer Testserver nötig.</p>
-</section>
-
-<section class="page" data-id="fehlersuche" data-group="Betrieb" data-title="Diagnose und häufige Fragen"><h1>Diagnose und häufige Fragen</h1><p class="lead">Prüfe zuerst die Startmeldungen und <code>/easyspawners diagnostics</code>. Bei Verkäufen und Übergaben ist außerdem wichtig, ob noch ein Vorgang offen ist.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Beobachtung</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Start scheitert</td><td>EconomyApi, Java/Paper und MySQL-Zugangsdaten.</td></tr><tr><td>Keine Produktion</td><td>Neu platziert? Spieler in Reichweite? Chunk/Welt aktiv? Speicher frei? Journal gesperrt?</td></tr><tr><td>Abbau verhindert</td><td>Behutsamkeit, leerer Speicher, Rechte, Inventar und Claim-Schutz.</td></tr><tr><td>Mitverwalter kann keine Items nehmen</td><td>Physische Lootausgabe ist dem Besitzer vorbehalten.</td></tr><tr><td>Reload abgelehnt</td><td>YAML/Log prüfen. MySQL, Instanz und Queue brauchen Neustart.</td></tr><tr><td>Alias fehlt</td><td>Ein anderes Plugin kann den Namen belegen; Log prüfen.</td></tr><tr><td>Update nicht eingerichtet</td><td>Ein realer Repository-Slug fehlt noch.</td></tr><tr><td>Nach Absturz gesperrt</td><td>Item-Übergabe mit transactions und Journalbeschreibung prüfen.</td></tr></tbody></table></div>
-<h2 data-anchor="diagnose">Diagnose</h2><pre data-lang="cmd" data-file="Befehle">/easyspawners version\n/easyspawners diagnostics\n/easyspawners stats\n/easyspawners transactions</pre><p>Veröffentliche in Fehlerberichten keine Passwörter oder Konfigurationsdateien mit Zugangsdaten.</p>
-<h2 data-anchor="leistung">Leistung</h2><p>Ohne physische Mobproduktion und einzelne Scheduler pro enthaltenem Spawner ist Skalierung vorgesehen. Belastbare Grenzen hängen von aktiven Blöcken, Spielern, Chunkverteilung, TPS und Datenbanklatenz ab. Ein Lasttest mit hunderten oder tausenden Spielern liegt nicht vor.</p>
-<h2 data-anchor="spaetere-funktionen">Spätere Funktionen</h2><p>Upgrades, Hologramme und PlaceholderAPI sind für später vorgesehen. Offline-Produktion ist im aktuellen Konzept deaktiviert.</p>
-</section>
-
-<section class="page" data-id="referenzabgleich" data-group="Projekt" data-title="Abgleich mit PunishSystem">
-<h1>Gemeinsame Werkzeuge</h1><p>EasySpawners übernimmt Buildskripte, Versionsregeln und Handbuchoberfläche aus PunishSystem. So lassen sich die Projekte auf dieselbe Weise bauen und pflegen.</p><h2 data-anchor="bewusste-anpassungen">Was EasySpawners selbst benötigt</h2><p>Die Module sind <code>common</code>, <code>paper</code> und <code>paper-1.21</code>. Velocity und Bridges gehören nicht dazu. Für Spawner und Auszahlungen benötigt EasySpawners stattdessen MySQL und die öffentliche EconomySystem-API.</p><h2 data-anchor="fachlicher-inhalt">Was gemeinsam gepflegt wird</h2><p><code>scripts/check-standard.py</code> prüft die gemeinsamen Dateien und die Oberfläche. Die Spawner-Regeln, Konfiguration und Texte bleiben in diesem Repository. Einzelheiten zum Übertragen der Vorlage stehen unter <a href="#/projektstandard/gemeinsamen-standard-pflegen">Entwicklung</a>.</p>
-</section>
-
-<section class="page" data-id="projekt" data-group="Projekt" data-title="Projekt und Lizenzen"><h1>Projekt und Lizenzen</h1><p class="lead">EasySpawners wird von lightrixx entwickelt. Das Handbuch verwendet die gemeinsame PunishSystem-Oberfläche mit einem bernsteinfarbenen Akzent.</p>
-<h2 data-anchor="stand">Stand</h2><p>v0.3.1 ist die erste stabile Version der Reihe. <a href="https://github.com/thelightrixx/EasySpawners">Quellcode</a> und <a href="https://github.com/thelightrixx/EasySpawners/releases">Downloads</a> liegen auf GitHub. Eigene Builds findest du unter <code>dist/</code>.</p>
-<h2 data-anchor="mit-lizenz">MIT-Lizenz</h2><p>Der Quellcode steht unter der MIT-Lizenz in <code>LICENSE</code>. Copyright 2026 lightrixx (de.lightrixx). Eingebettete Schriften behalten ihre eigene SIL Open Font License 1.1.</p>
-<h2 data-anchor="schriften">Schriften</h2><p>Unveränderte Schriftdaten aus der Referenzgestaltung: <a href="https://github.com/itfoundry/Poppins">Poppins</a> und <a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a>. Lizenzen stehen auch unter <code>docs/licenses/</code>.</p><details data-anchor="vollstaendige-schriftlizenzen"><summary>Vollständige Schriftlizenzen</summary><div><h3 data-anchor="poppins">Poppins</h3><pre class="license-text">Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is also available with a FAQ at: https://openfontlicense.org/
-
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-&quot;Font Software&quot; refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
-
-&quot;Reserved Font Name&quot; refers to any names specified as such after the copyright statement(s).
-
-&quot;Original Version&quot; refers to the collection of Font Software components as distributed by the Copyright Holder(s).
-
-&quot;Modified Version&quot; refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
-
-&quot;Author&quot; refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
-
-PERMISSION &amp; CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
-
-5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre>
-<h3 data-anchor="jetbrains-mono">JetBrains Mono</h3><pre class="license-text">Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is also available with a FAQ at: https://openfontlicense.org/
-
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-&quot;Font Software&quot; refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.
-
-&quot;Reserved Font Name&quot; refers to any names specified as such after the copyright statement(s).
-
-&quot;Original Version&quot; refers to the collection of Font Software components as distributed by the Copyright Holder(s).
-
-&quot;Modified Version&quot; refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.
-
-&quot;Author&quot; refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.
-
-PERMISSION &amp; CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, and sell modified and unmodified copies of the Font Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.
-
-5) The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre></div></details>
-</section>
-
-<section class="page" id="changelogVersions" data-id="changelog" data-group="Projekt" data-title="Changelog"><h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <h2 data-anchor="v0-3-1">v0.3.1</h2>
 <p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
 <ul><li>Das Startbanner verwendet die bernsteinfarbene Handbuchfarbe.</li><li>Updates behalten die installierte Paper-Variante. Ein deaktivierter Update-Ordner oder ein Ziel im laufenden Pluginordner wird abgewiesen.</li></ul>
@@ -1045,9 +999,35 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
 <h2 data-anchor="v0-1-0-alpha">v0.1.0-alpha</h2><p>28. November 2026 · Erster Alpha-Stand</p><ul><li>Naturspawner, Behutsamkeits-Abbau, Besitzer und Freigaben.</li><li>Manuelles Stacking, virtuelle Produktion und skalierender Speicher.</li><li>Inventar-GUI mit Verkauf, Seiten, Entnahme und Auswerfen.</li><li>Direkte EconomyApi, dauerhafte Transaktions-IDs und 40/60-Verteilung.</li><li>MySQL, Revisionen, Lease und Übergabejournale.</li><li>Strukturabgleich mit PunishSystem: common/paper, Build-Konventionen, Startbanner, Version/Diagnose, Rang-Bündel und Aliase.</li><li>Konfigurationsmigration, Sicherungen und Updateprüfung.</li><li>Build-/Versionswerkzeuge, Prüfsummen, GitHub und Pages. Offline-Handbuch aus der kopierten PunishSystem-index.html mit EasySpawners-Inhalten und weißem Akzent.</li></ul><h3 data-anchor="verifikation">Verifikation</h3><p>Automatisierte Tests und Builds gegen Paper 26.3 und 26.1.2. Ein Livetest mit echtem MySQL und EconomySystem sowie ein gemessener Lasttest stehen aus.</p>
 </section>
 
+<section class="page" data-id="updates" data-group="Betrieb" data-title="Update-Prüfung und Releases"><h1>Update-Prüfung und Releases</h1><p class="lead">Du kannst nach Updates suchen, ihren Status ansehen und eine geprüfte JAR für den nächsten Neustart bereitstellen.</p>
+<h2 data-anchor="quelle">Quelle</h2><p>Standardquelle ist <code>thelightrixx/EasySpawners</code>. Du kannst <code>update.github-repository</code> ändern oder leeren; leer bedeutet keine Netzwerkanfrage. Der Updater wählt <code>EasySpawners-VERSION-paper.jar</code> oder <code>EasySpawners-VERSION-paper-1.21.jar</code> passend zur laufenden Variante und prüft <code>SHA256SUMS.txt</code>.</p>
+<h2 data-anchor="kanaele">Kanäle</h2><div class="tbl"><table><thead><tr><th scope="col">Kanal</th><th scope="col">Akzeptierte Versionen</th></tr></thead><tbody><tr><td>Release</td><td>stabil</td></tr><tr><td>RC</td><td>RC und stabil</td></tr><tr><td>Preview</td><td>Preview, RC und stabil</td></tr><tr><td>Beta</td><td>Beta, Preview, RC und stabil</td></tr><tr><td>Alpha</td><td>alle unterstützten Kanäle</td></tr></tbody></table></div>
+<h2 data-anchor="bedienung">Bedienung</h2><pre data-lang="cmd" data-file="Admin">/easyspawners update check
+/easyspawners update status
+/easyspawners update apply confirm</pre>
+<p><code>apply</code> prüft erneut. Größenbegrenzung, SHA256 und Plugin-Metadaten müssen passen. Die Datei landet unter dem installierten Dateinamen im Paper-Update-Ordner. Es gibt keinen automatischen Neustart oder Live-Austausch.</p>
+<h2 data-anchor="release-workflow">Release-Workflow</h2><p>Der vorbereitete Workflow veröffentlicht erst bei einem Git-Tag, der exakt der POM-Version entspricht. Neue Versionen sind stabil. Ältere Vorabversionen bleiben für den Updater lesbar. Quellcode und Downloads liegen auf <a href="https://github.com/thelightrixx/EasySpawners">GitHub</a>; das Handbuch wird über den Pages-Workflow veröffentlicht.</p>
+</section>
+
+<section class="page" data-id="fehlerbehebung" data-aliases="fehlersuche" data-group="Hilfe" data-title="Fehlerbehebung"><h1>Fehlerbehebung</h1><p class="lead">Prüfe zuerst die Startmeldungen und <code>/easyspawners diagnostics</code>. Bei Verkäufen und Übergaben ist außerdem wichtig, ob noch ein Vorgang offen ist.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Beobachtung</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Start scheitert</td><td>EconomyApi, Java/Paper und MySQL-Zugangsdaten.</td></tr><tr><td>Keine Produktion</td><td>Neu platziert? Spieler in Reichweite? Chunk/Welt aktiv? Speicher frei? Journal gesperrt?</td></tr><tr><td>Abbau verhindert</td><td>Behutsamkeit, leerer Speicher, Rechte, Inventar und Claim-Schutz.</td></tr><tr><td>Mitverwalter kann keine Items nehmen</td><td>Physische Lootausgabe ist dem Besitzer vorbehalten.</td></tr><tr><td>Reload abgelehnt</td><td>YAML/Log prüfen. MySQL, Instanz und Queue brauchen Neustart.</td></tr><tr><td>Alias fehlt</td><td>Ein anderes Plugin kann den Namen belegen; Log prüfen.</td></tr><tr><td>Update nicht eingerichtet</td><td>Ein realer Repository-Slug fehlt noch.</td></tr><tr><td>Nach Absturz gesperrt</td><td>Item-Übergabe mit transactions und Journalbeschreibung prüfen.</td></tr></tbody></table></div>
+<h2 data-anchor="diagnose">Diagnose</h2><pre data-lang="cmd" data-file="Befehle">/easyspawners version\n/easyspawners diagnostics\n/easyspawners stats\n/easyspawners transactions</pre><p>Veröffentliche in Fehlerberichten keine Passwörter oder Konfigurationsdateien mit Zugangsdaten.</p>
+<h2 data-anchor="leistung">Leistung</h2><p>Ohne physische Mobproduktion und einzelne Scheduler pro enthaltenem Spawner ist Skalierung vorgesehen. Belastbare Grenzen hängen von aktiven Blöcken, Spielern, Chunkverteilung, TPS und Datenbanklatenz ab. Ein Lasttest mit hunderten oder tausenden Spielern liegt nicht vor.</p>
+<h2 data-anchor="spaetere-funktionen">Spätere Funktionen</h2><p>Upgrades, Hologramme und PlaceholderAPI sind für später vorgesehen. Offline-Produktion ist im aktuellen Konzept deaktiviert.</p>
+</section>
+
+<section class="page" data-id="faq" data-group="Hilfe" data-title="Häufige Fragen">
+<h1>Häufige Fragen</h1>
+<p class="lead">Antworten zu Benutzung und Betrieb. Für konkrete Fehlermeldungen nutze die <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
+<details><summary>Entsteht Loot bei ausgeschaltetem Server?</summary><div><p>Nein. Produktion braucht einen geladenen Chunk und einen Spieler in Reichweite. Es gibt keine Offline-Nachberechnung.</p></div></details>
+<details><summary>Reicht Vault als Wirtschaftsanbindung?</summary><div><p>Nein. EasySpawners verwendet direkt die öffentliche EconomySystem-API und benötigt außerdem MySQL.</p></div></details>
+<details><summary>Wird ein vorbereitetes Update sofort aktiv?</summary><div><p>Nein. Die geprüfte JAR wird für den nächsten normalen Serverstart vorbereitet. Sichere vorher die Daten und folge <a href="#/betrieb">Betrieb und Updates</a>.</p></div></details>
+</section>
+
+<!-- SHARED:development-guide -->
 <section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
 <h1>Entwicklung</h1>
-<p><code>common/</code> enthält die Logik ohne Server-API. Die Module <code>paper, paper-1.21</code> bauen die jeweiligen Server-JARs. Die Befehle zum Bauen und Veröffentlichen sind in allen Projekten gleich und stammen aus PunishSystem.</p>
+<p><code>common/</code> enthält die Logik ohne Server-API. Die Plattformmodule binden sie an den jeweiligen Server an. Alle Module stehen in <code>pom.xml</code>; <code>scripts/project.json</code> nennt die Module, deren JARs veröffentlicht werden. Fachlich benötigte Zusatzmodule bleiben Teil des jeweiligen Projekts.</p>
 <h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
 <p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
 <h2 data-anchor="build-und-pruefung">Bauen</h2>
@@ -1064,14 +1044,286 @@ python scripts/prepare-release.py</pre>
 <h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
 <p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
 <pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
-<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build und Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
+<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
 <h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
-<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Plugin-Inhalte und Versionsnummern werden dabei nicht übernommen.</p>
+<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
 <h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
 <p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
 </section>
+<!-- /SHARED:development-guide -->
 
-  </main>
+<section class="page" data-id="architektur" data-group="Projekt" data-title="Architektur und Projektstruktur">
+<h1>Architektur und Projektstruktur</h1><p>Die Berechnungen und Speicherung liegen in <code>common</code>. Zwei Paper-Module bauen daraus die JARs für Minecraft 1.21.8 und 26.1.</p>
+<h2 data-anchor="modulgrenze">Module</h2><p><code>common</code> enthält Modelle, Produktion, Verkaufsplanung und SQL. Es hängt nicht von Bukkit oder Paper ab. <code>paper</code> verbindet diese Logik mit Welt, Inventaren und Befehlen. <code>paper-1.21</code> kompiliert dieselben Quellen gegen die ältere API. Installiert wird nur die zum Server passende JAR; sie enthält den gemeinsamen Code bereits.</p>
+<h2 data-anchor="threads">Threads</h2><p>Welt, Spieler und Inventare werden auf dem Serverthread verändert. SQL und Updates haben eigene begrenzte Warteschlangen. Ein Produktionsscheduler betreut alle aktiven Spawner.</p>
+<h2 data-anchor="build">Abhängigkeiten</h2><p>Hikari und der MySQL-Treiber werden mit eigenen Paketnamen eingebettet. Paper-Bibliotheken bleiben außerhalb der JAR. Beide Plattformmodule erzeugen Java-21-Bytecode.</p>
+<h2 data-anchor="referenz">Werkzeuge</h2><p>Die gemeinsamen Build- und Release-Schritte stehen unter <a href="#/projektstandard">Entwicklung</a>. Speicher- und Wiederanlaufregeln findest du unter <a href="#/speicher">Speicherung</a>.</p>
+</section>
+
+<section class="page" data-id="entwicklung" data-group="Projekt" data-title="Entwicklung und Tests">
+<h1>Entwickeln und testen</h1><p>Der vollständige Build und die Veröffentlichung sind unter <a href="#/projektstandard">Entwicklung</a> beschrieben. Diese Seite ergänzt die EasySpawners-spezifischen Tests.</p>
+<h2 data-anchor="build">Build</h2><pre data-lang="shell">build_all_jars.bat nobump ci</pre><p>Der Build prüft beide Paper-Module und ändert keine Version. Für einen kürzeren Entwicklungsdurchlauf kannst du Maven direkt verwenden.</p>
+<h2 data-anchor="ergebnisse">Ergebnisse</h2><p>In <code>dist/</code> liegen beide JARs, das Quellarchiv, Prüfsummen und Release-Hinweise. In der Projektwurzel entstehen lokale JAR-Kopien mit dem Modulnamen in Klammern.</p>
+<h2 data-anchor="versionierung">Versionierung</h2><p>Die Reihe verwendet stabile Versionen im Format <code>v0.Minor.Patch</code>. Der Versionshelfer ändert Maven und Plugin-Metadaten; README und Changelog werden anschließend von Hand angepasst. Das Handbuch wird direkt in <code>docs/index.html</code> gepflegt.</p>
+<h2 data-anchor="testserver">Ein getrennter Testserver</h2><p><code>scripts/dev-test.ps1</code> erwartet eine Paper-JAR und die passende EconomySystem-JAR. Wähle mit <code>-Variant paper</code> oder <code>-Variant paper-1.21</code> den Plugin-Build dazu. Das Skript bereitet einen neuen, leeren Ordner mit Bindung an <code>127.0.0.1:25566</code> vor. Trage dort die Testdatenbank ein. Ein Start benötigt die ausdrückliche EULA-Annahme; vorhandene Server werden nicht zurückgesetzt.</p>
+<h2 data-anchor="verifikation">Was getestet wird</h2><p>JUnit prüft unter anderem Produktion, Verkaufsplanung, Transaktionskennungen, Wiederanlauf und Konfigurationsübernahmen. SQL-Tests verwenden H2 im MySQL-Modus. Für echtes MySQL, EconomySystem, Minecraft-Ereignisse und Claim-Plugins ist zusätzlich ein gemeinsamer Testserver nötig.</p>
+</section>
+
+<section class="page" data-id="referenzabgleich" data-group="Projekt" data-title="Abgleich mit PunishSystem">
+<h1>Gemeinsame Werkzeuge</h1><p>EasySpawners übernimmt Buildskripte, Versionsregeln und Handbuchoberfläche aus PunishSystem. So lassen sich die Projekte auf dieselbe Weise bauen und pflegen.</p><h2 data-anchor="bewusste-anpassungen">Was EasySpawners selbst benötigt</h2><p>Die Module sind <code>common</code>, <code>paper</code> und <code>paper-1.21</code>. Velocity und Bridges gehören nicht dazu. Für Spawner und Auszahlungen benötigt EasySpawners stattdessen MySQL und die öffentliche EconomySystem-API.</p><h2 data-anchor="fachlicher-inhalt">Was gemeinsam gepflegt wird</h2><p><code>scripts/check-standard.py</code> prüft die gemeinsamen Dateien und die Oberfläche. Die Spawner-Regeln, Konfiguration und Texte bleiben in diesem Repository. Einzelheiten zum Übertragen der Vorlage stehen unter <a href="#/projektstandard/gemeinsamen-standard-pflegen">Entwicklung</a>.</p>
+</section>
+
+<section class="page" data-id="lizenz" data-anchor-aliases="mit-lizenz:plugin stand:" data-aliases="projekt" data-group="Projekt" data-title="Lizenzen">
+<h1>Lizenzen</h1>
+<p class="lead">Plugin, Handbuchoberfläche und Schriften haben die folgenden Lizenzbedingungen. Die vollständigen Texte sind auch offline enthalten.</p>
+<h2 data-anchor="plugin">Plugin und Quellcode</h2>
+<p>Plugin und Quellcode stehen unter der <a href="licenses/PROJECT.txt">MIT-Lizenz</a>. Maßgeblich ist die Datei <code>LICENSE</code> im Repository.</p>
+<details data-anchor="vollstaendige-pluginlizenz"><summary>Vollständige MIT-Lizenz</summary><div><pre class="license-text" data-source="LICENSE">MIT License
+
+Copyright (c) 2026 lightrixx (de.lightrixx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></div></details>
+<!-- SHARED:interface-license -->
+<h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
+<p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>
+<details data-anchor="vollstaendige-vorlagenlizenz"><summary>Vollständige Lizenz der Handbuchvorlage</summary><div><pre class="license-text" data-source="docs/licenses/PunishSystem-MIT.txt">MIT License
+
+Copyright (c) 2026 lightrixx (de.lightrixx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></div></details>
+<!-- /SHARED:interface-license -->
+<!-- SHARED:font-licenses -->
+<h2 data-anchor="schriften">Schriften</h2>
+<p>Poppins und JetBrains Mono sind in die HTML-Datei eingebettet. Beide stehen unter der SIL Open Font License 1.1. Ihre Lizenzhinweise sind auch unter <code>docs/licenses/</code> enthalten.</p>
+<details data-anchor="vollstaendige-schriftlizenzen"><summary>Vollständige Schriftlizenzen</summary><div>
+<h3 data-anchor="poppins">Poppins</h3>
+<pre class="license-text" data-source="docs/licenses/Poppins-OFL.txt">Copyright 2014-2019 Indian Type Foundry (info@indiantypefoundry.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+<h3 data-anchor="jetbrains-mono">JetBrains Mono</h3>
+<pre class="license-text" data-source="docs/licenses/JetBrainsMono-OFL.txt">Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</div></details>
+<!-- /SHARED:font-licenses -->
+</section>
+</main>
 
   <aside class="toc" id="toc" aria-label="Auf dieser Seite"></aside>
 </div>
@@ -1192,7 +1444,7 @@ python scripts/prepare-release.py</pre>
     }
     return out + esc(line.slice(last));
   }
-  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal' };
+  var LABEL = { cmd: 'Befehl', yaml: 'YAML', text: 'Text', shell: 'Terminal', powershell: 'PowerShell' };
 
   function copyText(text, btn) {
     function done() {
@@ -1240,6 +1492,11 @@ python scripts/prepare-release.py</pre>
   });
   var byId = {};
   pages.forEach(function (p) { byId[p.id] = p; });
+  pages.forEach(function (p) {
+    (p.el.getAttribute('data-aliases') || '').split(/\s+/).forEach(function (alias) {
+      if (alias) byId[alias] = p;
+    });
+  });
 
   pages.forEach(function (p) {
     var used = {};
@@ -1465,6 +1722,17 @@ python scripts/prepare-release.py</pre>
     }
     var p = byId[id];
     if (!p) { p = byId.ueberblick; anchor = ''; }
+    if (anchor && !findAnchor(p.el, anchor)) {
+      (p.el.getAttribute('data-anchor-aliases') || '').split(/\s+/).some(function (entry) {
+        var pair = entry.split(':');
+        if (pair[0] !== anchor || pair.length !== 2) return false;
+        anchor = pair[1];
+        return true;
+      });
+    }
+    if (p.id !== id || anchor !== (parts[1] ? dec(parts[1]) : '')) {
+      history.replaceState(null, '', '#/' + p.id + (anchor ? '/' + anchor : ''));
+    }
     if (p !== current) {
       current = p;
       document.title = (p.id === 'ueberblick' ? projectName + ' Handbuch' : p.title + ' | ' + projectName + ' Handbuch');
