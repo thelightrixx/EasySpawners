@@ -86,6 +86,11 @@ public final class UpdateService implements AutoCloseable {
 
     public CompletableFuture<Status> stage(
             UpdateKonfiguration config, Path updateFolder, String installedFilename) {
+        return stage(config, updateFolder, installedFilename, null);
+    }
+
+    public CompletableFuture<Status> stage(
+            UpdateKonfiguration config, Path updateFolder, String installedFilename, Path original) {
         return submit(
                 () -> {
                     Status checked = checkNow(config);
@@ -124,6 +129,11 @@ public final class UpdateService implements AutoCloseable {
                     if (!target.getParent().equals(folder))
                         throw new IOException("Update-Ziel außerhalb des Update-Ordners.");
                     Files.createDirectories(folder);
+                    if (original != null && (folder.toRealPath().equals(original.toRealPath().getParent())
+                            || Files.isSymbolicLink(target)
+                            || (Files.exists(target) && Files.isSameFile(target, original)))) {
+                        throw new IOException("Der Update-Ordner darf nicht auf die laufende JAR zeigen.");
+                    }
                     Path temp = Files.createTempFile(folder, "EasySpawners-", ".tmp");
                     try {
                         Files.write(temp, jar);

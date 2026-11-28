@@ -51,7 +51,7 @@ public final class EasySpawnersPlugin extends JavaPlugin {
                 getSLF4JLogger().info(line);
             messages = new Messages(() -> settings);
             items = new SpawnerItems(this, () -> settings);
-            updates = new UpdateService(getPluginMeta().getVersion(), getServer().getMinecraftVersion().startsWith("1.21") ? "paper-1.21" : "paper");
+            updates = new UpdateService(getPluginMeta().getVersion(), getPluginMeta().getAPIVersion().startsWith("1.21") ? "paper-1.21" : "paper");
             var economy = new EconomySystemAdapter(getServer());
             io = new IoQueue(settings.queueLimit());
             menus = new SpawnerMenus(this);
@@ -228,10 +228,14 @@ public final class EasySpawnersPlugin extends JavaPlugin {
     }
 
     public void stageUpdate(CommandSender sender) {
+        if (getServer().getUpdateFolder() == null || getServer().getUpdateFolder().isBlank()) {
+            messages.send(sender, "update-status", java.util.Map.of("status", "Papers Update-Ordner ist deaktiviert. Bitte in bukkit.yml einen eigenen Update-Ordner einrichten."));
+            return;
+        }
         updates.stage(
                         settings.update(),
                         getServer().getUpdateFolderFile().toPath(),
-                        getFile().getName())
+                        getFile().getName(), getFile().toPath())
                 .whenComplete(
                         (status, failure) ->
                                 main(

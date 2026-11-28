@@ -1,4 +1,4 @@
-# EasySpawners v0.3.0
+# EasySpawners v0.3.1
 
 EasySpawners macht normale Minecraft-Spawner zu einer Einnahmequelle ohne physische Mobs. Spieler bauen Naturspawner mit Behutsamkeit ab, platzieren sie an ihrem Standort und fassen gleiche Typen zu einem Stack zusammen. Der erzeugte Loot bleibt zunächst virtuell und lässt sich im Menü verkaufen oder als Item entnehmen.
 
@@ -23,6 +23,8 @@ Mit `/easyspawners list [Seite]` findest du deine gespeicherten Spawner auch in 
 
 Eine Übergabe beginnt mit `/easyspawners transfer Spieler` am angesehenen Spawner. Der Empfänger muss innerhalb von 60 Sekunden ebenfalls am Spawner `/easyspawners accept` eingeben. Stack, Loot und Guthaben gehen mit; alte Mitverwalter werden entfernt. `/easyspawners transfer cancel` zieht eigene offene Angebote zurück.
 
+Beim Start erscheint ein bernsteinfarbenes Banner mit Pluginversion und Plattform.
+
 ## Nachlesen
 
 Im [Handbuch](https://thelightrixx.github.io/EasySpawners/) findest du [Installation](docs/index.html#/installation), [erste Schritte](docs/index.html#/schnellstart), [Befehle](docs/index.html#/befehle) und [Sicherungen](docs/index.html#/betrieb). `docs/index.html` funktioniert auch offline.
@@ -31,7 +33,7 @@ Prüfe vor dem Einsatz das Zusammenspiel mit deiner EconomySystem-Version, MySQL
 
 ## Download und eigener Build
 
-Im [Release v0.3.0](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.3.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.3.1](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.3.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.
 

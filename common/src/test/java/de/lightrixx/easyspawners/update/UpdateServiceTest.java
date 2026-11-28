@@ -84,6 +84,18 @@ class UpdateServiceTest {
     }
 
     @Test
+    void updateFolderCannotReplaceTheRunningJar() throws Exception {
+        byte[] jar = jar("v0.1.1-alpha");
+        Path original = folder.resolve("EasySpawners.jar");
+        Files.writeString(original, "laufende JAR");
+        try (var service = service(jar, checksum(jar), release("v0.1.1-alpha", true))) {
+            assertThrows(CompletionException.class,
+                    () -> service.stage(config("Alpha"), folder, "EasySpawners.jar", original).join());
+            assertEquals("laufende JAR", Files.readString(original));
+        }
+    }
+
+    @Test
     void stagesVerifiedJarUnderInstalledFilename() throws Exception {
         byte[] jar = jar("v0.1.1-alpha");
         try (var service = service(jar, checksum(jar), release("v0.1.1-alpha", true))) {
