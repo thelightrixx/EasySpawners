@@ -1,0 +1,56 @@
+# =========================================================
+# EasySpawners - Allgemeine Konfiguration (Paper)
+# Entwickelt von: lightrixx
+# Ordner: plugins/EasySpawners/config/
+# Nach Änderungen: /easyspawners-reload; MySQL/Instanz benötigen Neustart.
+# =========================================================
+config-version: '2026-11-28'
+
+# Leer: eine eindeutige Kennung wird in instance-id.txt gespeichert.
+# Beim Kopieren auf einen ANDEREN Paper-Server instance-id.txt dort entfernen
+# und eine eventuell hier eingetragene Kennung leeren.
+instance-id: ''
+speicher:
+  typ: mysql
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    datenbank: easyspawners
+    benutzer: easyspawners
+    passwort: ''
+    use-ssl: false
+    pool-max: 4
+general:
+  # Leere Liste: alle Welten. Trial-Spawner werden nicht umgewandelt.
+  worlds: []
+  stack-limit: 64
+  storage-hours: 8.0
+  activation-radius: 16.0
+  min-cycle-ticks: 200
+  max-cycle-ticks: 800
+  # Die Produktion läuft in Server-Ticks; es gibt keine Offline-Nachberechnung.
+  checkpoint-seconds: 5
+  chunks-per-tick: 2
+  io-queue-limit: 1024
+  # Verhindert große Mengen neuer Item-Entities durch einen einzigen Klick.
+  drop-stacks-per-action: 16
+economy:
+  # Muss zur Währungsgenauigkeit von EconomySystem passen.
+  decimal-places: 2
+  manager-share-percent: 40
+  retry-seconds: 30
+
+# Öffentliche GitHub-Releases. Leer deaktiviert die Update-Prüfung.
+# Updates werden für den nächsten normalen Neustart vorbereitet.
+update:
+  github-repository: 'thelightrixx/EasySpawners'
+  channel: Alpha
+  auto-check-beim-start: true
+  intervall-minuten: 60
+  bestaetigung-fuer-apply: true
+
+# Eine Permission easyspawners.<gruppe> aktiviert das zugehörige Bündel.
+# Besitzrechte werden dadurch nicht umgangen.
+rang-buendel:
+  default: [easyspawners.use, easyspawners.mine, easyspawners.version]
+  admin: [easyspawners.admin, easyspawners.use, easyspawners.mine, easyspawners.version]

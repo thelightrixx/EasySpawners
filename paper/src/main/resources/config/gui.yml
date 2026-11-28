@@ -1,0 +1,10 @@
+# EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
+config-version: '2026-11-28'
+title: '<dark_gray>Spawner · <red><type></red> · <page>/<pages>'
+buttons:
+  previous: {slot: 45, material: ARROW, name: '<yellow>Vorherige Seite'}
+  sell: {slot: 48, material: EMERALD, name: '<green>Alles verkaufen'}
+  take: {slot: 49, material: CHEST, name: '<yellow>Ins Inventar entnehmen'}
+  drop: {slot: 50, material: DROPPER, name: '<gold>In die Welt auswerfen'}
+  close: {slot: 52, material: BARRIER, name: '<red>Schließen'}
+  next: {slot: 53, material: ARROW, name: '<yellow>Nächste Seite'}

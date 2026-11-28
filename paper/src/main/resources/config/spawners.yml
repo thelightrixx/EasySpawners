@@ -1,0 +1,53 @@
+# Der Zielwert ist der erwartete Verkaufswert bei 20 TPS und dauerhafter
+# Aktivierung. Lootmengen werden aus Zielwert, Gewichten und Stückpreisen abgeleitet.
+# Zombie: bestätigter Shoppreis 0.15 -> 60 Rotten Flesh/Stunde -> 9.00 Spielgeld.
+# Andere Stückpreise sind STARTBEISPIELE und müssen mit dem Server-Shop
+# abgeglichen werden, weil entnommene Items dort ebenfalls verkäuflich sind.
+config-version: '2026-11-28'
+types:
+  zombie:
+    entity: ZOMBIE
+    name: Zombie-Spawner
+    money-per-hour: '9.00'
+    loot:
+      ROTTEN_FLESH: {price: '0.15', weight: 1}
+  skeleton:
+    entity: SKELETON
+    name: Skelett-Spawner
+    money-per-hour: '9.00'
+    loot:
+      BONE: {price: '0.15', weight: 3}
+      ARROW: {price: '0.15', weight: 1}
+  spider:
+    entity: SPIDER
+    name: Spinnen-Spawner
+    money-per-hour: '9.00'
+    loot:
+      STRING: {price: '0.15', weight: 3}
+      SPIDER_EYE: {price: '0.30', weight: 1}
+  cave_spider:
+    entity: CAVE_SPIDER
+    name: Höhlenspinnen-Spawner
+    money-per-hour: '9.00'
+    loot:
+      STRING: {price: '0.15', weight: 3}
+      SPIDER_EYE: {price: '0.30', weight: 1}
+  blaze:
+    entity: BLAZE
+    name: Lohen-Spawner
+    money-per-hour: '9.00'
+    loot:
+      BLAZE_ROD: {price: '0.75', weight: 1}
+  magma_cube:
+    entity: MAGMA_CUBE
+    name: Magmawürfel-Spawner
+    money-per-hour: '9.00'
+    loot:
+      MAGMA_CREAM: {price: '0.45', weight: 1}
+  silverfish:
+    entity: SILVERFISH
+    name: Silberfischchen-Spawner
+    money-per-hour: '9.00'
+    # Silberfischchen haben keinen normalen Item-Drop; dies ist ein eigener Loot.
+    loot:
+      IRON_NUGGET: {price: '0.05', weight: 1}

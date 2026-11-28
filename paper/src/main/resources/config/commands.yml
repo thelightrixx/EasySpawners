@@ -1,0 +1,11 @@
+# =========================================================
+# EasySpawners - Befehle und Aliase
+# Aliase werden beim Start registriert; Änderungen benötigen Neustart.
+# =========================================================
+config-version: '2026-11-28'
+aliases:
+  root: [espawners, es]
+  version: [easyspawners-version, es-version]
+  reload: [easyspawners-reload, es-reload]
+  diagnostics: [easyspawners-diagnostics, es-diagnostics]
+  update: [easyspawners-update, es-update]
