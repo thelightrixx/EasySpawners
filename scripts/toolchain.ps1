@@ -1,4 +1,4 @@
-# Shared by build and development scripts. ASCII for Windows PowerShell 5.1.
+﻿# Hilfsfunktionen für den lokalen Paper-Testserver (PowerShell 5.1 oder neuer).
 function Assert-ProjectPath([string]$Path, [string]$Root) {
     $prefix = [IO.Path]::GetFullPath($Root).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
     $resolved = [IO.Path]::GetFullPath($Path)
