@@ -1,7 +1,0 @@
-<section class="page" data-id="architektur" data-group="Projekt" data-title="Architektur und Projektstruktur"><h1>Architektur und Projektstruktur</h1><p class="lead">Maven-Parent, gemeinsames Modul und ein Paper-Pluginmodul folgen dem Referenzprojekt.</p>
-<pre data-lang="text" data-file="Projekt">EasySpawners/\n├── pom.xml        Parent und zentrale Versionen\n├── common/        Fachmodell, SQL, Economy-Vertrag und Utilities\n├── paper/         Plugin, Events, GUI, Commands und Ressourcen\n├── scripts/       Build, Version, Entwicklung und Prüfungen\n├── docs/          Eigenständiges Offline-Handbuch\n└── .github/       Build, Releases und Pages</pre>
-<h2>Modulgrenze</h2><p><code>common</code> kennt weder Bukkit, Paper noch Adventure. Unveränderliche Zustände, Produktion, Verkauf, SQL und Wartungswerkzeuge liegen hier. <code>paper</code> bindet diese an Minecraft an. Common wird in die eine installierbare Paper-JAR gepackt.</p>
-<h2>Threads</h2><p>Welt, Inventar, Spieler, GUI und Indizes gehören auf den Serverthread. SQL und Updates verwenden getrennte begrenzte Worker. Ein gemeinsamer Produktionsscheduler ersetzt einzelne Tasks je logischem Spawner.</p>
-<h2>Build</h2><p>JDK 25, Compiler-Ziel 21, zentrale Abhängigkeiten, UTF-8 und gefilterte Plugin-Version. Shade isoliert Hikari, MySQL und private Treiberabhängigkeiten. Services und Manifest-Version bleiben erhalten. Paper-eigene Bibliotheken werden nicht eingepackt.</p>
-<h2>Referenz</h2><p>Die vollständige Matrix steht unter <a href="#/referenzabgleich">Abgleich mit PunishSystem</a>.</p>
-</section>

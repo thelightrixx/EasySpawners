@@ -7,5 +7,8 @@ insert_final_newline = true
 indent_style = space
 indent_size = 4
 
-[*.{yml,yaml,xml}]
+[*.{xml,yml,yaml,json,html,css,js}]
 indent_size = 2
+
+[*.bat]
+end_of_line = crlf

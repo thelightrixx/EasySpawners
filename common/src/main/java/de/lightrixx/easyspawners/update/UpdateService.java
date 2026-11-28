@@ -40,6 +40,7 @@ public final class UpdateService implements AutoCloseable {
     public record Status(String text, Candidate candidate, long checkedAt) {}
 
     private final PluginVersion current;
+    private final String platform;
     private final Transport transport;
     private final ThreadPoolExecutor executor;
     private volatile Status status = new Status("noch nicht geprüft", null, 0);
@@ -49,6 +50,16 @@ public final class UpdateService implements AutoCloseable {
     }
 
     public UpdateService(String version, Transport transport) {
+        this(version, transport, "paper");
+    }
+
+    public UpdateService(String version, String platform) {
+        this(version, http(), platform);
+    }
+
+    public UpdateService(String version, Transport transport, String platform) {
+        if (!Set.of("paper", "paper-1.21").contains(platform)) throw new IllegalArgumentException("Unknown platform.");
+        this.platform = platform;
         current = PluginVersion.parse(version);
         this.transport = transport;
         executor =
@@ -107,7 +118,7 @@ public final class UpdateService implements AutoCloseable {
                                     .formatHex(MessageDigest.getInstance("SHA-256").digest(jar));
                     if (!actual.equals(expected))
                         throw new IOException("SHA256 stimmt nicht; keine Datei vorbereitet.");
-                    validateJar(jar, candidate.version().voll());
+                    validateJar(jar, candidate.version().voll(), platform);
                     Path folder = updateFolder.toAbsolutePath().normalize();
                     Path target = folder.resolve(installedFilename).normalize();
                     if (!target.getParent().equals(folder))
@@ -167,7 +178,7 @@ public final class UpdateService implements AutoCloseable {
             if (release.get("draft").getAsBoolean()) continue;
             var version = PluginVersion.tryParse(release.get("tag_name").getAsString());
             if (version.isEmpty() || !accepts(config.channel(), version.get())) continue;
-            String name = "EasySpawners-" + version.get().voll() + "-paper.jar";
+            String name = "EasySpawners-" + version.get().voll() + "-" + platform + ".jar";
             URI jar = null, sums = null;
             for (var element : release.getAsJsonArray("assets")) {
                 var asset = element.getAsJsonObject();
@@ -219,7 +230,7 @@ public final class UpdateService implements AutoCloseable {
         return uri;
     }
 
-    private static void validateJar(byte[] bytes, String version) throws IOException {
+    private static void validateJar(byte[] bytes, String version, String platform) throws IOException {
         try (var zip = new ZipInputStream(new ByteArrayInputStream(bytes))) {
             for (var entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
                 if (!entry.getName().equals("plugin.yml")) continue;
@@ -235,6 +246,7 @@ public final class UpdateService implements AutoCloseable {
                 if (!(document instanceof java.util.Map<?, ?> values)
                         || !"EasySpawners".equals(values.get("name"))
                         || !version.equals(values.get("version"))
+                        || !(platform.equals("paper-1.21") ? "1.21.8" : "26.1").equals(String.valueOf(values.get("api-version")))
                         || !"de.lightrixx.easyspawners.EasySpawnersPlugin"
                                 .equals(values.get("main"))) {
                     throw new IOException(

@@ -51,7 +51,7 @@ public final class EasySpawnersPlugin extends JavaPlugin {
                 getSLF4JLogger().info(line);
             messages = new Messages(() -> settings);
             items = new SpawnerItems(this, () -> settings);
-            updates = new UpdateService(getPluginMeta().getVersion());
+            updates = new UpdateService(getPluginMeta().getVersion(), getServer().getMinecraftVersion().startsWith("1.21") ? "paper-1.21" : "paper");
             var economy = new EconomySystemAdapter(getServer());
             io = new IoQueue(settings.queueLimit());
             menus = new SpawnerMenus(this);

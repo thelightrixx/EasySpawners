@@ -1,9 +1,8 @@
 name: EasySpawners
 version: '${project.version}'
 main: de.lightrixx.easyspawners.EasySpawnersPlugin
-api-version: '26.1.2'
+api-version: '${api.version}'
 description: Virtuelle Money-Spawner mit MySQL und direkter EconomySystem-Anbindung
-author: lightrixx
 depend: [EconomySystem]
 commands:
   easyspawners:
@@ -18,3 +17,7 @@ permissions:
     default: op
   easyspawners.version:
     default: true
+
+authors: [lightrixx]
+folia-supported: false
+website: https://thelightrixx.github.io/EasySpawners/

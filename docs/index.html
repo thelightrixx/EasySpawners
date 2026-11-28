@@ -1,12 +1,36 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="light">
+<html lang="de" data-project="EasySpawners" data-theme="light">
 <head>
+<!-- Handbuchvorlage EasySpawners
+MIT License
+
+Copyright (c) 2026 lightrixx (de.lightrixx)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EasySpawners Handbuch</title>
-<meta name="description" content="Das EasySpawners Handbuch für Paper 26.x: Einrichtung, Money-Spawner, Loot, EconomySystem, Befehle, Konfiguration und Betrieb. Auch offline nutzbar.">
+<meta name="description" content="Virtuelle Money-Spawner mit MySQL und direkter EconomySystem-Anbindung. Deutsches Offline-Handbuch.">
 <script>
-(function(){try{var t=localStorage.getItem('easyspawners-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
+(function(){try{var t=localStorage.getItem(document.documentElement.getAttribute('data-project') + '-theme')||'system';var d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-pref',t);}catch(e){}})();
 </script>
 <style>
 /* JetBrains Mono, Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono), SIL Open Font License 1.1 (https://openfontlicense.org). Eingebettet, damit die Datei ohne Internet funktioniert. */
@@ -16,9 +40,9 @@
 @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
 /* =========================================================
-   EasySpawners Handbuch – Design
+   PunishSystem Handbuch – Design
    Kopfzeile und Seitenleiste folgen dem Farbschema.
-   Code-Panels bleiben dunkel, Hinweise behalten ihre semantischen Farben.
+   Code-Panels bleiben dunkel, Strafarten sind farbcodiert.
    ========================================================= */
 
 /* ---------- Tokens ---------- */
@@ -27,7 +51,7 @@
   --bg:#f5f6f8; --surface:#ffffff; --surface-2:#eef0f4; --hover:#e9ecf1;
   --text:#141a22; --text-2:#3a4451; --text-3:#5f6a79;
   --line:#dfe3e9; --line-2:#c9d0d9;
-  --accent:#ffffff; --accent-ink:#202020; --accent-soft:#ffffff;
+  --accent:#d62a1d; --accent-ink:#b51f14; --accent-soft:#fdeceb;
   --link:#1a56c4;
   --focus:#1a56c4;
 
@@ -49,7 +73,9 @@
   --danger:#b51f14; --danger-bg:#fdecea;
   --ok:#15753b; --ok-bg:#e8f6ed;
 
-  /* Allgemeine Akzente */
+  /* Strafarten */
+  --k-ban:#d62a1d; --k-timeout:#d97706; --k-mute:#7a4fe0; --k-freeze:#0a8fb0;
+  --k-kick:#5d6b7e; --k-warn:#b8870b; --k-none:var(--line-2);
 
   --mc-bg:#0b0e13;
 
@@ -63,7 +89,7 @@
   --bg:#171717; --surface:#202020; --surface-2:#282828; --hover:#303030;
   --text:#ededed; --text-2:#c2c2c2; --text-3:#a3a3a3;
   --line:#333333; --line-2:#484848;
-  --accent:#ffffff; --accent-ink:#ffffff; --accent-soft:#2b2b2b;
+  --accent:#ff6c5d; --accent-ink:#ff8e81; --accent-soft:#2c1714;
   --link:#86b6ff; --focus:#86b6ff;
 
   --chrome:#141414; --chrome-2:#202020; --chrome-line:#303030;
@@ -81,6 +107,8 @@
   --danger:#ff9a8f; --danger-bg:#2d1512;
   --ok:#82dca2; --ok-bg:#0e2318;
 
+  --k-ban:#ff6c5d; --k-timeout:#f59e2b; --k-mute:#a98bff; --k-freeze:#3cc4e4;
+  --k-kick:#a3a3a3; --k-warn:#e0b43a;
 }
 
 /* ---------- Grundlagen ---------- */
@@ -218,6 +246,12 @@ pre code{background:none;padding:0;white-space:pre;font-size:inherit;color:inher
 /* ---------- Befehlskarten ---------- */
 .cmd-card{--k:var(--k-none);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);margin:28px 0;overflow:hidden;scroll-margin-top:88px}
 .cmd-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--k)}
+.cmd-card[data-kind="ban"]{--k:var(--k-ban)}
+.cmd-card[data-kind="timeout"]{--k:var(--k-timeout)}
+.cmd-card[data-kind="mute"]{--k:var(--k-mute)}
+.cmd-card[data-kind="freeze"]{--k:var(--k-freeze)}
+.cmd-card[data-kind="kick"]{--k:var(--k-kick)}
+.cmd-card[data-kind="warn"]{--k:var(--k-warn)}
 .cmd-card>header{padding:20px 24px 2px 29px}
 .page .cmd-card h3{margin:0;font:600 20px/1.3 var(--mono);letter-spacing:-.015em;scroll-margin-top:88px}
 .cmd-card .desc{margin:8px 0 0;color:var(--text-2)}
@@ -490,17 +524,13 @@ details>div{padding:14px 18px 2px}
   .tbl tr,.cmd-card,.callout,details{break-inside:avoid}
 }
 
-
-/* White EasySpawners accents; layout and typography come from the copied handbook. */
-:root{--k-none:var(--line-2)}
-.brand .mark{border:1px solid var(--line-2);border-radius:7px}
-.hero-action.primary,.hero-action.primary:hover,.hero-action.primary:focus-visible{background:#fff;border-color:var(--line-2);color:#171717}
-.code :focus-visible,.wk-out :focus-visible{outline-color:#fff}
+/* Gemeinsame Eingaben fuer fachliche Offline-Rechner. */
 .wk-field input[type=number]{width:100%;border:1px solid var(--line-2);border-radius:var(--r-m);background:var(--bg);color:var(--text);font:500 14px/1.5 var(--mono);padding:9px 12px}
 .wk-field input[type=number]:focus{outline:2px solid var(--focus);outline-offset:0;border-color:transparent}
-.wk-result{display:block}.wk-result>b{display:block;font:500 21px/1.4 var(--display);color:var(--accent-ink);margin-bottom:12px}
+.wk-field input[aria-invalid="true"]{border-color:var(--danger)}
+.wk-result.error{color:var(--danger)}
+.plot-plan{display:block;width:100%;height:auto}
 .license-text{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--mono)}
-
 </style>
 </head>
 <body>
@@ -512,7 +542,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#ffffff"/><g fill="none" stroke="#171717" stroke-width="1.25" stroke-linejoin="round"><path d="m14 5 9 4.5V19l-9 4.5L5 19V9.5Z"/><path d="m5 9.5 9 4.5 9-4.5M14 14v9.5M5 12.75l9 4.5 9-4.5M5 16l9 4.5 9-4.5M8 11v9.5M11 12.5V22M17 12.5V22M20 11v9.5M8 8l9 4.5M11 6.5l9 4.5M8 11l9-4.5M11 12.5l9-4.5"/></g></svg>EasySpawners <small>Handbuch</small></button>
-  <span class="ver">v0.1.0-alpha</span>
+  <span class="ver">v0.2.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -529,28 +559,28 @@ details>div{padding:14px 18px 2px}
   <nav class="sidebar" id="sidebar" aria-label="Handbuch"></nav>
 
   <main id="main" tabindex="-1">
+
+<!-- =============================== START =============================== -->
+
 <section class="page" data-id="ueberblick" data-group="Start" data-title="Überblick und Wegweiser"><h1>EasySpawners Handbuch</h1><p class="lead">EasySpawners verwandelt natürlich vorkommende Spawner in eine passive Einnahmequelle. Virtueller Loot und direkte Auszahlungen über EconomySystem auf Paper 26.x.</p>
-<div class="hero"><div class="hero-copy"><h2>Finden. Platzieren. Sammeln.</h2><p>Mehrere Spawner desselben Typs lassen sich in einem Block zusammenfassen und gemeinsam verwalten. Physische Mobs entstehen dabei nicht.</p><p><strong>Aktueller Stand: v0.1.0-alpha</strong> · Entwickelt von lightrixx</p></div><div class="hero-art"><svg viewBox="0 0 244 214" role="img" aria-label="Ein Stack sammelt virtuellen Loot"><rect x="29" y="15" width="164" height="164" rx="20" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="3"/><path d="M29 58h164M29 97h164M29 136h164M70 15v164M111 15v164M152 15v164" stroke="var(--line-2)" stroke-width="3"/><rect x="82" y="69" width="58" height="58" rx="12" fill="#ffffff" stroke="var(--line-2)"/><path d="M98 86h25m-25 12h19m-19 12h25M98 86v24" stroke="#171717" stroke-width="4" stroke-linecap="round"/><rect x="115" y="153" width="106" height="41" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="168" y="179" text-anchor="middle" fill="var(--text)" font-family="system-ui" font-size="17">64 × Spawner</text></svg></div></div>
+<div class="hero"><div class="hero-copy"><h2>Finden. Platzieren. Sammeln.</h2><p>Mehrere Spawner desselben Typs lassen sich in einem Block zusammenfassen und gemeinsam verwalten. Physische Mobs entstehen dabei nicht.</p><p><strong>Aktueller Stand: v0.2.0</strong> · Entwickelt von lightrixx</p></div><div class="hero-art"><svg viewBox="0 0 244 214" role="img" aria-label="Ein Stack sammelt virtuellen Loot"><rect x="29" y="15" width="164" height="164" rx="20" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="3"/><path d="M29 58h164M29 97h164M29 136h164M70 15v164M111 15v164M152 15v164" stroke="var(--line-2)" stroke-width="3"/><rect x="82" y="69" width="58" height="58" rx="12" fill="#ffffff" stroke="var(--line-2)"/><path d="M98 86h25m-25 12h19m-19 12h25M98 86v24" stroke="#171717" stroke-width="4" stroke-linecap="round"/><rect x="115" y="153" width="106" height="41" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="168" y="179" text-anchor="middle" fill="var(--text)" font-family="system-ui" font-size="17">64 × Spawner</text></svg></div></div>
 <div class="cards"><a class="card" href="#/installation"><b>Plugin einrichten</b><span>Voraussetzungen, MySQL und erster Start.</span></a><a class="card" href="#/schnellstart"><b>Als Spieler beginnen</b><span>Behutsamkeit, Stacking, GUI und Freigaben.</span></a><a class="card" href="#/konfiguration"><b>Server abstimmen</b><span>Produktion, Preise, Rechte und Gestaltung.</span></a><a class="card" href="#/betrieb"><b>Zuverlässig betreiben</b><span>Sicherung, Diagnose und Wiederherstellung.</span></a></div>
 <h2>Funktionsumfang</h2><div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Verhalten</th></tr></thead><tbody><tr><td>Beschaffung</td><td>Neue und vorhandene Standard-Spawner beim Chunkladen erkennen.</td></tr><tr><td>Produktion</td><td>Geladener Chunk und Spieler innerhalb von 16 Blöcken; keine Offline-Nachberechnung.</td></tr><tr><td>Skalierung</td><td>Manuelles Stacking gleicher Typen, standardmäßig bis 64.</td></tr><tr><td>Bedienung</td><td>Loot ansehen, verkaufen, ins Inventar entnehmen oder auswerfen.</td></tr><tr><td>Wirtschaft</td><td>Direkte EconomyApi und 40/60-Aufteilung bei Mitverwaltern.</td></tr><tr><td>Speicherung</td><td>MySQL, asynchrone Checkpoints, Revisionen und Übergabejournale.</td></tr></tbody></table></div>
 <h2 data-anchor="offline">Offline lesen</h2><p>Die Suche öffnest du mit <kbd>Strg K</kbd> oder <kbd>/</kbd>. Codeblöcke lassen sich kopieren, Kapitel direkt verlinken. Das Handbuch funktioniert lokal ohne Internet. Das Farbschema wechselt zwischen System, Hell und Dunkel.</p><div class="callout warn"><div><strong class="ttl">Alpha und Verifikation</strong><p>Automatisierte Tests ersetzen keinen gemeinsamen Livetest mit Paper, echtem MySQL, EconomySystem und deinen Claim-Plugins.</p></div></div>
 </section>
 
-
-<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
-<h2>Voraussetzungen</h2><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper 26.3 als Hauptziel; zusätzlicher API-Build gegen 26.1.2.</td></tr><tr><td>Java</td><td>Java 25 für Paper 26.x. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
-<h2>Einrichtung</h2><ol class="steps"><li><strong>Dateien ablegen</strong>Lege genau eine <code>EasySpawners-v0.1.0-alpha-paper.jar</code> und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.2.0: genau eine Variante wählen. <code>EasySpawners-v0.2.0-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.2.0-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
+<h2>Voraussetzungen</h2><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
+<h2>Einrichtung</h2><ol class="steps"><li><strong>Dateien ablegen</strong>Lege genau eine <code>EasySpawners-v0.2.0-paper.jar</code> und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
 <h2>Verbindung</h2><pre data-lang="yaml" data-file="config/general.yml (Auszug)">speicher:\n  typ: mysql\n  mysql:\n    host: 127.0.0.1\n    port: 3306\n    datenbank: easyspawners\n    benutzer: easyspawners\n    passwort: 'DEIN_PASSWORT'\n    use-ssl: false\n    pool-max: 4</pre><p>Der Datenbankbenutzer benötigt Lesen, Einfügen, Ändern, Löschen und das Anlegen der Tabellen im EasySpawners-Schema. Spätere Schemaänderungen können weitere DDL-Rechte erfordern.</p>
 <h2>Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
 </section>
-
 
 <section class="page" data-id="schnellstart" data-group="Start" data-title="Schnellstart für Spieler"><h1>Schnellstart für Spieler</h1><p class="lead">Vom gefundenen Naturspawner bis zur ersten Auszahlung.</p>
 <ol class="steps"><li><strong>Spawner finden</strong>Ein unplatzierter Naturspawner produziert noch nichts.</li><li><strong>Mit Behutsamkeit abbauen</strong>Nutze eine Behutsamkeits-Spitzhacke und ausreichend Inventarplatz.</li><li><strong>Am Wunschort platzieren</strong>Du wirst Besitzer. Ein Spieler in Reichweite und ein geladener Chunk aktivieren die Produktion.</li><li><strong>Rechtsklick: GUI</strong>Verkaufe den Bestand oder entnimm als Besitzer echte Items.</li><li><strong>Stack vergrößern</strong>Rechtsklick mit gleichem Spawner-Item fügt eines hinzu, schleichend den möglichen Handbestand.</li></ol>
 <h2>Mitverwalter</h2><p>Sieh den Spawner aus höchstens sechs Blöcken Entfernung an: <code>/easyspawners trust Spielername</code>. Mit <code>untrust</code> entfernst du die Freigabe. Nur der Besitzer ändert Freigaben.</p><div class="callout"><div><strong class="ttl">Was eine Freigabe erlaubt</strong><p>Mitverwalter dürfen stacken, verkaufen und leere Spawner abbauen. Nur der Besitzer entnimmt oder verwirft physischen Loot. Vertraue deshalb nur Spielern, denen du auch den Spawner selbst anvertrauen möchtest.</p></div></div>
 <h2>Umziehen</h2><p>Leere den Speicher. Normaler Abbau nimmt einen Spawner mit; schleichender Abbau den gesamten Stack. Beim Neuplatzieren wird der platzierende Spieler Besitzer.</p>
 </section>
-
 
 <section class="page" data-id="beschaffung" data-group="Spawner" data-title="Welt und Beschaffung"><h1>Welt und Beschaffung</h1><p class="lead">Neue und vorhandene Standard-Spawner werden ohne weltweiten Vollscan erfasst.</p>
 <h2>Erkennung</h2><p>Eine begrenzte Warteschlange prüft Blockentitäten geladener Chunks. Dies gilt beim Start für bereits geladene Chunks und beim weiteren Laden oder Generieren. Alte ungeladene Spawner werden beim nächsten Chunkladen erkannt. MySQL speichert ihren Zustand; die Blockmarkierung dient der Identität.</p>
@@ -560,14 +590,12 @@ details>div{padding:14px 18px 2px}
 <h2>Welten und Schutz</h2><p><code>general.worlds: []</code> aktiviert alle Welten. Eine Liste begrenzt die Funktion. Interaktion und Abbau berücksichtigen Bukkit-Schutzereignisse. Explosionen und Kolben geben Spawner nicht als kostenlose Items aus. Konkrete Claim-Plugins benötigen einen gemeinsamen Test.</p>
 </section>
 
-
 <section class="page" data-id="produktion" data-group="Spawner" data-title="Virtuelle Produktion"><h1>Virtuelle Produktion</h1><p class="lead">Die Produktion läuft in Server-Ticks. Bis zur Entnahme bleibt der Loot virtuell.</p>
 <h2>Aktivierung</h2><ul><li>Der Spawner ist platziert und hat einen Besitzer.</li><li>Die Welt ist aktiviert und der Chunk geladen.</li><li>Ein Spieler außer einem Zuschauer befindet sich im Aktivierungsradius.</li><li>Der Speicher hat Platz und kein offener Vorgang sperrt den Spawner.</li></ul><p>Der Besitzer muss nicht selbst anwesend sein. Mehrere Spieler erhöhen die Rate nicht.</p>
 <h2>Intervalle</h2><p>Ein gemeinsamer Scheduler prüft aktive Spawner einmal pro Sekunde. Ausgabecycles liegen standardmäßig zwischen 200 und 800 Ticks. Bruchteilszähler bewahren kleine Mengen. Die Gewichte des Lootprofils bestimmen die Itemauswahl.</p><p>Maßgeblich ist der konfigurierte durchschnittliche Stundenwert, keine unveränderte Vanilla-Mobdropmenge.</p>
 <h2>Pause</h2><p>Entfernte Spieler, ungeladene Chunks und voller Speicher pausieren die Produktion. Offline-Zeit wird nicht nachberechnet. Unter 20 TPS läuft die Produktionszeit langsamer als reale Zeit.</p>
 <h2>Kapazität</h2><p>Standardmäßig etwa acht aktive Stunden pro enthaltenem Spawner. Ganze Itemzahlen werden pro Einzelspawner aufgerundet; die Kapazität wächst mit dem Stack. Nach dem Leeren gibt es keinen rückwirkenden Ertrag für die Zeit mit vollem Speicher.</p>
 </section>
-
 
 <section class="page" data-id="stacking" data-group="Spawner" data-title="Stacking und Abbau"><h1>Stacking und Abbau</h1><p class="lead">Ein Block enthält mehrere Spawner desselben Typs. Einkommen und Speicher wachsen proportional.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Aktion</th><th scope="col">Bedienung</th></tr></thead><tbody><tr><td>Einen hinzufügen</td><td>Rechtsklick mit gleichem Spawner-Item.</td></tr><tr><td>Handbestand hinzufügen</td><td>Schleichender Rechtsklick mit gleichem Typ bis zum Limit.</td></tr><tr><td>Einen abbauen</td><td>Behutsamkeits-Spitzhacke.</td></tr><tr><td>Alle abbauen</td><td>Schleichend mit Behutsamkeits-Spitzhacke.</td></tr></tbody></table></div>
@@ -576,14 +604,12 @@ details>div{padding:14px 18px 2px}
 <h2>Konfigurationsänderungen</h2><p>Ein kleineres Limit zerteilt bestehende Blöcke nicht automatisch. Teste veränderte Raten und Kapazitäten an einer Kopie. Entferne keine Lootart aus Profilen, solange sie noch in Speichern vorkommt.</p>
 </section>
 
-
 <section class="page" data-id="gui" data-group="Bedienung" data-title="Inventar-GUI"><h1>Inventar-GUI</h1><p class="lead">Eine schreibgeschützte Übersicht zeigt den Loot auf mehreren Seiten und trennt Verkauf und physische Ausgabe.</p>
 <h2>Aufbau</h2><p>Das Menü hat 54 Plätze und zeigt bis zu 36 Loot-Anzeigestacks pro Seite. Pfeile wechseln die Seite. Angezeigte Items können nicht frei verschoben werden.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Knopf</th><th scope="col">Wirkung</th><th scope="col">Zugriff</th></tr></thead><tbody><tr><td>Alles verkaufen</td><td>Reserviert den Bestand und zahlt aus.</td><td>Besitzer und Mitverwalter</td></tr><tr><td>Ins Inventar entnehmen</td><td>Entnimmt die passende Menge; Rest bleibt gespeichert.</td><td>Besitzer</td></tr><tr><td>In die Welt auswerfen</td><td>Begrenzt physische Stacks am Block ausgeben.</td><td>Besitzer</td></tr><tr><td>Pfeile / Schließen</td><td>Seiten wechseln oder Menü schließen.</td><td>Besitzer und Mitverwalter</td></tr></tbody></table></div>
 <h2>Ausgabe und gleichzeitige Bedienung</h2><p>Auswerfen ist standardmäßig auf 16 Itemstacks pro Aktion begrenzt. Bei Übergaben werden Rechte, Entfernung und Inventar erneut geprüft. Der betreffende Spawner bleibt während der Verarbeitung gesperrt. Ein unklarer Absturzverlauf kann eine manuelle Prüfung erfordern.</p>
 <h2>Gestaltung</h2><p><a href="#/gui-konfiguration">gui.yml</a> enthält Titel, Materialien und Bedienplätze. Die Knöpfe brauchen eindeutige Plätze zwischen 45 und 53.</p>
 </section>
-
 
 <section class="page" data-id="economy" data-group="Bedienung" data-title="EconomySystem und Auszahlungen"><h1>EconomySystem und Auszahlungen</h1><p class="lead">Ausschließlich die öffentliche EconomyApi des verlinkten EconomySystem wird direkt angebunden.</p>
 <h2>API</h2><p>Der ServicesManager liefert <code>de.Minefalo.economySystem.api.EconomyApi</code>. Ohne verbindlich veröffentlichtes Maven-API-Artefakt bindet der Adapter diese öffentliche Schnittstelle beim Start. Interne Economy-Dienste werden nicht aufgerufen.</p><p>Erforderlich ist <code>erstatten(UUID, UUID, String, BigDecimal, String, String)</code> mit dauerhafter Transaktions-ID und asynchronem Ergebnis. Ein inkompatibler Anbieter führt zu einer Startdiagnose. Quelle: <a href="https://github.com/minefalo/EconomySystem">minefalo/EconomySystem</a>.</p>
@@ -592,7 +618,6 @@ details>div{padding:14px 18px 2px}
 <h2>Shoppreise</h2><p>Interne Stückpreise sind keine automatische Verbindung zu einem Shop. Andere Ankaufspreise ändern den tatsächlichen Ertrag physisch entnommener Drops. Stimme deine Shops und Lootprofile aufeinander ab.</p>
 </section>
 
-
 <section class="page" data-id="balancing" data-group="Bedienung" data-title="Balancing und Ertragsrechner"><h1>Balancing und Ertragsrechner</h1><p class="lead">Startwert: 9 Spielgeld je Spawner und aktiver Stunde. Bei 0,15 pro Rotten Flesh sind das durchschnittlich 60 Stück.</p>
 <h2>Startwerte</h2><p>Alle Typen zielen auf ähnlichen Stundenwert. Die Menge hängt vom gewichteten mittleren Stückpreis ab. Ein 64er-Stack erreicht rechnerisch 576 Spielgeld pro aktiver Stunde.</p><div class="callout warn"><div><strong class="ttl">Verhältnis zur aktiven Farm</strong><p>Ein gemessener aktiver Stundenverdienst fehlt noch. Das gewünschte Verhältnis von 10–20 % lässt sich deshalb bisher nicht bestätigen. 576 pro Stunde entsprechen diesem Bereich bei etwa 2.880 bis 5.760 aktiver Farmleistung pro Stunde.</p></div></div>
 <h2>Rechner</h2><div class="wk" id="balanceCalculator"><div class="wk-grid"><div class="wk-field"><label for="hourlyRate">Spielgeld / Spawner / Stunde</label><input id="hourlyRate" type="number" min="0.01" step="0.01" value="9"></div><div class="wk-field"><label for="itemPrice">Preis je Item</label><input id="itemPrice" type="number" min="0.001" step="0.01" value="0.15"></div><div class="wk-field"><label for="stackCount">Enthaltene Spawner</label><input id="stackCount" type="number" min="1" max="4096" value="64"></div><div class="wk-field"><label for="storageHours">Aktive Speicherstunden</label><input id="storageHours" type="number" min="0.01" max="168" value="8"></div></div><output id="balanceResult" class="wk-result" aria-live="polite"></output><p class="wk-note">Rechenhilfe für einen festen Itempreis. Gewichte, Rundung, Cycle-Rest, Pausen und TPS beeinflussen konkrete Zeitfenster.</p></div>
@@ -600,13 +625,11 @@ details>div{padding:14px 18px 2px}
 <h2>Abstimmen</h2><p>Miss eine aktive Farmstunde. Nimm davon 10–20 % als Ziel für 64 Spawner und teile durch 64. Beobachte die aktiven Blöcke und Geldmenge im Testbetrieb, bevor du die Rate erhöhst.</p>
 </section>
 
-
-<section class="page" data-id="befehle" data-group="Verwaltung" data-title="Befehle und Aliase"><h1>Befehle und Aliase</h1><p class="lead">Hauptbefehl: /easyspawners. Zusätzliche Kurzformen stehen in commands.yml.</p>
-<div class="command-tools"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="z. B. update oder trust"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandCount" aria-live="polite"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Befehle.</p><div id="commandIndex"><div class="tbl"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Permission</th></tr></thead><tbody><tr><td><code>help</code></td><td>Hilfe und Bedienung.</td><td>öffentlich</td></tr><tr><td><code>version</code></td><td>Plugin-, Common-, Paper- und Java-Version.</td><td>easyspawners.version</td></tr><tr><td><code>info</code></td><td>Angesehener Spawner, max. 6 Blöcke.</td><td>easyspawners.use + Zugriff</td></tr><tr><td><code>trust|untrust Spieler|UUID</code></td><td>Freigaben verwalten.</td><td>easyspawners.use + Besitzer</td></tr><tr><td><code>give Spieler Typ [Anzahl]</code></td><td>Markierte Items für Tests und Administration.</td><td>easyspawners.admin</td></tr><tr><td><code>reload</code></td><td>Konfiguration prüfen und laden.</td><td>easyspawners.admin</td></tr><tr><td><code>stats</code></td><td>Aktive/geladene Spawner und offene Vorgänge.</td><td>easyspawners.admin</td></tr><tr><td><code>diagnostics</code></td><td>Status, Versionen und Instanz.</td><td>easyspawners.admin</td></tr><tr><td><code>transactions</code></td><td>Offene Verkäufe und Item-Übergaben.</td><td>easyspawners.admin</td></tr><tr><td><code>resolve ID accept|rollback confirm</code></td><td>Manuell geprüften Item-Vorgang abschließen.</td><td>easyspawners.admin</td></tr><tr><td><code>update check|status|apply confirm</code></td><td>Releases prüfen und vorbereiten.</td><td>easyspawners.admin</td></tr></tbody></table></div></div><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
+<section class="page" data-id="befehle" data-group="Verwaltung" data-title="Befehle und Aliase"><h1>Befehle und Aliase</h1><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p><p class="lead">Hauptbefehl: /easyspawners. Zusätzliche Kurzformen stehen in commands.yml.</p>
+<div id="commandIndex"><div class="tbl"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Permission</th></tr></thead><tbody><tr><td><code>help</code></td><td>Hilfe und Bedienung.</td><td>öffentlich</td></tr><tr><td><code>version</code></td><td>Plugin-, Common-, Paper- und Java-Version.</td><td>easyspawners.version</td></tr><tr><td><code>info</code></td><td>Angesehener Spawner, max. 6 Blöcke.</td><td>easyspawners.use + Zugriff</td></tr><tr><td><code>trust|untrust Spieler|UUID</code></td><td>Freigaben verwalten.</td><td>easyspawners.use + Besitzer</td></tr><tr><td><code>give Spieler Typ [Anzahl]</code></td><td>Markierte Items für Tests und Administration.</td><td>easyspawners.admin</td></tr><tr><td><code>reload</code></td><td>Konfiguration prüfen und laden.</td><td>easyspawners.admin</td></tr><tr><td><code>stats</code></td><td>Aktive/geladene Spawner und offene Vorgänge.</td><td>easyspawners.admin</td></tr><tr><td><code>diagnostics</code></td><td>Status, Versionen und Instanz.</td><td>easyspawners.admin</td></tr><tr><td><code>transactions</code></td><td>Offene Verkäufe und Item-Übergaben.</td><td>easyspawners.admin</td></tr><tr><td><code>resolve ID accept|rollback confirm</code></td><td>Manuell geprüften Item-Vorgang abschließen.</td><td>easyspawners.admin</td></tr><tr><td><code>update check|status|apply confirm</code></td><td>Releases prüfen und vorbereiten.</td><td>easyspawners.admin</td></tr></tbody></table></div></div><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
 <h2>Aliase</h2><p>Standard: <code>/espawners</code>, <code>/es</code>, <code>/es-version</code>, <code>/es-reload</code>, <code>/es-diagnostics</code>, <code>/es-update</code> sowie längere Varianten. Bereits belegte Aliase werden mit Loghinweis übersprungen. <code>/es-update check</code> entspricht <code>/easyspawners update check</code>.</p>
 <h2>Freigabe-Eingaben</h2><p>Spielernamen müssen online oder im Servercache bekannt sein. Verwende für andere Spieler eine UUID. Es gibt keine blockierende externe Namensabfrage.</p>
 </section>
-
 
 <section class="page" data-id="permissions" data-group="Verwaltung" data-title="Permissions und Rang-Bündel"><h1>Permissions und Rang-Bündel</h1><p class="lead">Serverrechte und Besitz am konkreten Spawner sind getrennte Prüfungen.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Permission</th><th scope="col">Standard</th><th scope="col">Wirkung</th></tr></thead><tbody><tr><td>easyspawners.use</td><td>alle Spieler</td><td>Platzieren und Bedienung.</td></tr><tr><td>easyspawners.mine</td><td>alle Spieler</td><td>Abbau mit passendem Werkzeug.</td></tr><tr><td>easyspawners.version</td><td>alle Spieler</td><td>Versionsinformationen.</td></tr><tr><td>easyspawners.admin</td><td>Operatoren</td><td>Verwaltung, Diagnose und Updates.</td></tr></tbody></table></div>
@@ -614,14 +637,12 @@ details>div{padding:14px 18px 2px}
 <h2>Besitz</h2><p>Adminrechte umgehen das Eigentum nicht. Besitzer und freigegebene Spieler verwalten den Block. Nur der Besitzer ändert Freigaben und entnimmt physischen Loot. Behutsamkeit, leerer Speicher und Schutzereignisse gelten zusätzlich.</p>
 </section>
 
-
 <section class="page" data-id="konfiguration" data-group="Konfiguration" data-title="Konfigurationsübersicht"><h1>Konfigurationsübersicht</h1><p class="lead">Fünf YAML-Dateien trennen die Einstellungen wie im Referenzprojekt.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><a href='#/general-konfiguration'>config/general.yml</a></td><td>MySQL, Produktion, Economy, Updates, Rang-Bündel.</td></tr><tr><td><a href='#/profile'>config/spawners.yml</a></td><td>Mobtypen, Loot, Preise und Stundenraten.</td></tr><tr><td><a href='#/nachrichten'>config/messages.yml</a></td><td>MiniMessage und Prefix.</td></tr><tr><td><a href='#/gui-konfiguration'>config/gui.yml</a></td><td>Titel und Bedienknöpfe.</td></tr><tr><td><a href='#/aliase'>config/commands.yml</a></td><td>Befehlsaliase.</td></tr></tbody></table></div>
 <h2>Ergänzen und validieren</h2><p>Start und Reload ergänzen fehlende Standardschlüssel. Eigene Werte, Listen und zusätzliche Schlüssel bleiben erhalten. Standardkommentare werden aktualisiert. Erst nach Prüfung von Wertebereichen, Profilen, Materialien und GUI-Plätzen wird der vorbereitete Dateisatz geschrieben.</p><p>Doppelte Schlüssel und ungültiges YAML werden abgewiesen. Geänderte vorhandene Dateien erhalten <code>.vor-config-update.bak</code>. Temporäre Dateien und atomarer Ersatz werden verwendet, soweit das Dateisystem dies unterstützt.</p>
 <h2>Reload</h2><p><code>/easyspawners reload</code> oder <code>/easyspawners-reload</code> lädt Einstellungen und schließt offene Menüs. MySQL, Instanzkennung und Queue-Größe benötigen Neustart. Bei Fehlern bleibt die bisher aktive Konfiguration bestehen.</p>
 <h2>Migration</h2><p>Alte <code>config.yml</code>, <code>messages.yml</code>, <code>gui.yml</code> und <code>spawners.yml</code> direkt im Pluginordner werden bei Bedarf übernommen. MySQL-Schlüssel werden übersetzt. Quellen bleiben als <code>.vor-config-split.bak</code> erhalten. Vorhandene neue Dateien haben Vorrang.</p>
 </section>
-
 
 <section class="page" data-id="general-konfiguration" data-group="Konfiguration" data-title="Allgemeine Einstellungen"><h1>Allgemeine Einstellungen</h1><p class="lead">MySQL, Tickverhalten, Wirtschaft und Wartung.</p>
 <h2>Hinweise</h2><p><code>instance-id</code> bleibt gewöhnlich leer. Die automatisch erzeugte <code>instance-id.txt</code> bleibt über Neustarts stabil. Ein geklonter zweiter Server braucht eine andere Kennung. Das Passwort wird nicht in der Diagnose ausgegeben.</p><p>Die Update-Quelle ist auf das öffentliche Repository thelightrixx/EasySpawners eingestellt. Ein leerer Wert deaktiviert die Netzwerkanfragen.</p><h2>Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/general.yml"># =========================================================
@@ -670,7 +691,7 @@ economy:
 # Updates werden für den nächsten normalen Neustart vorbereitet.
 update:
   github-repository: &#x27;thelightrixx/EasySpawners&#x27;
-  channel: Alpha
+  channel: Release
   auto-check-beim-start: true
   intervall-minuten: 60
   bestaetigung-fuer-apply: true
@@ -681,7 +702,6 @@ rang-buendel:
   default: [easyspawners.use, easyspawners.mine, easyspawners.version]
   admin: [easyspawners.admin, easyspawners.use, easyspawners.mine, easyspawners.version]</pre>
 </section>
-
 
 <section class="page" data-id="profile" data-group="Konfiguration" data-title="Lootprofile und Preise"><h1>Lootprofile und Preise</h1><p class="lead">Zielwert je Stunde und eine gewichtete Auswahl physisch entnehmbarer Items.</p>
 <h2>Hinweise</h2><p><code>entity</code> benennt den Bukkit-EntityType, <code>money-per-hour</code> den Erwartungswert je Einzelspawner. Jedes Lootmaterial braucht einen positiven Preis und ein relatives Gewicht.</p><p>Silberfischchen haben keinen normalen Itemdrop. Eisennuggets sind ausdrücklich eigener Loot. Alle Startpreise außer dem genannten Rotten-Flesh-Preis sind Vorschläge für deine Shopwirtschaft.</p><h2>Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/spawners.yml"># Der Zielwert ist der erwartete Verkaufswert bei 20 TPS und dauerhafter
@@ -739,7 +759,6 @@ types:
       IRON_NUGGET: {price: &#x27;0.05&#x27;, weight: 1}</pre>
 </section>
 
-
 <section class="page" data-id="nachrichten" data-group="Konfiguration" data-title="Nachrichten und Prefix"><h1>Nachrichten und Prefix</h1><p class="lead">Adventure und MiniMessage für konfigurierbare Texte.</p>
 <h2>Hinweise</h2><p>Je nach Nachricht sind <code>&lt;amount&gt;</code>, <code>&lt;type&gt;</code>, <code>&lt;count&gt;</code>, <code>&lt;owner&gt;</code>, <code>&lt;version&gt;</code> und weitere benannte Werte verfügbar. Eingesetzte Werte werden als Text behandelt; MiniMessage gestaltet die Vorlage.</p><p>Eigene Listen bleiben vollständig erhalten. Neue Standardzeilen werden daher nicht in eine angepasste Hilfeliste hineingemischt.</p><h2>Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/messages.yml"># =========================================================
 # EasySpawners - Nachrichten (Adventure / MiniMessage)
@@ -793,7 +812,6 @@ help:
   - &#x27;&lt;gray&gt;Admin nach manueller Prüfung: resolve ID accept|rollback confirm&#x27;</pre>
 </section>
 
-
 <section class="page" data-id="gui-konfiguration" data-group="Konfiguration" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Inventartitel und sechs Bedienknöpfe getrennt von Chatnachrichten.</p>
 <h2>Hinweise</h2><p>Knopfplätze müssen eindeutig zwischen 45 und 53 liegen. Materialien müssen gültige Items sein. Der Titel nutzt <code>&lt;type&gt;</code>, <code>&lt;page&gt;</code> und <code>&lt;pages&gt;</code>.</p><h2>Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/gui.yml"># EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
 config-version: &#x27;2026-11-28&#x27;
@@ -806,7 +824,6 @@ buttons:
   close: {slot: 52, material: BARRIER, name: &#x27;&lt;red&gt;Schließen&#x27;}
   next: {slot: 53, material: ARROW, name: &#x27;&lt;yellow&gt;Nächste Seite&#x27;}</pre>
 </section>
-
 
 <section class="page" data-id="aliase" data-group="Konfiguration" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updates.</p>
 <h2>Hinweise</h2><p>Erlaubt sind kleine Buchstaben, Ziffern, Unterstriche und Bindestriche. Belegte Namen werden nicht überschrieben. Eine leere Liste deaktiviert die zusätzlichen Aliase der Aktion.</p><h2>Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/commands.yml"># =========================================================
@@ -822,14 +839,12 @@ aliases:
   update: [easyspawners-update, es-update]</pre>
 </section>
 
-
 <section class="page" data-id="speicherung" data-group="Betrieb" data-title="MySQL und Instanzidentität"><h1>MySQL und Instanzidentität</h1><p class="lead">MySQL speichert Spawner, Freigaben, Loot und laufende Transaktionen.</p>
 <h2>Tabellen</h2><div class="tbl"><table><thead><tr><th scope="col">Tabellen</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td>es_spawner, es_stock, es_trust</td><td>Zustand, Lootmengen und Freigaben.</td></tr><tr><td>es_sale, es_payment</td><td>Verkäufe und feste Teilzahlungen.</td></tr><tr><td>es_transfer</td><td>Vorher-/Nachher-Zustände physischer Übergaben.</td></tr><tr><td>es_meta, es_instance</td><td>Schema und Instanz-Leases.</td></tr></tbody></table></div>
 <h2>Speichervertrag</h2><p>Eine begrenzte Queue mit einem Worker führt SQL-Aufgaben aus. Der Serverthread wartet nicht blockierend auf Futures. Schreibvorgänge vergleichen Revisionen; Konflikte sperren den Spawner zum Abgleich. Produktion erhält standardmäßig alle fünf Sekunden einen Checkpoint. Ein harter Abbruch kann unbestätigte Produktion verlieren.</p>
 <h2>Mehrere Server</h2><p>Jeder Paper-Server hat eine dauerhafte Instanzkennung. Daten sind nach Instanz und Welt getrennt. Ein Lease verhindert gleichzeitige Schreibzugriffe zweier Prozesse auf dieselbe Instanz.</p><p>Beim Klonen für einen anderen Server entferne dessen kopierte <code>instance-id.txt</code> und leere eine manuell gesetzte Kennung. Bei Wiederherstellung desselben Servers gehören Kennung, Welten und Datenbank zusammen.</p>
 <h2>Ausfallverhalten</h2><p>Blockmarkierungen helfen bei unterbrochener Erstregistrierung. Bereits registrierte, aber fehlende Daten werden nicht als leere neue Spawner angelegt. Während einer Datenbankstörung pausieren betroffene Aktionen und Produktion.</p>
 </section>
-
 
 <section class="page" data-id="betrieb" data-group="Betrieb" data-title="Sicherung und Wiederherstellung"><h1>Sicherung und Wiederherstellung</h1><p class="lead">Datenbank, Welten und dauerhafte Instanzkennung gehören in dieselbe konsistente Sicherung.</p>
 <h2>Backups</h2><p>Stoppe den Server regulär und sichere Welten, EasySpawners-Schema, Pluginordner inklusive <code>instance-id.txt</code> und die passende EconomySystem-Datenbank gemäß deren Dokumentation. Zugangsdaten bleiben geschützt.</p><p>Automatische YAML-Sicherungen ersetzen kein vollständiges Backup. <code>.pre-boot.bak.1</code> und <code>.pre-boot.bak.2</code> halten zwei Startstände.</p>
@@ -839,15 +854,13 @@ aliases:
 <h2>Neustart</h2><p>Konfiguration wird per Plugin-Reload geladen. JAR-Wechsel, MySQL und Instanzänderung benötigen normalen Neustart. Reguläres Stoppen lässt angenommene Speicheraufträge auslaufen.</p>
 </section>
 
-
 <section class="page" data-id="updates" data-group="Betrieb" data-title="Update-Prüfung und Releases"><h1>Update-Prüfung und Releases</h1><p class="lead">Prüfen, Status anzeigen und eine verifizierte Datei für den nächsten normalen Neustart vorbereiten.</p>
 <h2>Quelle</h2><p>Standardquelle ist <code>thelightrixx/EasySpawners</code>. Du kannst <code>update.github-repository</code> ändern oder leeren; leer bedeutet keine Netzwerkanfrage. Releases brauchen <code>EasySpawners-VERSION-paper.jar</code> und <code>SHA256SUMS.txt</code>.</p>
 <h2>Kanäle</h2><div class="tbl"><table><thead><tr><th scope="col">Kanal</th><th scope="col">Akzeptierte Versionen</th></tr></thead><tbody><tr><td>Release</td><td>stabil</td></tr><tr><td>RC</td><td>RC und stabil</td></tr><tr><td>Preview</td><td>Preview, RC und stabil</td></tr><tr><td>Beta</td><td>Beta, Preview, RC und stabil</td></tr><tr><td>Alpha</td><td>alle unterstützten Kanäle</td></tr></tbody></table></div>
 <h2>Bedienung</h2><pre data-lang="cmd" data-file="Admin">/easyspawners update check\n/easyspawners update status\n/easyspawners update apply confirm</pre>
 <p><code>apply</code> prüft erneut. Größenbegrenzung, SHA256 und Plugin-Metadaten müssen passen. Die Datei landet unter dem installierten Dateinamen im Paper-Update-Ordner. Es gibt keinen automatischen Neustart oder Live-Austausch.</p>
-<h2>Release-Workflow</h2><p>Der vorbereitete Workflow veröffentlicht erst bei einem Git-Tag, der exakt der POM-Version entspricht. Eine Vorabkennung wie <code>v0.1.0-alpha</code> wird als Prerelease behandelt. Quellcode und Downloads liegen auf <a href="https://github.com/thelightrixx/EasySpawners">GitHub</a>; das Handbuch wird über den Pages-Workflow veröffentlicht.</p>
+<h2>Release-Workflow</h2><p>Der vorbereitete Workflow veröffentlicht erst bei einem Git-Tag, der exakt der POM-Version entspricht. Eine Vorabkennung wie <code>v0.2.0</code> wird als Prerelease behandelt. Quellcode und Downloads liegen auf <a href="https://github.com/thelightrixx/EasySpawners">GitHub</a>; das Handbuch wird über den Pages-Workflow veröffentlicht.</p>
 </section>
-
 
 <section class="page" data-id="architektur" data-group="Projekt" data-title="Architektur und Projektstruktur"><h1>Architektur und Projektstruktur</h1><p class="lead">Maven-Parent, gemeinsames Modul und ein Paper-Pluginmodul folgen dem Referenzprojekt.</p>
 <pre data-lang="text" data-file="Projekt">EasySpawners/\n├── pom.xml        Parent und zentrale Versionen\n├── common/        Fachmodell, SQL, Economy-Vertrag und Utilities\n├── paper/         Plugin, Events, GUI, Commands und Ressourcen\n├── scripts/       Build, Version, Entwicklung und Prüfungen\n├── docs/          Eigenständiges Offline-Handbuch\n└── .github/       Build, Releases und Pages</pre>
@@ -857,18 +870,16 @@ aliases:
 <h2>Referenz</h2><p>Die vollständige Matrix steht unter <a href="#/referenzabgleich">Abgleich mit PunishSystem</a>.</p>
 </section>
 
-
 <section class="page" data-id="entwicklung" data-group="Projekt" data-title="Entwicklung und Tests"><h1>Entwicklung und Tests</h1><p class="lead">Lokale Builds, bewusste Versionsänderungen und ein isolierter Paper-Testserver.</p>
 <h2>Build</h2><pre data-lang="text" data-file="Shell">build_all_jars.bat nobump\n\npwsh -File scripts/build.ps1\npwsh -File scripts/build.ps1 -Offline\npwsh -File scripts/build.ps1 -PaperApiVersion 26.1.2.build.74-stable</pre>
 <p>JDK und Maven werden gesucht. Falls Maven fehlt, kann eine fest versionierte Distribution mit SHA512-Prüfung unter <code>.tools/</code> vorbereitet werden. Der Build ändert nie automatisch die Version. <code>skiptests</code> eignet sich nur für ausdrücklich verkürzte lokale Builds.</p>
-<h2>Ergebnisse</h2><div class="tbl"><table><thead><tr><th scope="col">Ort</th><th scope="col">Datei</th></tr></thead><tbody><tr><td>paper/target/</td><td>EasySpawners-v0.1.0-alpha-paper.jar</td></tr><tr><td>dist/</td><td>Paper-JAR und SHA256SUMS.txt</td></tr><tr><td>Projektwurzel</td><td>EasySpawners-v0.1.0-alpha-(paper).jar</td></tr></tbody></table></div>
+<h2>Ergebnisse</h2><div class="tbl"><table><thead><tr><th scope="col">Ort</th><th scope="col">Datei</th></tr></thead><tbody><tr><td>paper/target/</td><td>EasySpawners-v0.2.0-paper.jar</td></tr><tr><td>dist/</td><td>Paper-JAR und SHA256SUMS.txt</td></tr><tr><td>Projektwurzel</td><td>EasySpawners-v0.2.0-(paper).jar</td></tr></tbody></table></div>
 <h2>Versionierung</h2><pre data-lang="text" data-file="Version">powershell -File scripts/bump-build.ps1\n# Ohne Argumente unverändert.\npowershell -File scripts/bump-build.ps1 -Version v0.1.1-alpha\npowershell -File scripts/bump-build.ps1 -Increment patch\n# Ein Datum nur ausdrücklich: -Build DDMMYY-HHMM</pre>
 <p>Parent, Modulversionen, README und aktueller Changelog-Eintrag werden synchronisiert, das Handbuch neu erzeugt. Auch Alpha-Versionen bekommen standardmäßig keinen Datumszusatz.</p>
 <h2>Testserver</h2><pre data-lang="text" data-file="Vorbereiten">powershell -File scripts/dev-test.ps1 -PaperJar C:\\Downloads\\paper.jar -EconomySystemJar C:\\Downloads\\EconomySystem.jar</pre>
 <p>Das Skript erstellt einen neuen Projektunterordner, bindet an <code>127.0.0.1:25566</code> und legt die Konfiguration ab. Trage Test-MySQL-Daten ein. Start erfordert eine bewusste EULA-Annahme; bestehende Server werden nicht zurückgesetzt.</p>
 <h2>Verifikation</h2><p>JUnit deckt Produktion, Verkaufsplanung, Idempotenz, Recovery, Konfigurationsmigration, Versionen und Updatevalidierung ab. SQL-Tests laufen in H2 im MySQL-Modus. JAR-Prüfungen kontrollieren Metadaten, Bytecode und den isolierten JDBC-Treiber. CI baut unter Windows und Linux gegen zwei Paper-APIs. Echte Serverereignisse, MySQL-Verbindungen und Fremdplugins benötigen zusätzliche Livetests.</p>
 </section>
-
 
 <section class="page" data-id="fehlersuche" data-group="Betrieb" data-title="Diagnose und häufige Fragen"><h1>Diagnose und häufige Fragen</h1><p class="lead">Beginne bei Startlog, Versionen und offenen Vorgängen.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Beobachtung</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Start scheitert</td><td>EconomyApi, Java/Paper und MySQL-Zugangsdaten.</td></tr><tr><td>Keine Produktion</td><td>Neu platziert? Spieler in Reichweite? Chunk/Welt aktiv? Speicher frei? Journal gesperrt?</td></tr><tr><td>Abbau verhindert</td><td>Behutsamkeit, leerer Speicher, Rechte, Inventar und Claim-Schutz.</td></tr><tr><td>Mitverwalter kann keine Items nehmen</td><td>Physische Lootausgabe ist dem Besitzer vorbehalten.</td></tr><tr><td>Reload abgelehnt</td><td>YAML/Log prüfen. MySQL, Instanz und Queue brauchen Neustart.</td></tr><tr><td>Alias fehlt</td><td>Ein anderes Plugin kann den Namen belegen; Log prüfen.</td></tr><tr><td>Update nicht eingerichtet</td><td>Ein realer Repository-Slug fehlt noch.</td></tr><tr><td>Nach Absturz gesperrt</td><td>Item-Übergabe mit transactions und Journalbeschreibung prüfen.</td></tr></tbody></table></div>
@@ -877,16 +888,14 @@ aliases:
 <h2>Spätere Funktionen</h2><p>Upgrades, Hologramme und PlaceholderAPI sind für später vorgesehen. Offline-Produktion ist im aktuellen Konzept deaktiviert.</p>
 </section>
 
-
 <section class="page" data-id="referenzabgleich" data-group="Projekt" data-title="Abgleich mit PunishSystem"><h1>Abgleich mit PunishSystem</h1><p class="lead">Gemeinsame Standards sind angeglichen; die fachliche Funktion bleibt EasySpawners.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Angleichung</th></tr></thead><tbody><tr><td>Struktur</td><td>Parent-POM + common + paper; ein installierbares Artefakt.</td></tr><tr><td>Java / Abhängigkeiten</td><td>JDK 25, Release 21, zentral verwaltete Versionen, SLF4J, JUnit/Mockito, Hikari/MySQL.</td></tr><tr><td>Architektur</td><td>de.lightrixx, getrennte Adapter/Modelle/Speicherung, begrenzte Worker, unveränderliche Zustände.</td></tr><tr><td>Metadaten / Paketierung</td><td>Gefilterte Version, Manifest, Shading, Service-Dateien und Prüfsummen.</td></tr><tr><td>Lokaler Build</td><td>build_all_jars.bat, Toolchain-Erkennung und Projekt-/JAR-Prüfung.</td></tr><tr><td>Versionierung</td><td>v-Semver und Alpha/Beta/Preview/RC. Aktuell exakt v0.1.0-alpha.</td></tr><tr><td>Konfiguration</td><td>config/-Dateien, Standardergänzung, Kommentare, Sicherungen, Migration und Reload.</td></tr><tr><td>Bedienkonventionen</td><td>Startbanner, Version/Diagnose, Aliase und Rang-Bündel.</td></tr><tr><td>Updates</td><td>GitHub-Kanäle, Prüfung, Status und bestätigtes Vorbereiten.</td></tr><tr><td>CI / Release</td><td>Windows/Linux, API-Matrix, Fehlerberichte, Tag-Releases und Pages.</td></tr><tr><td>Dokumentation</td><td>Kopierte index.html: originales Layout, Schriften, Navigation, Suche, Theme, Inhaltsverzeichnis, Codekopien und Druck. EasySpawners-Inhalte mit weißem Akzent.</td></tr><tr><td>Repositorypflege</td><td>MIT, EditorConfig, Gitattributes und lokaler Arbeitsleitfaden.</td></tr></tbody></table></div>
+<div class="tbl"><table><thead><tr><th scope="col">Bereich</th><th scope="col">Angleichung</th></tr></thead><tbody><tr><td>Struktur</td><td>Parent-POM + common + paper; ein installierbares Artefakt.</td></tr><tr><td>Java / Abhängigkeiten</td><td>JDK 25, Release 21, zentral verwaltete Versionen, SLF4J, JUnit/Mockito, Hikari/MySQL.</td></tr><tr><td>Architektur</td><td>de.lightrixx, getrennte Adapter/Modelle/Speicherung, begrenzte Worker, unveränderliche Zustände.</td></tr><tr><td>Metadaten / Paketierung</td><td>Gefilterte Version, Manifest, Shading, Service-Dateien und Prüfsummen.</td></tr><tr><td>Lokaler Build</td><td>build_all_jars.bat, Toolchain-Erkennung und Projekt-/JAR-Prüfung.</td></tr><tr><td>Versionierung</td><td>v-Semver und Alpha/Beta/Preview/RC. Aktuell exakt v0.2.0.</td></tr><tr><td>Konfiguration</td><td>config/-Dateien, Standardergänzung, Kommentare, Sicherungen, Migration und Reload.</td></tr><tr><td>Bedienkonventionen</td><td>Startbanner, Version/Diagnose, Aliase und Rang-Bündel.</td></tr><tr><td>Updates</td><td>GitHub-Kanäle, Prüfung, Status und bestätigtes Vorbereiten.</td></tr><tr><td>CI / Release</td><td>Windows/Linux, API-Matrix, Fehlerberichte, Tag-Releases und Pages.</td></tr><tr><td>Dokumentation</td><td>Kopierte index.html: originales Layout, Schriften, Navigation, Suche, Theme, Inhaltsverzeichnis, Codekopien und Druck. EasySpawners-Inhalte mit weißem Akzent.</td></tr><tr><td>Repositorypflege</td><td>MIT, EditorConfig, Gitattributes und lokaler Arbeitsleitfaden.</td></tr></tbody></table></div>
 <h2>Bewusste Anpassungen</h2><p>EasySpawners braucht ein Paper-Modul. Proxy- und Bridge-Module haben hier keinen Zweck. Die Alpha trägt auf ausdrücklichen Wunsch keinen automatisch erzeugten Datums-Build. EULA-Annahme, Veröffentlichungsrechte und ein Repository-Slug werden nicht aus dem Referenzprojekt übernommen.</p>
 <h2>Fachlicher Inhalt</h2><p>Spawner, Loot, Produktion und Auszahlungen bleiben vollständig EasySpawners-Inhalte. Keine Moderationsfunktion wurde übernommen.</p>
 </section>
 
-
 <section class="page" data-id="projekt" data-group="Projekt" data-title="Projekt und Lizenzen"><h1>Projekt und Lizenzen</h1><p class="lead">Entwickelt von lightrixx. Die index.html von PunishSystem wurde als Vorlage kopiert und für EasySpawners mit weißem Akzent angepasst.</p>
-<h2>Stand</h2><p><strong>v0.1.0-alpha</strong> ist ein Alpha-Stand. Quellcode: <a href="https://github.com/thelightrixx/EasySpawners">thelightrixx/EasySpawners</a>. Downloads: <a href="https://github.com/thelightrixx/EasySpawners/releases">GitHub Releases</a>. Lokale Artefakte liegen unter <code>dist/</code>.</p>
+<h2>Stand</h2><p><strong>v0.2.0</strong> ist ein Alpha-Stand. Quellcode: <a href="https://github.com/thelightrixx/EasySpawners">thelightrixx/EasySpawners</a>. Downloads: <a href="https://github.com/thelightrixx/EasySpawners/releases">GitHub Releases</a>. Lokale Artefakte liegen unter <code>dist/</code>.</p>
 <h2>MIT-Lizenz</h2><p>Der Quellcode steht unter der MIT-Lizenz in <code>LICENSE</code>. Copyright 2026 lightrixx (de.lightrixx). Eingebettete Schriften behalten ihre eigene SIL Open Font License 1.1.</p>
 <h2>Schriften</h2><p>Unveränderte Schriftdaten aus der Referenzgestaltung: <a href="https://github.com/itfoundry/Poppins">Poppins</a> und <a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a>. Lizenzen stehen auch unter <code>docs/licenses/</code>.</p><details><summary>Vollständige Schriftlizenzen</summary><div><h3>Poppins</h3><pre class="license-text">Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
 
@@ -974,9 +983,46 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
 </pre></div></details>
 </section>
 
+<section class="page" id="changelogVersions" data-id="changelog" data-group="Projekt" data-title="Changelog"><h1>Changelog</h1><div class="command-tools" role="search" aria-label="Versionen filtern"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="changelogVersions" aria-describedby="changelogFilterHint"><button type="button" id="changelogReset">Zurücksetzen</button></div><p id="changelogFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="changelogCount" role="status"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
+<h2 data-anchor="v0-2-0">v0.2.0</h2>
+<p><time datetime="2026-11-28">28.11.2026</time> · Stabile Version</p>
+<ul><li>Projektstruktur, Agentenregeln, Build-, Versions-, Test- und Veröffentlichungsabläufe an PunishSystem angeglichen.</li><li>Handbuchoberfläche mit Navigation, Suche, Farbschema, Druckansicht und eingebetteten Offline-Schriften vereinheitlicht.</li><li>JAR-Prüfungen für Plugin-Identität, Version, Einstiegsklasse, Java-Bytecode und Plattform sowie SHA-256-Prüfsummen vereinheitlicht.</li><li>Stabile Version mit eigener Hauptnummer; getrennte Paper-JARs für Minecraft 1.21.8 und 26.1.</li><li>Gemeinsamer Kern und Plattformadapter werden zusammen mit identischer Plugin-Version gebaut.</li><li>Updater erhält die installierte Paper-Variante und prüft die API-Angabe vor dem Vorbereiten eines Updates.</li></ul>
+<h3>Update-Hinweise</h3><p>Genau eine passende Paper-JAR installieren: paper-1.21 für Minecraft 1.21.8 mit Java 21, paper für Minecraft 26.1 mit Java 25. Alte Plugin-JAR entfernen, Datenordner und Welten sichern und regulär neu starten. Keine zweite Variante parallel installieren.</p>
+<p class="lead">Änderungen am aktuellen Entwicklungsstand.</p>
+<h2>v0.1.0-alpha</h2><p>28. November 2026 · Erster Alpha-Stand</p><ul><li>Naturspawner, Behutsamkeits-Abbau, Besitzer und Freigaben.</li><li>Manuelles Stacking, virtuelle Produktion und skalierender Speicher.</li><li>Inventar-GUI mit Verkauf, Seiten, Entnahme und Auswerfen.</li><li>Direkte EconomyApi, dauerhafte Transaktions-IDs und 40/60-Verteilung.</li><li>MySQL, Revisionen, Lease und Übergabejournale.</li><li>Strukturabgleich mit PunishSystem: common/paper, Build-Konventionen, Startbanner, Version/Diagnose, Rang-Bündel und Aliase.</li><li>Konfigurationsmigration, Sicherungen und Updateprüfung.</li><li>Build-/Versionswerkzeuge, Prüfsummen, GitHub und Pages. Offline-Handbuch aus der kopierten PunishSystem-index.html mit EasySpawners-Inhalten und weißem Akzent.</li></ul><h3>Verifikation</h3><p>Automatisierte Tests und Builds gegen Paper 26.3 und 26.1.2. Ein Livetest mit echtem MySQL und EconomySystem sowie ein gemessener Lasttest stehen aus.</p>
+</section>
 
-<section class="page" data-id="changelog" data-group="Projekt" data-title="Changelog"><h1>Changelog</h1><p class="lead">Änderungen am aktuellen Entwicklungsstand.</p>
-<div class="command-tools"><label for="changelogFilter">Versionen filtern</label><div class="command-filter-row"><input id="changelogFilter" type="search" placeholder="z. B. alpha"><button id="changelogReset" type="button">Zurücksetzen</button></div><p id="changelogCount" aria-live="polite"></p></div><p id="changelogEmpty" class="empty" hidden>Keine passenden Versionen.</p><h2>v0.1.0-alpha</h2><p>28. November 2026 · Erster Alpha-Stand</p><ul><li>Naturspawner, Behutsamkeits-Abbau, Besitzer und Freigaben.</li><li>Manuelles Stacking, virtuelle Produktion und skalierender Speicher.</li><li>Inventar-GUI mit Verkauf, Seiten, Entnahme und Auswerfen.</li><li>Direkte EconomyApi, dauerhafte Transaktions-IDs und 40/60-Verteilung.</li><li>MySQL, Revisionen, Lease und Übergabejournale.</li><li>Strukturabgleich mit PunishSystem: common/paper, Build-Konventionen, Startbanner, Version/Diagnose, Rang-Bündel und Aliase.</li><li>Konfigurationsmigration, Sicherungen und Updateprüfung.</li><li>Build-/Versionswerkzeuge, Prüfsummen, GitHub und Pages. Offline-Handbuch aus der kopierten PunishSystem-index.html mit EasySpawners-Inhalten und weißem Akzent.</li></ul><h3>Verifikation</h3><p>Automatisierte Tests und Builds gegen Paper 26.3 und 26.1.2. Ein Livetest mit echtem MySQL und EconomySystem sowie ein gemessener Lasttest stehen aus.</p>
+<section class="page" data-id="projektstandard" data-title="Projektstandard und Entwicklung" data-group="Projekt">
+<h1>Projektstandard und Entwicklung</h1>
+
+<p>Aufbau, Werkzeuge, Handbuch und Veröffentlichungsregeln folgen PunishSystem. Fachliche Unterschiede und zusätzliche Speicher- oder Protokollmodule bleiben erhalten. Die Hauptnummer gehört zum jeweiligen Plugin.</p>
+<h2>Verbindliche Ablage</h2>
+<div class="tbl"><table><thead><tr><th>Pfad</th><th>Zuständigkeit</th></tr></thead><tbody>
+<tr><td><code>common/</code></td><td>Gemeinsamer Kern, Modelle, Regeln und serverfreie Tests.</td></tr>
+<tr><td>paper, paper-1.21</td><td>Plattformadapter und separat gegen die passende API geprüfte JARs.</td></tr>
+<tr><td><code>scripts/</code></td><td>Build, explizite Versionierung, Projektmanifest, Handbuch- und Artefaktprüfungen.</td></tr>
+<tr><td><code>docs/index.html</code></td><td>Deutsches Offline-Handbuch; dieselbe Navigation, Suche, Typografie, Druckansicht und Farbschema wie PunishSystem.</td></tr>
+<tr><td><code>.tools/</code>, <code>target/</code>, <code>dist/</code></td><td>Ignorierte lokale Werkzeuge, Buildausgaben und geprüfte Übergabedateien.</td></tr>
+<tr><td><code>AGENTS.md</code></td><td>Lokale Agentenregeln; bewusst nicht im Repository.</td></tr>
+</tbody></table></div>
+<h2>Build und Prüfung</h2>
+<pre data-lang="shell">build_all_jars.bat nobump ci
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
+mvn -B -ntp clean verify
+python scripts/check-version.py
+python scripts/check-docs.py
+python scripts/prepare-release.py</pre>
+<p>Zum Bauen JDK 25 oder neuer, Maven 3.9.11 und Python 3.10 oder neuer verwenden. Der Windows-Einstieg kann Maven nach <code>.tools/</code> laden und prüft dessen SHA-512. Der Java-Bytecode zielt auf Java 21. Paper 26.1 benötigt zur Laufzeit Java 25; Paper 1.21.8 benötigt Java 21. Builds ändern keine Versionen oder Quellen.</p>
+<h2>Versionen und Releases</h2>
+<p>Stabile Versionen heißen <code>vMajor.Minor.Patch</code>. Patch ist die Vorgabe für Korrekturen, Kompatibilität, interne Verbesserungen und kleine Erweiterungen. Minor ist für umfassende Änderungen oder größere Funktionspakete vorgesehen; Patch wird dann auf null gesetzt. Neue Hauptnummern und inkompatible Änderungen werden vorher geklärt. Reine Dokumentationsänderungen brauchen keine neue Plugin-Version.</p>
+<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment minor</pre>
+<p>Nach einer expliziten Versionsänderung README, Handbuch und Changelog inhaltlich aktualisieren. Ein Changelog-Eintrag enthält Version, Datum, belegte Änderungen und nötige Update-Schritte. Alle Module und Plugin-Metadaten tragen dieselbe Version.</p>
+<p>GitHub Actions prüft jeden Push auf <code>main</code> unter Linux und Windows. Nach erfolgreichen Builds und erfolgreicher Pages-Veröffentlichung genau diesen Commit mit der vollständigen Version taggen. Erst der Tag-Push erstellt den stabilen Release. JARs und <code>SHA256SUMS.txt</code> nach Veröffentlichung erneut prüfen. Bestehende Versionen und Tags bleiben unverändert.</p>
+<p>Release-Dateien heißen <code>Projekt-Version-Modul.jar</code>, lokale Kopien <code>Projekt-Version-(Modul).jar</code>. Die vollständige Liste steht in <code>scripts/project.json</code>. <code>dist/</code> enthält zusätzlich Release-Text und einen maschinenlesbaren Prüfbericht. Serverinstallation und Neustart sind ein eigener Arbeitsschritt.</p>
+<h2>Gemeinsamen Standard pflegen</h2><p>Änderungen an gemeinsamen Werkzeugen oder der Handbuchoberfläche zuerst in PunishSystem umsetzen. <code>python scripts/sync-standard.py --check</code> prüft die Geschwisterprojekte; <code>--write</code> überträgt die geprüfte Vorlage und erneuert das Prüfsummenmanifest. Plugin-Inhalte, Versionsnummern, Modul-POMs und projektspezifische Handbuchwerkzeuge bleiben dabei erhalten. Jedes Repository lässt sich weiterhin separat mit <code>python scripts/check-standard.py</code> prüfen.</p><h2>Grenzen der automatischen Prüfung</h2>
+<p>Kompilierung, serverfreie Tests und JAR-Prüfungen belegen API-Kompatibilität und geprüfte Regeln. Sie ersetzen keinen Spielertest auf beiden Servervarianten. Vor dem Produktiveinsatz insbesondere Plugin-Abhängigkeiten, vorhandene Daten, Rechte, Neustart und Updatepfade auf einer getrennten Testinstanz prüfen.</p>
+
 </section>
 
   </main>
@@ -1032,6 +1078,15 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
       requestAnimationFrame(function () { tick = false; fn(); });
     };
   }
+  function kindOf(n) {
+    if (/^(un)?ban(-|$)|^permabann$|^pardon(-|$)/.test(n)) return 'ban';
+    if (/^(un)?timeout(-|$)/.test(n)) return 'timeout';
+    if (/^(un)?mute(-|$)/.test(n)) return 'mute';
+    if (/^(un)?freeze$/.test(n)) return 'freeze';
+    if (/^kick(-|$)/.test(n)) return 'kick';
+    if (/^(warn|verstoss)/.test(n)) return 'warn';
+    return '';
+  }
   function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
   function findAnchor(pageEl, anchor) {
     var list = pageEl.querySelectorAll('[data-anchor]');
@@ -1078,7 +1133,7 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
   }
   function hlCmd(line) {
     if (line.charAt(0) !== '/') return esc(line);
-    var re = /(^\/\S+)|(<[^>]*>)|(\[[^\]]*\])|(\s)(--?[A-Za-z][\w=\-]*)(?=\s|$)|(\bfilter:\w+|\b(?:amount|type)=)/g;
+    var re = /(^\/\S+)|(<[^>]*>)|(\[[^\]]*\])|(\s)(--?[A-Za-z][\w=\-]*)(?=\s|$)|(\bfilter:\w+|\b(?:level|grund|dauer)=)/g;
     var out = '', last = 0, m;
     while ((m = re.exec(line)) !== null) {
       out += esc(line.slice(last, m.index));
@@ -1125,7 +1180,7 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
     });
     var wrap = document.createElement('div');
     wrap.className = 'code';
-    wrap.innerHTML = '<div class="code-head"><span>' + (esc(pre.getAttribute('data-file') || LABEL[lang] || 'Text')) + '</span>' +
+    wrap.innerHTML = '<div class="code-head"><span>' + (LABEL[lang] || 'Text') + '</span>' +
       '<button class="copy" type="button" aria-label="Code kopieren">' + ICON.copy + '<span>Kopieren</span></button></div>' +
       '<pre><code>' + lines.join('\n') + '</code></pre>';
     wrap.querySelector('button').addEventListener('click', function (e) { copyText(raw, e.currentTarget); });
@@ -1155,17 +1210,20 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
     });
     $$('details', p.el).forEach(function (d) {
       var sm = $('summary', d);
-      d.setAttribute('data-anchor', uniq(slug(sm ? sm.textContent : 'eintrag')));
+      d.setAttribute('data-anchor', uniq(d.getAttribute('data-anchor') || slug(sm ? sm.textContent : 'eintrag')));
     });
     $$('.cmd-card', p.el).forEach(function (c) {
       var cmd = c.getAttribute('data-cmd');
       var name = cmd.replace(/^\//, '');
-      c.setAttribute('data-anchor', uniq(name));
+      c.setAttribute('data-anchor', uniq(c.getAttribute('data-anchor') || slug(name)));
+      var kind = kindOf(name);
+      if (kind) c.setAttribute('data-kind', kind);
       var chips = '';
       var perm = c.getAttribute('data-perm');
       var alias = c.getAttribute('data-alias');
       if (perm) chips += '<span class="chip"><b>Recht</b> <code>' + esc(perm) + '</code></span>';
       if (alias) chips += '<span class="chip"><b>Alias</b> ' + alias.split(/,\s*/).map(function (a) { return '<code>' + esc(a) + '</code>'; }).join(' ') + '</span>';
+      if (c.getAttribute('data-scope') === 'ja') chips += '<span class="chip"><b>Scope</b> --global, --Servername oder --server=Name</span>';
       var head = document.createElement('header');
       head.innerHTML = '<h3>' + esc(cmd) + '</h3><div class="chips">' + chips + '</div>';
       var body = document.createElement('div');
@@ -1211,7 +1269,8 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
     html += '</nav>';
     p.el.insertAdjacentHTML('beforeend', html);
   });
-  $('#main').insertAdjacentHTML('beforeend', '<div class="foot">EasySpawners Handbuch ' + esc($('.ver').textContent) + ' · <a href="https://github.com/thelightrixx/EasySpawners">Quellcode</a> · <a href="https://github.com/thelightrixx/EasySpawners/releases">Downloads</a> · <a href="#/ueberblick/offline">Offline lesen</a></div>');
+  var projectName = document.documentElement.getAttribute('data-project');
+  $('#main').insertAdjacentHTML('beforeend', '<div class="foot">' + esc(projectName) + ' Handbuch ' + esc($('.ver').textContent) + ' · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '">Quellcode</a> · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '/releases">Downloads</a> · <a href="#/ueberblick">Offline lesen</a></div>');
 
   /* ---------- Inhaltsverzeichnis ---------- */
   var toc = $('#toc');
@@ -1338,7 +1397,11 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
     var parts = h.split('/');
     var id = dec(parts[0] || '') || 'ueberblick';
     var anchor = parts[1] ? dec(parts[1]) : '';
-    var moved = {};
+    var moved = {
+      'installation/updates-einspielen': 'betrieb/updates-einspielen',
+      'ueberblick/voraussetzungen': 'installation/voraussetzungen',
+      'ueberblick/fuer-wen-ist-diese-dokumentation': 'ueberblick/empfohlene-lesereihenfolge'
+    };
     if (moved[id + '/' + anchor]) {
       var destination = moved[id + '/' + anchor];
       history.replaceState(null, '', '#/' + destination);
@@ -1348,7 +1411,7 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
     if (!p) { p = byId.ueberblick; anchor = ''; }
     if (p !== current) {
       current = p;
-      document.title = (p.id === 'ueberblick' ? 'EasySpawners Handbuch' : p.title + ' | EasySpawners Handbuch');
+      document.title = (p.id === 'ueberblick' ? projectName + ' Handbuch' : p.title + ' | ' + projectName + ' Handbuch');
       $$('a', sidebar).forEach(function (a) {
         if (a.getAttribute('data-p') === p.id) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
       });
@@ -1402,7 +1465,7 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
   applyTheme(root.getAttribute('data-pref') || 'system');
   themeBtn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('easyspawners-theme', next); } catch (e) { /* Speicher gesperrt */ }
+    try { localStorage.setItem(document.documentElement.getAttribute('data-project') + '-theme', next); } catch (e) { /* Speicher gesperrt */ }
     root.setAttribute('data-pref', next);
     applyTheme(next);
   });
@@ -1596,9 +1659,10 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
   });
   $('#kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘ K' : 'Strg K';
 
-  var commandRows = $$('#commandIndex tbody tr');
+  var commandRows = $$('#commandIndex tbody tr, [data-command-index] tbody tr');
   (function () {
     var field = $('#commandFilter');
+    if (!field) return;
     var cards = {};
     $$('.cmd-card').forEach(function (card) {
       cards[card.getAttribute('data-cmd')] = card;
@@ -1637,6 +1701,7 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
   });
   (function () {
     var field = $('#changelogFilter');
+    if (!field) return;
     function filterChangelog() {
       var tokens = searchText(field.value, true).split(/\s+/).filter(Boolean);
       var count = 0;
@@ -1695,6 +1760,8 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
     updateProgress();
   })();
 
+
+/* PROJECT CONTENT */
   /* ---------- EasySpawners: Ertragsrechner ---------- */
   (function () {
     const node = (tag, text, className) => {
@@ -1721,9 +1788,9 @@ THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, E
   }
   })();
 
+
   route();
 })();
-
 </script>
 </body>
 </html>

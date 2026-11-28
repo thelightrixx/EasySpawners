@@ -4,7 +4,7 @@
   <parent>
     <groupId>de.lightrixx</groupId>
     <artifactId>easyspawners-parent</artifactId>
-    <version>v0.1.0-alpha</version>
+    <version>v0.2.0</version>
   </parent>
   <artifactId>easyspawners-paper</artifactId>
   <name>EasySpawners (Paper)</name>
@@ -58,8 +58,7 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
         <configuration>
-          <argLine>-javaagent:"${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar"</argLine>
-        </configuration>
+          </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

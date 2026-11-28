@@ -190,7 +190,7 @@ class UpdateServiceTest {
             zip.write(
                     ("name: EasySpawners\nversion: '"
                                     + version
-                                    + "'\nmain: de.lightrixx.easyspawners.EasySpawnersPlugin\n")
+                                    + "'\nmain: de.lightrixx.easyspawners.EasySpawnersPlugin\napi-version: '26.1'\n")
                             .getBytes(StandardCharsets.UTF_8));
             zip.closeEntry();
         }

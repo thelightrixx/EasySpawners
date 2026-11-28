@@ -44,7 +44,7 @@ economy:
 # Updates werden für den nächsten normalen Neustart vorbereitet.
 update:
   github-repository: 'thelightrixx/EasySpawners'
-  channel: Alpha
+  channel: Release
   auto-check-beim-start: true
   intervall-minuten: 60
   bestaetigung-fuer-apply: true

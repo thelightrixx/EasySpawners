@@ -4,7 +4,7 @@
   <parent>
     <groupId>de.lightrixx</groupId>
     <artifactId>easyspawners-parent</artifactId>
-    <version>v0.1.0-alpha</version>
+    <version>v0.2.0</version>
   </parent>
   <artifactId>easyspawners-common</artifactId>
   <name>EasySpawners (Common)</name>
@@ -42,4 +42,5 @@
       <artifactId>h2</artifactId>
     </dependency>
   </dependencies>
+  <build />
 </project>
