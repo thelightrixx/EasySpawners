@@ -59,6 +59,7 @@ public final class SpawnerManager {
     private final Set<ChunkKey> queued = new HashSet<>();
     private final Map<UUID, Transfer> transfers = new LinkedHashMap<>();
     private final Map<UUID, UUID> sales = new LinkedHashMap<>();
+    private final Set<UUID> ownerQueries = new HashSet<>();
     private final SaleProcessor processor;
     private final RandomGenerator random = RandomGenerator.getDefault();
     private int tick, active, scanRunning, retryCursor;
@@ -739,6 +740,52 @@ public final class SpawnerManager {
         } catch (RuntimeException failure) {
             return "Preis fehlt";
         }
+    }
+
+    public void owned(org.bukkit.command.CommandSender sender, UUID owner, int page) {
+        if (!store.healthy()) { messages.send(sender, "not-ready"); return; }
+        if (!ownerQueries.add(owner)) { messages.send(sender, "busy"); return; }
+        io.submit(() -> store.owned(owner, page, 12)).whenComplete((result, failure) -> plugin.main(() -> {
+            ownerQueries.remove(owner);
+            if (sender instanceof Player player && (!player.isOnline() || !plugin.hasPermission(player, "easyspawners.use")
+                    || (!player.getUniqueId().equals(owner) && !plugin.hasPermission(player, "easyspawners.admin")))) return;
+            if (failure != null) { plugin.failure("Spawnerübersicht konnte nicht gelesen werden", failure); messages.send(sender, "failed"); return; }
+            messages.send(sender, "owned-title", Map.of("page", page, "more", result.more() ? "ja" : "nein"));
+            if (result.entries().isEmpty()) messages.send(sender, "owned-empty");
+            for (SpawnerState persisted : result.entries()) {
+                Entry loaded = entries.get(persisted.id());
+                SpawnerState state = loaded == null ? persisted : loaded.state;
+                if (!owner.equals(state.owner())) continue;
+                var world = Bukkit.getWorld(state.position().world());
+                messages.send(sender, "owned-entry", Map.of("id", state.id(), "type", state.type(), "count", state.count(),
+                        "amount", state.total(), "world", world == null ? state.position().world() : world.getName(),
+                        "x", state.position().x(), "y", state.position().y(), "z", state.position().z(),
+                        "state", loaded == null || !loaded.loaded ? "gespeichert; Chunk ungeladen" : loaded.busy || locked(state.id()) ? "Vorgang läuft" : loaded.failed ? "Speicherfehler" : "geladen"));
+            }
+        }));
+    }
+
+    public void transferOwner(Player owner, Player recipient, Entry entry, SpawnerState offered) {
+        if (!allowed(owner, entry, true) || !recipient.isOnline() || !plugin.hasPermission(recipient, "easyspawners.use")
+                || !entry.state.sameOwnership(offered) || !recipient.getWorld().getUID().equals(entry.state.position().world())
+                || entry.state.position().distanceSquared(recipient.getX(), recipient.getY(), recipient.getZ()) > 64) {
+            messages.send(recipient, "handover-invalid"); return;
+        }
+        var block = block(entry.state);
+        if (block == null || !plugin.worldListener().canInteract(owner, block.getBlock()) || !plugin.worldListener().canInteract(recipient, block.getBlock())) return;
+        SpawnerState next = entry.state.transferTo(recipient.getUniqueId(), recipient.getName());
+        SpawnerState persisted = entry.persisted;
+        entry.busy = true;
+        io.submit(() -> { store.save(List.of(new MysqlStore.Change(persisted, next))); return null; }).whenComplete((unused, failure) -> plugin.main(() -> {
+            entry.busy = false;
+            if (failure != null) { entry.failed = true; plugin.failure("Besitzerübergabe konnte nicht gespeichert werden", failure); messages.send(recipient, "failed"); return; }
+            entry.state = next; entry.persisted = next;
+            try { if (entry.loaded) write(entry); else remove(entry); }
+            catch (RuntimeException error) { entry.failed = true; plugin.failure("Besitzer gespeichert, aber Spawnerblock noch nicht aktualisiert", error); }
+            messages.send(owner, "handover-done", Map.of("player", recipient.getName()));
+            messages.send(recipient, "handover-received", Map.of("player", owner.getName()));
+            plugin.getSLF4JLogger().info("{} übergibt Spawner {} an {}. Bestand und Guthaben bleiben erhalten; Freigaben entfernt.", owner.getUniqueId(), next.id(), recipient.getUniqueId());
+        }));
     }
 
     public Map<String, Object> stats() {

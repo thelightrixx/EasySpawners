@@ -91,6 +91,11 @@ public final class MysqlStore implements AutoCloseable {
             }
             s.executeUpdate(
                     "INSERT IGNORE INTO es_meta(name,value_text) VALUES('schema_version','1')");
+            boolean ownerIndex = false;
+            try (var indexes = c.getMetaData().getIndexInfo(c.getCatalog(), null, "es_spawner", false, false)) {
+                while (indexes.next()) if ("es_owner".equalsIgnoreCase(indexes.getString("INDEX_NAME"))) ownerIndex = true;
+            }
+            if (!ownerIndex) s.executeUpdate("CREATE INDEX es_owner ON es_spawner(instance_id,owner_id,id)");
         }
         try (Connection c = source.getConnection()) {
             c.setAutoCommit(false);
@@ -314,6 +319,24 @@ public final class MysqlStore implements AutoCloseable {
                 while (rows.next()) result.add(row(c, rows));
             }
             return result;
+        }
+    }
+
+    public record OwnerPage(List<SpawnerState> entries, boolean more) {
+        public OwnerPage { entries = List.copyOf(entries); }
+    }
+
+    public OwnerPage owned(UUID player, int page, int size) throws Exception {
+        if (player == null || page < 1 || page > 10000 || size < 1 || size > 50) throw new IllegalArgumentException("Ungültige Spawnerseite.");
+        try (Connection c = source.getConnection();
+             var query = c.prepareStatement("SELECT * FROM es_spawner WHERE instance_id=? AND owner_id=? ORDER BY id LIMIT ? OFFSET ?")) {
+            query.setQueryTimeout(10);
+            query.setString(1, instance); query.setString(2, player.toString());
+            query.setInt(3, size + 1); query.setInt(4, Math.multiplyExact(page - 1, size));
+            var result = new ArrayList<SpawnerState>();
+            try (var rows = query.executeQuery()) { while (rows.next()) result.add(row(c, rows)); }
+            boolean more = result.size() > size;
+            return new OwnerPage(more ? result.subList(0, size) : result, more);
         }
     }
 

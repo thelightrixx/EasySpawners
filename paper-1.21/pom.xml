@@ -4,7 +4,7 @@
   <parent>
     <groupId>de.lightrixx</groupId>
     <artifactId>easyspawners-parent</artifactId>
-    <version>v0.2.0</version>
+    <version>v0.3.0</version>
   </parent>
   <artifactId>easyspawners-paper-1.21</artifactId>
   <name>EasySpawners (Paper 1.21)</name>

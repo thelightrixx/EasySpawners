@@ -19,6 +19,8 @@ import java.util.UUID;
 
 public final class SpawnerCommand implements CommandExecutor, TabCompleter {
     private final EasySpawnersPlugin plugin;
+    private final Map<UUID, Offer> offers = new java.util.LinkedHashMap<>();
+    private record Offer(UUID owner, de.lightrixx.easyspawners.model.SpawnerState state, long created) {}
 
     public SpawnerCommand(EasySpawnersPlugin plugin) {
         this.plugin = plugin;
@@ -35,6 +37,7 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
             if (action.equals("help")) {
                 for (String line : plugin.settings().messages().getStringList("help"))
                     sender.sendMessage(plugin.messages().render(line, Map.of()));
+                plugin.messages().send(sender, "help-ownership");
                 return true;
             }
             if (action.equals("version")) {
@@ -98,6 +101,21 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             switch (action) {
+                case "list" -> {
+                    UUID owner; int page;
+                    if (sender instanceof Player player && (args.length == 1 || args.length == 2 && args[1].matches("[0-9]+"))) {
+                        owner = player.getUniqueId(); page = args.length == 2 ? Integer.parseInt(args[1]) : 1;
+                    } else {
+                        if (!plugin.hasPermission(sender, "easyspawners.admin")) { plugin.messages().send(sender, "no-permission"); break; }
+                        if (args.length < 2 || args.length > 3) { usage(sender, "/easyspawners list <Spieler|UUID> [Seite]"); break; }
+                        var cached = Bukkit.getOfflinePlayerIfCached(args[1]);
+                        owner = cached == null ? UUID.fromString(args[1]) : cached.getUniqueId();
+                        page = args.length == 3 ? Integer.parseInt(args[2]) : 1;
+                    }
+                    if (page < 1 || page > 10000) throw new IllegalArgumentException("Seite 1–10000 erwartet.");
+                    manager.owned(sender, owner, page);
+                }
+                case "transfer", "accept" -> handover(sender, action, args, manager);
                 case "stats" -> plugin.messages().send(sender, "stats", manager.stats());
                 case "diagnostics" -> {
                     plugin.messages().send(sender, "stats", manager.stats());
@@ -248,6 +266,35 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                         target.getName());
     }
 
+    private void handover(CommandSender sender, String action, String[] args, SpawnerManager manager) {
+        if (!(sender instanceof Player player)) { usage(sender, "Für eine Übergabe müssen beide Spieler am Spawner stehen."); return; }
+        long now = System.nanoTime();
+        offers.entrySet().removeIf(e -> now - e.getValue().created() > 60_000_000_000L);
+        if (action.equals("transfer") && args.length == 2 && args[1].equalsIgnoreCase("cancel")) {
+            offers.entrySet().removeIf(e -> e.getValue().owner().equals(player.getUniqueId()));
+            plugin.messages().send(player, "handover-cancelled"); return;
+        }
+        if (action.equals("accept")) {
+            if (args.length != 1) { usage(sender, "/easyspawners accept"); return; }
+            Offer offer = offers.remove(player.getUniqueId());
+            Player owner = offer == null ? null : Bukkit.getPlayer(offer.owner());
+            var entry = offer == null ? null : manager.entry(offer.state().id());
+            if (offer == null || owner == null || entry == null) { plugin.messages().send(player, "handover-invalid"); return; }
+            manager.transferOwner(owner, player, entry, offer.state()); return;
+        }
+        if (args.length != 2) { usage(sender, "/easyspawners transfer <Spieler|cancel>"); return; }
+        var block = player.getTargetBlockExact(6);
+        var entry = block == null ? null : manager.at(block);
+        if (!manager.allowed(player, entry, true) || !plugin.worldListener().canInteract(player, block)) return;
+        Player target = Bukkit.getPlayerExact(args[1]);
+        if (target == null || target.equals(player) || !plugin.hasPermission(target, "easyspawners.use")) { plugin.messages().send(player, "handover-target"); return; }
+        if (offers.containsKey(target.getUniqueId()) || offers.size() >= 128) { plugin.messages().send(player, "handover-busy"); return; }
+        offers.entrySet().removeIf(e -> e.getValue().owner().equals(player.getUniqueId()));
+        offers.put(target.getUniqueId(), new Offer(player.getUniqueId(), entry.state, now));
+        plugin.messages().send(player, "handover-offered", Map.of("player", target.getName()));
+        plugin.messages().send(target, "handover-offer", Map.of("player", player.getName(), "type", entry.state.type(), "count", entry.state.count()));
+    }
+
     private void usage(CommandSender sender, String value) {
         plugin.messages().send(sender, "usage", Map.of("usage", value));
     }
@@ -264,7 +311,7 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
             String @NotNull [] args) {
         var choices = new ArrayList<String>();
         if (args.length == 1) {
-            choices.addAll(List.of("help", "version", "info", "trust", "untrust"));
+            choices.addAll(List.of("help", "version", "info", "trust", "untrust", "list", "transfer", "accept"));
             if (plugin.hasPermission(sender, "easyspawners.admin"))
                 choices.addAll(
                         List.of(
@@ -275,8 +322,9 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                                 "resolve",
                                 "diagnostics",
                                 "update"));
-        } else if (args.length == 2 && List.of("give", "trust", "untrust").contains(args[0])) {
+        } else if (args.length == 2 && List.of("give", "trust", "untrust", "transfer").contains(args[0])) {
             Bukkit.getOnlinePlayers().forEach(player -> choices.add(player.getName()));
+            if (args[0].equals("transfer")) choices.add("cancel");
         } else if (args.length == 3
                 && args[0].equals("give")
                 && plugin.hasPermission(sender, "easyspawners.admin"))

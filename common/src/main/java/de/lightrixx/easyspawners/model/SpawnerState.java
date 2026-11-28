@@ -79,4 +79,18 @@ public record SpawnerState(
     public SpawnerState withStock(Map<String, Long> items) {
         return change(count, trusted, items, credit, remainingTicks);
     }
+
+    /** Der neue Besitzer erhält den vollständigen Bestand, aber keine alten Freigaben. */
+    public SpawnerState transferTo(UUID player, String name) {
+        Objects.requireNonNull(player);
+        if (owner == null || owner.equals(player)) throw new IllegalArgumentException("Ein anderer Besitzer wird benötigt.");
+        if (name == null || !name.matches("[A-Za-z0-9_]{1,16}")) throw new IllegalArgumentException("Ungültiger Besitzername.");
+        return new SpawnerState(id, position, type, count, player, name, Set.of(), stock, credit, remainingTicks, Math.incrementExact(revision));
+    }
+
+    /** Produktion darf während eines Angebots weiterlaufen; Verwaltungsänderungen machen es ungültig. */
+    public boolean sameOwnership(SpawnerState other) {
+        return other != null && id.equals(other.id) && position.equals(other.position) && type.equals(other.type)
+                && count == other.count && Objects.equals(owner, other.owner) && trusted.equals(other.trusted);
+    }
 }

@@ -68,6 +68,28 @@ class MysqlStoreTest {
     }
 
     @Test
+    void ownerDirectoryIsPagedAndTransferKeepsStockButClearsTrust() throws Exception {
+        var first = insert(60); insert(4); insert(9);
+        assertEquals(2, store.owned(Fixtures.OWNER, 1, 2).entries().size());
+        assertTrue(store.owned(Fixtures.OWNER, 1, 2).more());
+        assertEquals(1, store.owned(Fixtures.OWNER, 2, 2).entries().size());
+        assertFalse(store.owned(Fixtures.OWNER, 2, 2).more());
+        assertTrue(store.owned(UUID.randomUUID(), 1, 12).entries().isEmpty());
+        var next = first.transferTo(Fixtures.MANAGER, "Manager");
+        assertEquals(first.stock(), next.stock()); assertEquals(first.credit(), next.credit());
+        assertTrue(next.trusted().isEmpty()); assertFalse(first.sameOwnership(next));
+        assertTrue(first.sameOwnership(first.withStock(Map.of("ROTTEN_FLESH", 70L))));
+        store.save(List.of(new MysqlStore.Change(first, next)));
+        assertEquals(List.of(next), store.owned(Fixtures.MANAGER, 1, 12).entries());
+        assertEquals(2, store.owned(Fixtures.OWNER, 1, 12).entries().size());
+        var other = new MysqlStore(data, UUID.randomUUID());
+        try { other.initialize(); assertTrue(other.owned(Fixtures.MANAGER, 1, 12).entries().isEmpty()); }
+        finally { other.close(); }
+        assertThrows(IllegalArgumentException.class, () -> store.owned(Fixtures.OWNER, 0, 12));
+        assertThrows(IllegalArgumentException.class, () -> first.transferTo(Fixtures.OWNER, "Owner"));
+    }
+
+    @Test
     void staleBatchRollsBackEarlierWrites() throws Exception {
         var before = insert(60);
         var second = insert(10);
