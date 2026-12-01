@@ -1,6 +1,7 @@
 package de.lightrixx.easyspawners.gui;
 
 import de.lightrixx.easyspawners.EasySpawnersPlugin;
+import de.lightrixx.easyspawners.model.SpawnerDirectory;
 import de.lightrixx.easyspawners.model.SpawnerState;
 import de.lightrixx.easyspawners.service.SpawnerManager;
 import de.lightrixx.easyspawners.world.InventoryDelivery;
@@ -28,6 +29,24 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class SpawnerMenus implements Listener {
+    public static final class DirectorySession implements InventoryHolder {
+        final UUID player;
+        final SpawnerDirectory request;
+        final Map<Integer, SpawnerState> entries = new HashMap<>();
+        boolean loading = true, more;
+        Inventory inventory;
+
+        DirectorySession(SpawnerDirectory request) {
+            this.player = request.player();
+            this.request = request;
+        }
+
+        @Override
+        public @NotNull Inventory getInventory() {
+            return inventory;
+        }
+    }
+
     public static final class Session implements InventoryHolder {
         final UUID player, spawner;
         final int page;
@@ -69,6 +88,12 @@ public final class SpawnerMenus implements Listener {
                                         Map.of(
                                                 "type",
                                                 type == null ? state.type() : type.name(),
+                                                "name",
+                                                state.label().isEmpty()
+                                                        ? (type == null
+                                                                ? state.type()
+                                                                : type.name())
+                                                        : state.label(),
                                                 "page",
                                                 page + 1,
                                                 "pages",
@@ -79,43 +104,10 @@ public final class SpawnerMenus implements Listener {
 
     private void render(Session session, SpawnerManager.Entry entry) {
         var state = entry.state;
-        var info = new ItemStack(Material.SPAWNER);
-        info.editMeta(
-                meta -> {
-                    meta.displayName(
-                            Component.text(
-                                    state.type() + " × " + state.count(), NamedTextColor.GOLD));
-                    meta.lore(
-                            List.of(
-                                    Component.text(
-                                            "Besitzer: "
-                                                    + (state.owner() == null
-                                                            ? "Naturspawner"
-                                                            : state.ownerName()),
-                                            NamedTextColor.GRAY),
-                                    Component.text(
-                                            "Gespeichert: "
-                                                    + state.total()
-                                                    + " · Wert: "
-                                                    + plugin.manager().value(entry),
-                                            NamedTextColor.GRAY),
-                                    Component.text(
-                                            entry.busy
-                                                            || entry.failed
-                                                            || plugin.manager().locked(state.id())
-                                                    ? "Vorgang offen / gesperrt"
-                                                    : state.owner() == null
-                                                            ? "Produktion erst nach Platzierung"
-                                                            : "Produktion bei Spielern in Reichweite",
-                                            NamedTextColor.YELLOW),
-                                    Component.text(
-                                            "Mitverwalter-Verkauf: "
-                                                    + plugin.settings().managerPercent()
-                                                    + "% Provision",
-                                            NamedTextColor.GRAY)));
-                });
+        session.inventory.clear();
+        var values = values(state);
+        var info = display("info", Material.SPAWNER, values);
         session.inventory.setItem(4, info);
-        for (int slot = 9; slot < 45; slot++) session.inventory.setItem(slot, null);
         var loot =
                 state.stock().entrySet().stream()
                         .sorted(Map.Entry.comparingByKey())
@@ -142,7 +134,18 @@ public final class SpawnerMenus implements Listener {
             session.inventory.setItem(slot++, display);
         }
         session.buttons.clear();
-        for (String action : new String[] {"previous", "next", "sell", "take", "drop", "close"}) {
+        Player viewer = Bukkit.getPlayer(session.player);
+        for (String action :
+                new String[] {
+                    "previous", "next", "sell", "take", "drop", "close", "overview", "production"
+                }) {
+            if (action.equals("overview")
+                    && (viewer == null || !plugin.hasPermission(viewer, "easyspawners.menu")))
+                continue;
+            if (action.equals("production")
+                    && (viewer == null
+                            || !state.isOwner(session.player)
+                            || !plugin.hasPermission(viewer, "easyspawners.configure"))) continue;
             String path = "buttons." + action;
             int buttonSlot = plugin.settings().gui().getInt(path + ".slot");
             ItemStack button =
@@ -160,7 +163,7 @@ public final class SpawnerMenus implements Listener {
                                                     plugin.settings()
                                                             .gui()
                                                             .getString(path + ".name"),
-                                                    Map.of())));
+                                                    values)));
             session.inventory.setItem(buttonSlot, button);
             session.buttons.put(buttonSlot, action);
         }
@@ -168,6 +171,10 @@ public final class SpawnerMenus implements Listener {
 
     @EventHandler
     public void clicked(InventoryClickEvent event) {
+        if (event.getView().getTopInventory().getHolder() instanceof DirectorySession directory) {
+            directoryClicked(event, directory);
+            return;
+        }
         if (!(event.getView().getTopInventory().getHolder() instanceof Session session)) return;
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player)
@@ -189,12 +196,18 @@ public final class SpawnerMenus implements Listener {
                                 player.closeInventory();
                                 return;
                             }
+                            if (action.equals("overview")) {
+                                openDirectory(player, SpawnerDirectory.Scope.OWNED, "", 1);
+                                return;
+                            }
                             var entry = plugin.manager().entry(session.spawner);
                             if (!plugin.manager()
                                     .allowed(
                                             player,
                                             entry,
-                                            action.equals("take") || action.equals("drop"))) return;
+                                            action.equals("take")
+                                                    || action.equals("drop")
+                                                    || action.equals("production"))) return;
                             var block = plugin.manager().block(entry.state);
                             if (block == null
                                     || !plugin.worldListener()
@@ -205,6 +218,13 @@ public final class SpawnerMenus implements Listener {
                                 case "sell" -> plugin.manager().sell(player, entry);
                                 case "take" -> take(player, entry);
                                 case "drop" -> drop(player, entry);
+                                case "production" ->
+                                        plugin.manager()
+                                                .configure(
+                                                        player,
+                                                        entry,
+                                                        entry.state.label(),
+                                                        !entry.state.paused());
                                 default ->
                                         throw new IllegalStateException("Unbekannte GUI-Aktion.");
                             }
@@ -213,13 +233,21 @@ public final class SpawnerMenus implements Listener {
 
     @EventHandler
     public void dragged(InventoryDragEvent event) {
-        if (event.getView().getTopInventory().getHolder() instanceof Session)
+        if (event.getView().getTopInventory().getHolder() instanceof Session
+                || event.getView().getTopInventory().getHolder() instanceof DirectorySession)
             event.setCancelled(true);
     }
 
     public void refresh() {
         if (plugin.manager() == null) return;
         for (Player player : Bukkit.getOnlinePlayers()) {
+            if (player.getOpenInventory().getTopInventory().getHolder()
+                    instanceof DirectorySession) {
+                if (!plugin.hasPermission(player, "easyspawners.use")
+                        || !plugin.hasPermission(player, "easyspawners.menu"))
+                    player.closeInventory();
+                continue;
+            }
             if (!(player.getOpenInventory().getTopInventory().getHolder()
                     instanceof Session session)) continue;
             var entry = plugin.manager().entry(session.spawner);
@@ -238,6 +266,220 @@ public final class SpawnerMenus implements Listener {
             }
             render(session, entry);
         }
+    }
+
+    public void openDirectory(
+            Player player, SpawnerDirectory.Scope scope, String search, int page) {
+        if (plugin.manager() == null) {
+            plugin.messages().send(player, "not-ready");
+            return;
+        }
+        if (player.getOpenInventory().getTopInventory().getHolder()
+                        instanceof DirectorySession current
+                && current.loading) return;
+        var session =
+                new DirectorySession(
+                        new SpawnerDirectory(player.getUniqueId(), scope, search, page));
+        var values = Map.of("scope", scopeName(scope), "page", page, "search", search);
+        session.inventory =
+                Bukkit.createInventory(
+                        session,
+                        54,
+                        plugin.messages()
+                                .render(
+                                        plugin.settings().gui().getString("overview.title"),
+                                        values));
+        session.inventory.setItem(22, display("overview.loading", Material.CLOCK, values));
+        player.openInventory(session.inventory);
+        if (!plugin.manager()
+                .directory(
+                        player,
+                        session.request,
+                        result -> {
+                            if (!player.isOnline()
+                                    || player.getOpenInventory().getTopInventory().getHolder()
+                                            != session) return;
+                            session.loading = false;
+                            if (result == null) {
+                                player.closeInventory();
+                                return;
+                            }
+                            session.more = result.more() && page < 10000;
+                            renderDirectory(session, result.entries());
+                        })) {
+            session.loading = false;
+            player.closeInventory();
+        }
+    }
+
+    private void renderDirectory(DirectorySession session, List<SpawnerState> entries) {
+        session.inventory.clear();
+        session.entries.clear();
+        var values =
+                Map.of(
+                        "scope",
+                        scopeName(session.request.scope()),
+                        "page",
+                        session.request.page(),
+                        "search",
+                        session.request.search().isEmpty() ? "alle" : session.request.search(),
+                        "amount",
+                        entries.size());
+        session.inventory.setItem(4, display("overview.info", Material.BOOK, values));
+        int slot = 9;
+        for (SpawnerState state : entries) {
+            session.inventory.setItem(
+                    slot, display("overview.entry", Material.SPAWNER, values(state)));
+            session.entries.put(slot++, state);
+        }
+        if (entries.isEmpty())
+            session.inventory.setItem(22, display("overview.empty", Material.GLASS_BOTTLE, values));
+        if (session.request.page() > 1)
+            session.inventory.setItem(45, display("overview.previous", Material.ARROW, values));
+        session.inventory.setItem(47, display("overview.scope", Material.PLAYER_HEAD, values));
+        session.inventory.setItem(49, display("overview.refresh", Material.CLOCK, values));
+        session.inventory.setItem(52, display("overview.close", Material.BARRIER, values));
+        if (session.more)
+            session.inventory.setItem(53, display("overview.next", Material.ARROW, values));
+    }
+
+    private void directoryClicked(InventoryClickEvent event, DirectorySession session) {
+        event.setCancelled(true);
+        if (!(event.getWhoClicked() instanceof Player player)
+                || !session.player.equals(player.getUniqueId())
+                || event.getRawSlot() < 0
+                || event.getRawSlot() >= 54
+                || session.loading) return;
+        int slot = event.getRawSlot();
+        Bukkit.getScheduler()
+                .runTask(
+                        plugin,
+                        () -> {
+                            if (!player.isOnline()
+                                    || player.getOpenInventory().getTopInventory().getHolder()
+                                            != session
+                                    || plugin.manager() == null) return;
+                            if (slot == 52) {
+                                player.closeInventory();
+                                return;
+                            }
+                            if (!plugin.hasPermission(player, "easyspawners.menu")
+                                    || !plugin.hasPermission(player, "easyspawners.use")) {
+                                player.closeInventory();
+                                return;
+                            }
+                            var request = session.request;
+                            if (slot == 45 && request.page() > 1)
+                                openDirectory(
+                                        player,
+                                        request.scope(),
+                                        request.search(),
+                                        request.page() - 1);
+                            else if (slot == 53 && session.more)
+                                openDirectory(
+                                        player,
+                                        request.scope(),
+                                        request.search(),
+                                        request.page() + 1);
+                            else if (slot == 47)
+                                openDirectory(
+                                        player,
+                                        request.scope() == SpawnerDirectory.Scope.OWNED
+                                                ? SpawnerDirectory.Scope.TRUSTED
+                                                : SpawnerDirectory.Scope.OWNED,
+                                        request.search(),
+                                        1);
+                            else if (slot == 49)
+                                openDirectory(
+                                        player, request.scope(), request.search(), request.page());
+                            else {
+                                SpawnerState saved = session.entries.get(slot);
+                                if (saved == null) return;
+                                var entry = plugin.manager().entry(saved.id());
+                                var state = entry == null ? saved : entry.state;
+                                if (!request.includes(state)) {
+                                    plugin.messages().send(player, "access-denied");
+                                    return;
+                                }
+                                plugin.messages().send(player, "directory-location", values(state));
+                                if (entry == null
+                                        || !entry.loaded
+                                        || !state.position()
+                                                .world()
+                                                .equals(player.getWorld().getUID())
+                                        || state.position()
+                                                        .distanceSquared(
+                                                                player.getX(),
+                                                                player.getY(),
+                                                                player.getZ())
+                                                > 64) return;
+                                if (!plugin.manager().allowed(player, entry, false)) return;
+                                var block = plugin.manager().block(state);
+                                if (block != null
+                                        && plugin.worldListener()
+                                                .canInteract(player, block.getBlock()))
+                                    open(player, entry, 0);
+                            }
+                        });
+    }
+
+    private String scopeName(SpawnerDirectory.Scope scope) {
+        return plugin.settings()
+                .gui()
+                .getString(
+                        scope == SpawnerDirectory.Scope.OWNED
+                                ? "overview.owned"
+                                : "overview.trusted");
+    }
+
+    private ItemStack display(String path, Material material, Map<String, ?> values) {
+        var item = new ItemStack(material);
+        item.editMeta(
+                meta -> {
+                    meta.displayName(
+                            plugin.messages()
+                                    .render(
+                                            plugin.settings().gui().getString(path + ".name"),
+                                            values));
+                    meta.lore(
+                            plugin.settings().gui().getStringList(path + ".lore").stream()
+                                    .map(line -> plugin.messages().render(line, values))
+                                    .toList());
+                });
+        return item;
+    }
+
+    private Map<String, Object> values(SpawnerState state) {
+        var type = plugin.settings().types().get(state.type());
+        var world = Bukkit.getWorld(state.position().world());
+        long capacity = plugin.manager().capacity(state);
+        var values = new LinkedHashMap<String, Object>();
+        values.put(
+                "name",
+                state.label().isEmpty()
+                        ? (type == null ? state.type() : type.name())
+                        : state.label());
+        values.put("type", type == null ? state.type() : type.name());
+        values.put("id", state.id());
+        values.put("count", state.count());
+        values.put("owner", state.owner() == null ? "Naturspawner" : state.ownerName());
+        values.put("amount", state.total());
+        values.put("capacity", capacity);
+        values.put("percent", capacity == 0 ? "–" : Math.min(100, state.total() * 100 / capacity));
+        values.put("value", plugin.manager().value(state));
+        values.put("rate", plugin.manager().hourlyValue(state));
+        values.put("state", plugin.manager().productionText(state));
+        values.put(
+                "production",
+                plugin.settings()
+                        .gui()
+                        .getString(state.paused() ? "production.resume" : "production.pause"));
+        values.put("share", plugin.settings().managerPercent());
+        values.put("world", world == null ? state.position().world().toString() : world.getName());
+        values.put("x", state.position().x());
+        values.put("y", state.position().y());
+        values.put("z", state.position().z());
+        return values;
     }
 
     private void take(Player player, SpawnerManager.Entry entry) {
@@ -348,7 +590,8 @@ public final class SpawnerMenus implements Listener {
 
     public void close() {
         for (Player player : Bukkit.getOnlinePlayers())
-            if (player.getOpenInventory().getTopInventory().getHolder() instanceof Session)
-                player.closeInventory();
+            if (player.getOpenInventory().getTopInventory().getHolder() instanceof Session
+                    || player.getOpenInventory().getTopInventory().getHolder()
+                            instanceof DirectorySession) player.closeInventory();
     }
 }

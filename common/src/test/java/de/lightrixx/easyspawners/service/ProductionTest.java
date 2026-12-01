@@ -50,6 +50,17 @@ class ProductionTest {
     }
 
     @Test
+    void pausePreservesLootAndProgressAndResumeContinuesWithoutCatchup() {
+        var before = run(Fixtures.state(2, 17), 15).configure("Farm Nord", true);
+        assertSame(before, run(before, 7200));
+        var resumed = before.configure(before.label(), false);
+        var after = run(resumed, 60);
+        assertEquals(before.total() + before.credit() + 2.0, after.total() + after.credit(), 1e-8);
+        assertEquals("Farm Nord", after.label());
+        assertFalse(after.paused());
+    }
+
+    @Test
     void wildSpawnerNeverProduces() {
         var base = Fixtures.state(1, 0);
         var wild =

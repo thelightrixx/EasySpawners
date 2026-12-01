@@ -147,16 +147,50 @@ public record Settings(
         var gui = read(prepared, "gui.yml");
         required(gui, "title");
         Set<Integer> slots = new HashSet<>();
-        for (String action : new String[] {"previous", "next", "sell", "take", "drop", "close"}) {
+        for (String action :
+                new String[] {
+                    "previous", "next", "sell", "take", "drop", "close", "overview", "production"
+                }) {
             String path = "buttons." + action;
-            int slot = integer(gui, path + ".slot", 45, 53);
+            boolean header = action.equals("overview") || action.equals("production");
+            int slot = integer(gui, path + ".slot", header ? 0 : 45, header ? 8 : 53);
             Material material = Material.matchMaterial(required(gui, path + ".material"));
-            if (!slots.add(slot) || material == null || !material.isItem() || material.isAir()) {
+            if (slot == 4
+                    || !slots.add(slot)
+                    || material == null
+                    || !material.isItem()
+                    || material.isAir()) {
                 throw new IllegalArgumentException(
                         "Ungültiger oder doppelter GUI-Platz: " + action);
             }
             required(gui, path + ".name");
             mini.deserialize(gui.getString(path + ".name"));
+        }
+        for (String path :
+                List.of(
+                        "info",
+                        "overview.info",
+                        "overview.entry",
+                        "overview.loading",
+                        "overview.empty",
+                        "overview.previous",
+                        "overview.next",
+                        "overview.scope",
+                        "overview.refresh",
+                        "overview.close")) {
+            mini.deserialize(required(gui, path + ".name"));
+            if (!gui.isList(path + ".lore"))
+                throw new IllegalArgumentException("GUI-Beschreibung fehlt: " + path);
+            for (String line : gui.getStringList(path + ".lore")) mini.deserialize(line);
+        }
+        for (String path :
+                List.of(
+                        "overview.title",
+                        "overview.owned",
+                        "overview.trusted",
+                        "production.pause",
+                        "production.resume")) {
+            mini.deserialize(required(gui, path));
         }
         var commands = read(prepared, "commands.yml");
         for (String action : List.of("root", "version", "reload", "diagnostics", "update")) {

@@ -1,4 +1,4 @@
-# EasySpawners v0.4.0
+# EasySpawners v0.5.0
 
 EasySpawners macht normale Minecraft-Spawner zu einer Einnahmequelle ohne physische Mobs. Spieler bauen Naturspawner mit Behutsamkeit ab, platzieren sie an ihrem Standort und fassen gleiche Typen zu einem Stack zusammen. Der erzeugte Loot bleibt zunächst virtuell und lässt sich im Menü verkaufen oder als Item entnehmen.
 
@@ -25,9 +25,15 @@ Mit `/easyspawners trust <Spieler>` gibst du den angesehenen Spawner frei. Mitve
 
 Mit `/easyspawners list [Seite]` findest du deine gespeicherten Spawner auch in ungeladenen Chunks. Koordinaten und Ladezustand helfen beim Wiederfinden; die Liste lädt keine Chunks und holt keine Produktion nach.
 
+Mit `/easyspawners menu [Suche ...]` öffnest du die Übersicht für eigene und freigegebene Spawner. Suche nach Namen oder Typen, wechsle die Ansicht und klicke einen Eintrag für den Standort. In der Nähe öffnet der Klick auch das Spawner-Menü. Die Übersicht lädt keine Chunks.
+
+Als Besitzer kannst du den angesehenen Spawner mit `/easyspawners name Farm Nord` benennen und seine Produktion mit `/easyspawners production pause` oder `resume` steuern. Namen und Pausen bleiben nach Neustarts erhalten. Das Menü zeigt Füllstand, erwarteten Stundenwert und den Grund für einen Stillstand. [Menüs und Übersicht](docs/index.html#/gui) erklären die Bedienung.
+
 Eine Übergabe beginnt mit `/easyspawners transfer Spieler` am angesehenen Spawner. Der Empfänger muss innerhalb von 60 Sekunden ebenfalls am Spawner `/easyspawners accept` eingeben. Stack, Loot und Guthaben gehen mit; alte Mitverwalter werden entfernt. `/easyspawners transfer cancel` zieht eigene offene Angebote zurück.
 
 ## Betrieb und Updates
+
+Für v0.5.0 Datenbank, Welten und Plugin-Daten gemeinsam sichern und die passende JAR bei gestopptem Server ersetzen. Beim Start werden die zusätzliche Tabelle `es_settings`, ein Freigabeindex und fehlende Konfigurationsschlüssel ergänzt. Der Datenbanknutzer braucht Rechte zum Anlegen von Tabellen und Indizes. Eigene Konfigurationswerte bleiben erhalten.
 
 <!-- COMMAND-MIGRATION -->
 Reload, Diagnose und Updates haben eigene Rechte; easyspawners.admin und die vorhandenen Rangbündel gewähren sie weiterhin, sofern kein ausdrückliches Einzelverbot vorliegt. update apply braucht immer confirm. Der bisherige Schalter update.bestaetigung-fuer-apply kann die Bestätigung nicht mehr abschalten.
@@ -51,7 +57,7 @@ Direkt zu [Installation](docs/index.html#/installation), [Schnellstart](docs/ind
 
 ## Download und eigener Build
 
-Im [Release v0.4.0](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.4.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.5.0](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.5.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 <!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.

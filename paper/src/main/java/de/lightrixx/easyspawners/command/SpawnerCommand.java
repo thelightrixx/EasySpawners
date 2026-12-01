@@ -104,6 +104,26 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
             switch (action) {
+                case "menu" -> {
+                    if (!(sender instanceof Player player)) {
+                        usage(sender, "Dieser Befehl benötigt einen Spieler.");
+                        break;
+                    }
+                    String search =
+                            String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+                    if (search.length() > 48
+                            || search.codePoints().anyMatch(Character::isISOControl)) {
+                        plugin.messages().send(player, "invalid-search");
+                        break;
+                    }
+                    plugin.menus()
+                            .openDirectory(
+                                    player,
+                                    de.lightrixx.easyspawners.model.SpawnerDirectory.Scope.OWNED,
+                                    search,
+                                    1);
+                }
+                case "name", "production" -> configure(sender, action, args, manager);
                 case "list" -> {
                     UUID owner; int page;
                     if (sender instanceof Player player && (args.length == 1 || args.length == 2 && args[1].matches("[0-9]+"))) {
@@ -198,12 +218,16 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                     var entry = block == null ? null : manager.at(block);
                     if (!manager.allowed(player, entry, !action.equals("info"))) break;
                     if (!plugin.worldListener().canInteract(player, block)) break;
-                    if (action.equals("info"))
+                    if (action.equals("info")) {
                         plugin.messages()
                                 .send(
                                         player,
                                         "info",
                                         Map.of(
+                                                "name",
+                                                entry.state.label().isEmpty()
+                                                        ? entry.state.type()
+                                                        : entry.state.label(),
                                                 "type",
                                                 entry.state.type(),
                                                 "count",
@@ -216,7 +240,20 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                                                 entry.state.total(),
                                                 "value",
                                                 manager.value(entry)));
-                    else {
+                        plugin.messages()
+                                .send(
+                                        player,
+                                        "production-info",
+                                        Map.of(
+                                                "capacity",
+                                                manager.capacity(entry.state),
+                                                "amount",
+                                                entry.state.total(),
+                                                "state",
+                                                manager.productionText(entry.state),
+                                                "rate",
+                                                manager.hourlyValue(entry.state)));
+                    } else {
                         if (args.length != 2) {
                             usage(sender, "/easyspawners " + action + " <Spieler|UUID>");
                             break;
@@ -240,6 +277,45 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
             usage(sender, "Ungültige Eingabe. /easyspawners help");
         }
         return true;
+    }
+
+    private void configure(
+            CommandSender sender, String action, String[] args, SpawnerManager manager) {
+        if (!(sender instanceof Player player)) {
+            usage(sender, "Dieser Befehl benötigt einen Spieler am Spawner.");
+            return;
+        }
+        if (!plugin.hasPermission(player, "easyspawners.configure")) {
+            plugin.messages().send(player, "no-permission");
+            return;
+        }
+        if (args.length < 2
+                || action.equals("production")
+                        && (args.length != 2
+                                || !List.of("pause", "resume")
+                                        .contains(args[1].toLowerCase(java.util.Locale.ROOT)))) {
+            usage(
+                    sender,
+                    action.equals("production")
+                            ? "/easyspawners production pause|resume"
+                            : "/easyspawners name <Name|reset>");
+            return;
+        }
+        var target = player.getTargetBlockExact(6);
+        var entry = target == null ? null : manager.at(target);
+        if (!manager.allowed(player, entry, true)) return;
+        if (action.equals("production"))
+            manager.configure(
+                    player, entry, entry.state.label(), args[1].equalsIgnoreCase("pause"));
+        else {
+            String name = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+            if (name.equalsIgnoreCase("reset")) name = "";
+            try {
+                manager.configure(player, entry, name, entry.state.paused());
+            } catch (IllegalArgumentException failure) {
+                plugin.messages().send(player, "invalid-name");
+            }
+        }
     }
 
     private void give(CommandSender sender, String[] args) {
@@ -316,6 +392,9 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
         var choices = new ArrayList<String>();
         if (args.length == 1) {
             choices.addAll(List.of("help", "version", "info", "trust", "untrust", "list", "transfer", "accept"));
+            if (plugin.hasPermission(sender, "easyspawners.menu")) choices.add("menu");
+            if (plugin.hasPermission(sender, "easyspawners.configure"))
+                choices.addAll(List.of("name", "production"));
             if (plugin.hasPermission(sender, "easyspawners.admin"))
                 choices.addAll(
                         List.of(
@@ -326,6 +405,18 @@ public final class SpawnerCommand implements CommandExecutor, TabCompleter {
                                 "resolve",
                                 "diagnostics",
                                 "update"));
+        } else if (args.length == 2
+                && args[0].equals("production")
+                && plugin.hasPermission(sender, "easyspawners.configure")) {
+            choices.addAll(List.of("pause", "resume"));
+        } else if (args.length == 2
+                && args[0].equals("name")
+                && plugin.hasPermission(sender, "easyspawners.configure")) {
+            choices.add("reset");
+        } else if (args.length == 2
+                && args[0].equals("menu")
+                && plugin.hasPermission(sender, "easyspawners.menu")) {
+            choices.addAll(plugin.settings().types().keySet());
         } else if (args.length == 2 && List.of("give", "trust", "untrust", "transfer").contains(args[0])) {
             Bukkit.getOnlinePlayers().forEach(player -> choices.add(player.getName()));
             if (args[0].equals("transfer")) choices.add("cancel");

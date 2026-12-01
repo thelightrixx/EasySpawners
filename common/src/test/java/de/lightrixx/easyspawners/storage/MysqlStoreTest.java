@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import de.lightrixx.easyspawners.Fixtures;
 import de.lightrixx.easyspawners.economy.EconomyGateway;
 import de.lightrixx.easyspawners.model.Sale;
+import de.lightrixx.easyspawners.model.SpawnerDirectory;
 import de.lightrixx.easyspawners.model.SpawnerState;
 import de.lightrixx.easyspawners.model.Transfer;
 import de.lightrixx.easyspawners.service.SalePlanner;
@@ -87,6 +88,116 @@ class MysqlStoreTest {
         finally { other.close(); }
         assertThrows(IllegalArgumentException.class, () -> store.owned(Fixtures.OWNER, 0, 12));
         assertThrows(IllegalArgumentException.class, () -> first.transferTo(Fixtures.OWNER, "Owner"));
+    }
+
+    @Test
+    void directoryScopesSearchAndPagesDoNotExposeForeignInventories() throws Exception {
+        var named = Fixtures.state(2, 11).configure("Höhle_100", true);
+        var otherName = Fixtures.state(1, 7).configure("HöhleX100", false);
+        store.save(
+                List.of(
+                        new MysqlStore.Change(null, named),
+                        new MysqlStore.Change(null, otherName)));
+        var owner = new SpawnerDirectory(Fixtures.OWNER, SpawnerDirectory.Scope.OWNED, "HÖHLE_", 1);
+        assertEquals(List.of(named), store.directory(owner).entries());
+        assertEquals(
+                List.of(named),
+                store.directory(
+                                new SpawnerDirectory(
+                                        Fixtures.MANAGER,
+                                        SpawnerDirectory.Scope.TRUSTED,
+                                        "höhle_",
+                                        1))
+                        .entries());
+        assertTrue(
+                store.directory(
+                                new SpawnerDirectory(
+                                        Fixtures.OWNER, SpawnerDirectory.Scope.TRUSTED, "", 1))
+                        .entries()
+                        .isEmpty());
+        assertTrue(
+                store.directory(
+                                new SpawnerDirectory(
+                                        UUID.randomUUID(), SpawnerDirectory.Scope.TRUSTED, "", 1))
+                        .entries()
+                        .isEmpty());
+        assertTrue(
+                store.directory(
+                                new SpawnerDirectory(
+                                        Fixtures.OWNER, SpawnerDirectory.Scope.OWNED, "%", 1))
+                        .entries()
+                        .isEmpty());
+        var foreign = new MysqlStore(data, UUID.randomUUID());
+        try {
+            foreign.initialize();
+            assertTrue(foreign.directory(owner).entries().isEmpty());
+        } finally {
+            foreign.close();
+        }
+        var changes = new java.util.ArrayList<MysqlStore.Change>();
+        for (int i = 0; i < 36; i++) changes.add(new MysqlStore.Change(null, Fixtures.state(1, 0)));
+        store.save(changes);
+        var first =
+                store.directory(
+                        new SpawnerDirectory(
+                                Fixtures.OWNER, SpawnerDirectory.Scope.OWNED, "zombie", 1));
+        var second =
+                store.directory(
+                        new SpawnerDirectory(
+                                Fixtures.OWNER, SpawnerDirectory.Scope.OWNED, "zombie", 2));
+        assertEquals(36, first.entries().size());
+        assertTrue(first.more());
+        assertEquals(2, second.entries().size());
+        assertFalse(second.more());
+        assertTrue(first.entries().stream().noneMatch(second.entries()::contains));
+    }
+
+    @Test
+    void settingsSurviveUpdatesSalesOwnershipTransferAndMiningRollback() throws Exception {
+        var before = Fixtures.state(2, 60).configure("Farm Süd", true);
+        store.save(List.of(new MysqlStore.Change(null, before)));
+        assertEquals(before, store.load(before.id()));
+        var sale = SalePlanner.plan(before, Fixtures.zombie(), Fixtures.OWNER, "Owner", 40, 2);
+        store.beginSale(before, before, sale);
+        var refunded = store.restoreSale(sale.id());
+        assertEquals(before.label(), refunded.label());
+        assertTrue(refunded.paused());
+        assertEquals(before.stock(), refunded.stock());
+        var transferred = refunded.transferTo(Fixtures.MANAGER, "Manager");
+        store.save(List.of(new MysqlStore.Change(refunded, transferred)));
+        assertEquals(transferred, store.load(before.id()));
+        var empty = transferred.withStock(Map.of());
+        store.save(List.of(new MysqlStore.Change(transferred, empty)));
+        var mine =
+                new Transfer(
+                        UUID.randomUUID(), Fixtures.MANAGER, "MINE", empty, null, "2 zombie", 1);
+        store.transfer(empty, mine);
+        assertNull(store.load(empty.id()));
+        var restored = store.resolve(mine, false);
+        assertEquals(empty.label(), restored.label());
+        assertTrue(restored.paused());
+        assertEquals(restored, store.load(empty.id()));
+        var reset = restored.configure("", false);
+        store.save(List.of(new MysqlStore.Change(restored, reset)));
+        assertEquals(reset, store.load(reset.id()));
+    }
+
+    @Test
+    void additiveSettingsTableCanBeCreatedForAnExistingInventory() throws Exception {
+        var before = insert(17);
+        try (var connection = data.getConnection();
+                var statement = connection.createStatement()) {
+            statement.execute("DROP TABLE es_settings");
+        }
+        store.initialize();
+        assertEquals(before, store.load(before.id()));
+        assertEquals(
+                before,
+                store.directory(
+                                new SpawnerDirectory(
+                                        Fixtures.OWNER, SpawnerDirectory.Scope.OWNED, "", 1))
+                        .entries()
+                        .getFirst());
     }
 
     @Test

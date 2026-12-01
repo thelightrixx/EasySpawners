@@ -1,10 +1,71 @@
 # EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
-config-version: '2026-11-28'
+config-version: '2026-12-01'
 title: '<dark_gray>Spawner · <red><type></red> · <page>/<pages>'
 buttons:
+  # Die neuen Kopfknöpfe liegen zwischen 0 und 8; Platz 4 bleibt die Info.
+  overview: {slot: 0, material: BOOK, name: '<yellow>Meine Spawner'}
+  production: {slot: 8, material: REDSTONE_TORCH, name: '<yellow><production>'}
   previous: {slot: 45, material: ARROW, name: '<yellow>Vorherige Seite'}
   sell: {slot: 48, material: EMERALD, name: '<green>Alles verkaufen'}
   take: {slot: 49, material: CHEST, name: '<yellow>Ins Inventar entnehmen'}
   drop: {slot: 50, material: DROPPER, name: '<gold>In die Welt auswerfen'}
   close: {slot: 52, material: BARRIER, name: '<red>Schließen'}
   next: {slot: 53, material: ARROW, name: '<yellow>Nächste Seite'}
+
+# Platzhalter sind normaler Text; Spielernamen und Spawnernamen werden nicht als MiniMessage gelesen.
+info:
+  name: '<gold><name> × <count>'
+  lore:
+    - '<gray>Typ: <type> · Besitzer: <owner>'
+    - '<gray>Speicher: <amount>/<capacity> Items (<percent>%)'
+    - '<gray>Verkaufswert: <value>'
+    - '<gray>Erwartung je aktiver Stunde: <rate>'
+    - '<yellow><state>'
+    - '<gray>Mitverwalter-Verkauf: <share>% Provision'
+production:
+  pause: 'Produktion pausieren'
+  resume: 'Produktion fortsetzen'
+
+# Übersicht: 36 Einträge pro Seite. Bedienplätze sind fest: 45/47/49/52/53.
+# Die Übersicht ist ein gespeicherter Stand; der Uhrknopf lädt die Seite neu.
+overview:
+  title: '<dark_gray><scope> · Seite <page>'
+  owned: 'Eigene Spawner'
+  trusted: 'Freigegebene Spawner'
+  info:
+    name: '<gold><scope> · Seite <page>'
+    lore:
+      - '<gray>Suche nach Name oder Typ: <search>'
+      - '<gray>Auf dieser Seite: <amount> Spawner-Stacks'
+      - '<gray>Neue Suche: /easyspawners menu Suchtext'
+      - '<gray>Ungeladen: letzter gespeicherter Stand'
+  entry:
+    name: '<gold><name> × <count>'
+    lore:
+      - '<gray>Typ: <type> · Besitzer: <owner>'
+      - '<gray>Ort: <world> <x>/<y>/<z>'
+      - '<gray>Speicher: <amount>/<capacity> Items (<percent>%)'
+      - '<gray>Wert: <value> · je aktiver Stunde: <rate>'
+      - '<yellow><state>'
+      - '<gray>Klick: Standort im Chat; in der Nähe auch Menü öffnen'
+  loading:
+    name: '<yellow>Spawner werden geladen …'
+    lore: []
+  empty:
+    name: '<gray>Keine passenden Spawner auf dieser Seite'
+    lore: ['<gray>Suche und Ansicht prüfen oder eine Seite zurückgehen.']
+  previous:
+    name: '<yellow>Vorherige Seite'
+    lore: []
+  next:
+    name: '<yellow>Nächste Seite'
+    lore: []
+  scope:
+    name: '<yellow>Ansicht wechseln'
+    lore: ['<gray>Aktuell: <scope>', '<gray>Zwischen eigenen und freigegebenen Spawnern wechseln.']
+  refresh:
+    name: '<yellow>Seite aktualisieren'
+    lore: ['<gray>Gespeicherten Stand erneut lesen.']
+  close:
+    name: '<red>Schließen'
+    lore: []

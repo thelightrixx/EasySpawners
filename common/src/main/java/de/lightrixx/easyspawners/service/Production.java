@@ -20,7 +20,7 @@ public final class Production {
         if (activeTicks < 1 || activeTicks > 20)
             throw new IllegalArgumentException("Ungültiger Tick-Schritt.");
         long capacity = type.capacity(state.count(), storageHours);
-        if (state.owner() == null || state.total() >= capacity) return state;
+        if (state.owner() == null || state.paused() || state.total() >= capacity) return state;
         double credit =
                 state.credit() + type.itemsPerHour() * state.count() * activeTicks / 72000.0;
         int remaining = state.remainingTicks() - activeTicks;

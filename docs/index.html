@@ -562,7 +562,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#99620a"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 9 5v10l-9 4-9-4V10l9-5ZM5 10l9 4 9-4M14 14v10M9 8v14M19 8v14M5 15l9 4 9-4"/><path d="m14 9-2 3 2 2 2-2-2-3Z" fill="white" stroke="none"/></g></svg>EasySpawners <small>Handbuch</small></button>
-  <span class="ver">v0.4.0</span>
+  <span class="ver">v0.5.0</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -635,13 +635,13 @@ details>div{padding:14px 18px 2px}
 <!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.4.0-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.4.0-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.5.0-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.5.0-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
 <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
 <div class="tbl"><table>
   <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
   <tbody>
-    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.4.0-paper-1.21.jar"><code>EasySpawners-v0.4.0-paper-1.21.jar</code></a></td></tr>
-    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/EasySpawners-v0.4.0-paper.jar"><code>EasySpawners-v0.4.0-paper.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.0/EasySpawners-v0.5.0-paper-1.21.jar"><code>EasySpawners-v0.5.0-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.0/EasySpawners-v0.5.0-paper.jar"><code>EasySpawners-v0.5.0-paper.jar</code></a></td></tr>
   </tbody>
 </table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
 <h2 data-anchor="einrichtung">Einrichtung</h2><ol><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
@@ -658,15 +658,15 @@ details>div{padding:14px 18px 2px}
 <h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
 <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
 <p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.4.0-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.0-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
 <h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.4.0-paper.jar
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.0-paper.jar
 Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
 <h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum EasySpawners-v0.4.0-paper.jar
+<pre data-lang="shell">sha256sum EasySpawners-v0.5.0-paper.jar
 cat SHA256SUMS.txt</pre>
 <h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 EasySpawners-v0.4.0-paper.jar
+<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.0-paper.jar
 cat SHA256SUMS.txt</pre>
 <p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 </section>
@@ -677,6 +677,13 @@ cat SHA256SUMS.txt</pre>
 <h2 data-anchor="umziehen">Umziehen</h2><p>Leere den Speicher. Normaler Abbau nimmt einen Spawner mit; schleichender Abbau den gesamten Stack. Beim Neuplatzieren wird der platzierende Spieler Besitzer.</p>
 <h2 data-anchor="uebersicht-und-uebergabe">Wiederfinden und übergeben</h2><pre>/easyspawners list
 /easyspawners transfer Alex</pre><p>Die Übersicht liest gespeicherte Spawner aus MySQL, zwölf pro Seite. Bei geladenen Spawnern ergänzt sie den aktuellen Arbeitsspeicherstand. Werte ungeladener Spawner sind der letzte gespeicherte Stand. Die Liste lädt keine Chunks und erzeugt keinen Loot.</p><p>Der Empfänger muss online sein, Spawner benutzen dürfen und innerhalb von 60 Sekunden am angebotenen Spawner <code>/easyspawners accept</code> eingeben. Beide Spieler müssen bei der Annahme noch höchstens acht Blöcke vom Spawner entfernt sein. Schutzplugins werden für beide erneut gefragt. Der Absender muss weiterhin Besitzer sein.</p><p>Die Übergabe umfasst den ganzen Stack, Loot und angespartes Guthaben. Alle bisherigen Freigaben werden entfernt; der neue Besitzer legt sie danach selbst fest. Offene Verkäufe, Itemvorgänge, ein veränderter Besitz-/Stack-/Freigabestand oder Speicherfehler verhindern die Übergabe. Produktion darf während eines Angebots weiterlaufen.</p>
+<h2 data-anchor="namen-und-pausen">Namen und Produktionspausen</h2>
+<pre>/easyspawners name Farm Nord
+/easyspawners production pause
+/easyspawners production resume
+/easyspawners menu Farm Nord</pre>
+<p>Sieh zum Benennen und Steuern deinen eigenen Spawner an. Namen erlauben 1–32 Buchstaben, Zahlen, Leerzeichen, Punkte, Unterstriche und Bindestriche. <code>/easyspawners name reset</code> entfernt den eigenen Namen. Eine Pause hält Loot, Bruchteilszähler und verbleibende Zykluszeit fest; Fortsetzen holt die Pause nicht nach.</p>
+<p>Das Übersichtsmenü zeigt 36 Spawner-Stacks pro Seite. Mit dem Kopfknopf wechselst du zwischen eigenen und freigegebenen Spawnern; der Uhrknopf aktualisiert die Seite. Die Suche vergleicht Namen und technische Typkennungen, etwa <code>zombie</code> oder <code>cave_spider</code>, ohne Beachtung der Großschreibung. Ein Klick nennt den Standort im Chat. Bist du höchstens acht Blöcke entfernt, kann der Klick nach erneuter Rechte- und Schutzprüfung auch das lokale Spawner-Menü öffnen.</p>
 </section>
 
 <section class="page" data-id="beschaffung" data-group="Spawner" data-title="Welt und Beschaffung"><h1>Welt und Beschaffung</h1><p class="lead">EasySpawners erkennt normale Spawner in neu erzeugten und bereits vorhandenen Chunks. Ungeladene Gebiete werden erst geprüft, wenn sie jemand lädt.</p>
@@ -688,10 +695,14 @@ cat SHA256SUMS.txt</pre>
 </section>
 
 <section class="page" data-id="produktion" data-group="Spawner" data-title="Virtuelle Produktion"><h1>Virtuelle Produktion</h1><p class="lead">Spawner produzieren in Server-Ticks. Ihr Loot liegt zunächst im virtuellen Speicher und wird erst bei einer Entnahme zu echten Items.</p>
-<h2 data-anchor="aktivierung">Aktivierung</h2><ul><li>Der Spawner ist platziert und hat einen Besitzer.</li><li>Die Welt ist aktiviert und der Chunk geladen.</li><li>Ein Spieler außer einem Zuschauer befindet sich im Aktivierungsradius.</li><li>Der Speicher hat Platz und kein offener Vorgang sperrt den Spawner.</li></ul><p>Der Besitzer muss nicht selbst anwesend sein. Mehrere Spieler erhöhen die Rate nicht.</p>
+<h2 data-anchor="aktivierung">Aktivierung</h2><ul><li>Der Spawner ist platziert und hat einen Besitzer.</li><li>Die Welt ist aktiviert und der Chunk geladen.</li><li>Ein Spieler außer einem Zuschauer befindet sich im Aktivierungsradius.</li><li>Der Speicher hat Platz und kein offener Vorgang sperrt den Spawner.</li><li>Der Besitzer hat die Produktion nicht ausdrücklich pausiert.</li></ul><p>Der Besitzer muss nicht selbst anwesend sein. Mehrere Spieler erhöhen die Rate nicht.</p>
 <h2 data-anchor="intervalle">Intervalle</h2><p>Ein gemeinsamer Scheduler prüft aktive Spawner einmal pro Sekunde. Ausgabecycles liegen standardmäßig zwischen 200 und 800 Ticks. Bruchteilszähler bewahren kleine Mengen. Die Gewichte des Lootprofils bestimmen die Itemauswahl.</p><p>Maßgeblich ist der konfigurierte durchschnittliche Stundenwert, keine unveränderte Vanilla-Mobdropmenge.</p>
 <h2 data-anchor="pause">Pause</h2><p>Entfernte Spieler, ungeladene Chunks und voller Speicher pausieren die Produktion. Offline-Zeit wird nicht nachberechnet. Unter 20 TPS läuft die Produktionszeit langsamer als reale Zeit.</p>
 <h2 data-anchor="kapazitaet">Kapazität</h2><p>Standardmäßig etwa acht aktive Stunden pro enthaltenem Spawner. Ganze Itemzahlen werden pro Einzelspawner aufgerundet; die Kapazität wächst mit dem Stack. Nach dem Leeren gibt es keinen rückwirkenden Ertrag für die Zeit mit vollem Speicher.</p>
+<h2 data-anchor="steuern-und-pruefen">Steuern und prüfen</h2>
+<p>Mit <code>/easyspawners production pause</code> und <code>resume</code> steuerst du den angesehenen eigenen Spawner. Dasselbe erledigt der Produktionsknopf im Kopf des Spawner-Menüs. Dafür werden <code>easyspawners.use</code>, <code>easyspawners.configure</code>, Besitz, Entfernung und Gebietsschutz geprüft. Mitverwalter ändern Namen und Pausen nicht.</p>
+<p>Menü und <code>/easyspawners info</code> zeigen Speicherbelegung, Kapazität, erwarteten Verkaufswert je aktiver Stunde und den Produktionszustand. Ein voller oder ausdrücklich pausierter Spawner zählt in der Statistik nicht als aktiv. Der Spielerabstand wird einmal pro Sekunde geprüft. In der Übersicht gelten die Werte zum Zeitpunkt des Abrufs; ungeladene Spawner zeigen den letzten gespeicherten Stand.</p>
+<p>Eine bestätigte Pause bleibt nach Chunkwechsel, Neustart und Besitzerübergabe erhalten. Verkauf und Entnahme sind während einer Pause weiter möglich. Bei vollständigem Abbau endet die Identität des platzierten Spawners: seine normalen Spawner-Items tragen Namen und Pausen nicht mit.</p>
 </section>
 
 <section class="page" data-id="stacking" data-group="Spawner" data-title="Stacking und Abbau"><h1>Stacking und Abbau</h1><p class="lead">Du kannst Spawner desselben Typs in einem Block stapeln. Mit der Anzahl steigen Produktion und Speicherplatz.</p>
@@ -701,11 +712,22 @@ cat SHA256SUMS.txt</pre>
 <h2 data-anchor="konfigurationsaenderungen">Konfigurationsänderungen</h2><p>Ein kleineres Limit zerteilt bestehende Blöcke nicht automatisch. Teste veränderte Raten und Kapazitäten an einer Kopie. Entferne keine Lootart aus Profilen, solange sie noch in Speichern vorkommt.</p>
 </section>
 
-<section class="page" data-id="gui" data-group="Bedienung" data-title="Inventar-GUI"><h1>Inventar-GUI</h1><p class="lead">Das Menü zeigt dir den gespeicherten Loot. Verkauf und Ausgabe als echte Items haben getrennte Knöpfe; die angezeigten Stacks lassen sich nicht frei verschieben.</p>
+<section class="page" data-id="gui" data-group="Bedienung" data-title="Menüs und Übersicht"><h1>Menüs und Übersicht</h1><p class="lead">Das Menü zeigt dir den gespeicherten Loot. Verkauf und Ausgabe als echte Items haben getrennte Knöpfe; die angezeigten Stacks lassen sich nicht frei verschieben.</p>
 <h2 data-anchor="aufbau">Aufbau</h2><p>Das Menü hat 54 Plätze und zeigt bis zu 36 Loot-Anzeigestacks pro Seite. Pfeile wechseln die Seite. Angezeigte Items können nicht frei verschoben werden.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Knopf</th><th scope="col">Wirkung</th><th scope="col">Zugriff</th></tr></thead><tbody><tr><td>Alles verkaufen</td><td>Reserviert den Bestand und zahlt aus.</td><td>Besitzer und Mitverwalter</td></tr><tr><td>Ins Inventar entnehmen</td><td>Entnimmt die passende Menge; Rest bleibt gespeichert.</td><td>Besitzer</td></tr><tr><td>In die Welt auswerfen</td><td>Begrenzt physische Stacks am Block ausgeben.</td><td>Besitzer</td></tr><tr><td>Pfeile / Schließen</td><td>Seiten wechseln oder Menü schließen.</td><td>Besitzer und Mitverwalter</td></tr></tbody></table></div>
 <h2 data-anchor="ausgabe-und-gleichzeitige-bedienung">Ausgabe und gleichzeitige Bedienung</h2><p>Auswerfen ist standardmäßig auf 16 Itemstacks pro Aktion begrenzt. Bei Übergaben werden Rechte, Entfernung und Inventar erneut geprüft. Der betreffende Spawner bleibt während der Verarbeitung gesperrt. Ein unklarer Absturzverlauf kann eine manuelle Prüfung erfordern.</p>
-<h2 data-anchor="gestaltung">Gestaltung</h2><p><a href="#/gui-konfiguration">gui.yml</a> enthält Titel, Materialien und Bedienplätze. Die Knöpfe brauchen eindeutige Plätze zwischen 45 und 53.</p>
+<h2 data-anchor="gestaltung">Gestaltung</h2><p><a href="#/gui-konfiguration">gui.yml</a> enthält Titel, Materialien und Bedienplätze. Die bisherigen Knöpfe brauchen eindeutige Plätze zwischen 45 und 53. Übersicht und Produktion liegen im Kopf zwischen 0 und 8; Platz 4 bleibt die Information.</p>
+<h2 data-anchor="bestandsuebersicht">Eigene und freigegebene Spawner</h2>
+<p><code>/easyspawners menu [Suche ...]</code> öffnet die persönliche Übersicht. Sie braucht <code>easyspawners.use</code> und <code>easyspawners.menu</code>. Beide Rechte sind standardmäßig erlaubt. Die Ansicht zeigt jeweils eigene Spawner oder Spawner mit einer ausdrücklichen Freigabe. Administratorrechte erweitern diese persönliche Ansicht nicht.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Bedienung</th><th scope="col">Wirkung</th></tr></thead><tbody>
+<tr><td>Eintrag anklicken</td><td>Standort und Zustand im Chat anzeigen; in höchstens acht Blöcken Entfernung das lokale Menü öffnen, wenn Rechte und Gebietsschutz es erlauben.</td></tr>
+<tr><td>Pfeile, Plätze 45 und 53</td><td>Vorherige oder nächste Seite mit bis zu 36 Spawner-Stacks.</td></tr>
+<tr><td>Kopf, Platz 47</td><td>Zwischen eigenen und freigegebenen Spawnern wechseln; die Suche bleibt erhalten.</td></tr>
+<tr><td>Uhr, Platz 49</td><td>Aktuelle Seite neu aus MySQL lesen.</td></tr>
+<tr><td>Barriere, Platz 52</td><td>Übersicht schließen.</td></tr></tbody></table></div>
+<p>Die Suche umfasst Namen und technische Typkennungen und ist auf 48 Zeichen begrenzt. Prozentzeichen und Unterstriche gelten als normale Zeichen. Die Übersicht lädt keine Chunks, teleportiert keine Spieler und führt aus der Ferne keine Verkäufe oder Inventaränderungen aus. Der globale Zugriff erlaubt höchstens eine offene Übersichtsabfrage pro Spieler und 64 gleichzeitig.</p>
+<h2 data-anchor="produktionskopf">Information und Produktionsknopf</h2>
+<p>Der mittlere Kopfplatz des lokalen Menüs zeigt Name, Typ, Besitzer, Speicherfüllung in Items und Prozent, Verkaufswert, erwarteten Stundenwert und Produktionszustand. Links führt ein Buch zurück zur Übersicht. Rechts kann der Besitzer die Produktion pausieren oder fortsetzen; der Knopf fehlt ohne <code>easyspawners.configure</code>. Die Information aktualisiert sich alle zwei Sekunden.</p>
 </section>
 
 <section class="page" data-id="economy" data-group="Bedienung" data-title="EconomySystem und Auszahlungen"><h1>EconomySystem und Auszahlungen</h1><p class="lead">EasySpawners verwendet die öffentliche EconomyApi von EconomySystem. Vault oder ein anderes Economy-Plugin können diese Verbindung nicht ersetzen.</p>
@@ -742,6 +764,9 @@ cat SHA256SUMS.txt</pre>
 <tr><td><code>/easyspawners help [Seite]</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>easyspawners.help</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/easyspawners version</code></td><td>Installierte Plugin-Version anzeigen.</td><td><code>easyspawners.version</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/easyspawners info</code></td><td>Den anvisierten Money-Spawner prüfen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners menu [Suche ...]</code></td><td>Eigene und freigegebene Spawner nach Name oder Typ finden.</td><td><code>easyspawners.use</code> und <code>easyspawners.menu</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners name &lt;Name ...|reset&gt;</code></td><td>Den eigenen anvisierten Spawner benennen oder den Namen zurücksetzen.</td><td><code>easyspawners.use</code> und <code>easyspawners.configure</code></td><td>Nur im Spiel</td></tr>
+<tr><td><code>/easyspawners production &lt;pause|resume&gt;</code></td><td>Die Produktion des eigenen anvisierten Spawners pausieren oder fortsetzen.</td><td><code>easyspawners.use</code> und <code>easyspawners.configure</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/easyspawners trust &lt;Spieler&gt;</code></td><td>Einen Spieler am anvisierten Spawner freigeben.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/easyspawners untrust &lt;Spieler&gt;</code></td><td>Eine Spawner-Freigabe entfernen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/easyspawners list [Spieler|UUID] [Seite]</code></td><td>Eigene Spawner auflisten; fremde Bestände brauchen Adminrechte.</td><td><code>easyspawners.use</code></td><td>Spiel und Konsole</td></tr>
@@ -776,8 +801,10 @@ cat SHA256SUMS.txt</pre>
 <tr><td><code>easyspawners.diagnostics</code></td><td><code>op</code></td><td>Betriebszustand prüfen.</td><td>–</td></tr>
 <tr><td><code>easyspawners.update</code></td><td><code>op</code></td><td>Updates prüfen und bestätigt für den nächsten Start vorbereiten.</td><td>–</td></tr>
 <tr><td><code>easyspawners.use</code></td><td><code>true</code></td><td></td><td>–</td></tr>
+<tr><td><code>easyspawners.menu</code></td><td><code>true</code></td><td>Eigene und freigegebene Spawner im Übersichtsmenü finden.</td><td>–</td></tr>
+<tr><td><code>easyspawners.configure</code></td><td><code>true</code></td><td>Eigene Spawner benennen und ihre Produktion steuern.</td><td>–</td></tr>
 <tr><td><code>easyspawners.mine</code></td><td><code>true</code></td><td></td><td>–</td></tr>
-<tr><td><code>easyspawners.admin</code></td><td><code>op</code></td><td></td><td><details><summary>7 Rechte</summary><p><code>easyspawners.mine</code>, <code>easyspawners.use</code>, <code>easyspawners.update</code>, <code>easyspawners.diagnostics</code>, <code>easyspawners.reload</code>, <code>easyspawners.version</code>, <code>easyspawners.help</code></p></details></td></tr>
+<tr><td><code>easyspawners.admin</code></td><td><code>op</code></td><td></td><td><details><summary>9 Rechte</summary><p><code>easyspawners.mine</code>, <code>easyspawners.use</code>, <code>easyspawners.menu</code>, <code>easyspawners.configure</code>, <code>easyspawners.update</code>, <code>easyspawners.diagnostics</code>, <code>easyspawners.reload</code>, <code>easyspawners.version</code>, <code>easyspawners.help</code></p></details></td></tr>
 <tr><td><code>easyspawners.version</code></td><td><code>true</code></td><td></td><td>–</td></tr>
 </tbody></table></div>
 <!-- /PERMISSION-STANDARD -->
@@ -847,7 +874,8 @@ update:
 # Besitzrechte werden dadurch nicht umgangen.
 rang-buendel:
   default: [easyspawners.use, easyspawners.mine, easyspawners.version]
-  admin: [easyspawners.admin, easyspawners.use, easyspawners.mine, easyspawners.version]</pre>
+  admin: [easyspawners.admin, easyspawners.use, easyspawners.mine, easyspawners.version]
+</pre>
 </section>
 
 <section class="page" data-id="profile" data-group="Konfiguration und Rechte" data-title="Lootprofile und Preise"><h1>Lootprofile und Preise</h1><p class="lead">Ein Profil bestimmt den Spawner-Typ, seinen erwarteten Stundenwert und die Auswahl des erzeugten Loots.</p>
@@ -903,7 +931,8 @@ types:
     money-per-hour: &#x27;9.00&#x27;
     # Silberfischchen haben keinen normalen Item-Drop; dies ist ein eigener Loot.
     loot:
-      IRON_NUGGET: {price: &#x27;0.05&#x27;, weight: 1}</pre>
+      IRON_NUGGET: {price: &#x27;0.05&#x27;, weight: 1}
+</pre>
 </section>
 
 <section class="page" data-id="nachrichten" data-group="Konfiguration und Rechte" data-title="Nachrichten und Prefix"><h1>Nachrichten und Prefix</h1><p class="lead">Die Nachrichtenvorlagen nutzen MiniMessage. Du kannst Texte und Farben ändern, während Namen, Mengen und andere eingesetzte Werte als Text erhalten bleiben.</p>
@@ -911,14 +940,14 @@ types:
 # EasySpawners - Nachrichten (Adventure / MiniMessage)
 # Eigene Werte und Listen bleiben beim Konfigurationsabgleich erhalten.
 # =========================================================
-config-version: &#x27;2026-11-28&#x27;
+config-version: &#x27;2026-12-01&#x27;
 prefix: &#x27;&lt;dark_gray&gt;[&lt;red&gt;EasySpawners&lt;/red&gt;&lt;dark_gray&gt;] &lt;gray&gt;&#x27;
 no-permission: &#x27;&lt;red&gt;Dazu hast du keine Berechtigung.&#x27;
 not-ready: &#x27;&lt;yellow&gt;Die Speicherung ist noch nicht bereit. Bitte kurz warten.&#x27;
 busy: &#x27;&lt;yellow&gt;Für diesen Spawner läuft bereits ein Vorgang. Bitte kurz warten.&#x27;
 failed: &#x27;&lt;red&gt;Der Vorgang konnte nicht abgeschlossen werden. Details stehen im Serverlog.&#x27;
 access-denied: &#x27;&lt;red&gt;Dieser Spawner gehört einem anderen Spieler.&#x27;
-owner-only: &#x27;&lt;red&gt;Nur der Besitzer darf echte Items entnehmen oder auswerfen.&#x27;
+owner-only: &#x27;&lt;red&gt;Diese Aktion ist dem Besitzer vorbehalten.&#x27;
 empty-first: &#x27;&lt;yellow&gt;Leere vor dem Abbau den Speicher über Verkauf oder Entnahme.&#x27;
 silk-required: &#x27;&lt;yellow&gt;Du brauchst eine Spitzhacke mit Behutsamkeit.&#x27;
 stack-full: &#x27;&lt;yellow&gt;Dieser Stack hat sein Limit erreicht.&#x27;
@@ -937,7 +966,7 @@ look-at-spawner: &#x27;&lt;yellow&gt;Sieh einen geladenen Money-Spawner in maxim
 trust-done: &#x27;&lt;green&gt;Freigabe aktualisiert.&#x27;
 owned-title: &#x27;&lt;gold&gt;Deine gespeicherten Spawner · Seite &lt;page&gt; · weitere Seite: &lt;more&gt;&lt;/gold&gt;&#x27;
 owned-empty: &#x27;&lt;gray&gt;Auf dieser Seite gibt es keine Spawner. /easyspawners list [Seite] beginnt bei 1.&#x27;
-owned-entry: &#x27;&lt;gold&gt;&lt;type&gt; ×&lt;count&gt;&lt;/gold&gt; · &lt;world&gt; &lt;x&gt;/&lt;y&gt;/&lt;z&gt; · Loot &lt;amount&gt; · &lt;state&gt; · &lt;id&gt;&#x27;
+owned-entry: &#x27;&lt;gold&gt;&lt;name&gt; ×&lt;count&gt;&lt;/gold&gt; · Typ &lt;type&gt; · &lt;world&gt; &lt;x&gt;/&lt;y&gt;/&lt;z&gt; · Loot &lt;amount&gt; · &lt;state&gt; · &lt;id&gt;&#x27;
 handover-target: &#x27;&lt;yellow&gt;Wähle einen anderen Spieler, der online ist und Spawner verwenden darf.&#x27;
 handover-busy: &#x27;&lt;yellow&gt;Für diesen Empfänger ist bereits ein Angebot offen oder die Angebotsliste ist voll. Nach spätestens 60 Sekunden erneut versuchen.&#x27;
 handover-offered: &#x27;&lt;yellow&gt;Übergabe an &lt;player&gt; angeboten. Der Empfänger muss innerhalb von 60 Sekunden am Spawner /easyspawners accept eingeben. Abbrechen: /easyspawners transfer cancel.&#x27;
@@ -950,7 +979,27 @@ reload-done: &#x27;&lt;green&gt;Konfiguration, Lootprofile, Nachrichten und GUI 
 reload-failed: &#x27;&lt;red&gt;Neuladen fehlgeschlagen; die bisherige Konfiguration bleibt aktiv.&#x27;
 world-disabled: &#x27;&lt;yellow&gt;Money-Spawner sind in dieser Welt deaktiviert.&#x27;
 recovery-lock: &#x27;&lt;yellow&gt;Ein unterbrochener Item-Vorgang muss von einem Administrator geprüft werden.&#x27;
-info: &#x27;&lt;gold&gt;&lt;type&gt;&lt;/gold&gt; · Stack &lt;count&gt; · Besitzer &lt;owner&gt; · Loot &lt;amount&gt; · Wert &lt;value&gt;&#x27;
+info: &#x27;&lt;gold&gt;&lt;name&gt;&lt;/gold&gt; · Typ &lt;type&gt; · Stack &lt;count&gt; · Besitzer &lt;owner&gt; · Loot &lt;amount&gt; · Wert &lt;value&gt;&#x27;
+production-info: &#x27;&lt;gray&gt;Speicher &lt;amount&gt;/&lt;capacity&gt; Items · Erwartung je aktiver Stunde &lt;rate&gt; · &lt;state&gt;&#x27;
+invalid-name: &#x27;&lt;yellow&gt;Verwende 1–32 Buchstaben, Zahlen, Leerzeichen, Punkte, _ oder -. Mit /easyspawners name reset setzt du den Namen zurück.&#x27;
+invalid-search: &#x27;&lt;yellow&gt;Suche mit bis zu 48 Zeichen nach einem Namen oder technischen Typ. Beispiel: /easyspawners menu zombie&#x27;
+settings-unchanged: &#x27;&lt;gray&gt;Diese Spawner-Einstellungen sind bereits aktiv.&#x27;
+settings-saved: &#x27;&lt;green&gt;&lt;name&gt;: Einstellungen gespeichert. Produktion &lt;state&gt;.&#x27;
+directory-location: &#x27;&lt;gold&gt;&lt;name&gt;&lt;/gold&gt; · &lt;world&gt; &lt;x&gt;/&lt;y&gt;/&lt;z&gt; · &lt;state&gt;&#x27;
+# Statuswerte bleiben normaler Text, weil sie in andere Nachrichtenvorlagen eingesetzt werden.
+production-enabled: &#x27;freigegeben&#x27;
+production-active: &#x27;produziert bei Spielern in Reichweite&#x27;
+production-no_player: &#x27;wartet auf Spieler in Reichweite&#x27;
+production-paused: &#x27;vom Besitzer pausiert&#x27;
+production-full: &#x27;Speicher voll&#x27;
+production-wild: &#x27;Naturspawner: erst abbauen und neu platzieren&#x27;
+production-unloaded: &#x27;Chunk oder Welt ungeladen&#x27;
+production-disabled: &#x27;in dieser Welt deaktiviert&#x27;
+production-busy: &#x27;Vorgang wird gespeichert&#x27;
+production-locked: &#x27;offener Vorgang oder Speicherfehler&#x27;
+production-unavailable: &#x27;MySQL nicht bereit&#x27;
+production-missing: &#x27;Spawnerblock fehlt oder wurde verändert&#x27;
+production-unknown_type: &#x27;Spawnerprofil fehlt&#x27;
 stats: &#x27;&lt;gold&gt;Status:&lt;/gold&gt; &lt;status&gt; · geladen &lt;loaded&gt; · aktiv &lt;active&gt; · I/O &lt;queue&gt; · offene Verkäufe &lt;sales&gt; · offene Item-Vorgänge &lt;transfers&gt;&#x27;
 given: &#x27;&lt;green&gt;&lt;amount&gt; Spawner an &lt;player&gt; ausgegeben.&#x27;
 usage: &#x27;&lt;yellow&gt;&lt;usage&gt;&#x27;
@@ -984,6 +1033,9 @@ standard-nur-spieler: &#x27;&lt;red&gt;Diesen Befehl kannst du nur im Spiel ausf
 standard-help: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Erlaubte Befehle und ihre Verwendung anzeigen.&lt;/gray&gt;&#x27;
 standard-version: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Installierte Plugin-Version anzeigen.&lt;/gray&gt;&#x27;
 standard-info: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Den anvisierten Money-Spawner prüfen.&lt;/gray&gt;&#x27;
+standard-menu: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eigene und freigegebene Spawner nach Name oder Typ finden.&lt;/gray&gt;&#x27;
+standard-name: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Den eigenen anvisierten Spawner benennen oder den Namen zurücksetzen.&lt;/gray&gt;&#x27;
+standard-production: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Die Produktion des eigenen anvisierten Spawners pausieren oder fortsetzen.&lt;/gray&gt;&#x27;
 standard-trust: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Einen Spieler am anvisierten Spawner freigeben.&lt;/gray&gt;&#x27;
 standard-untrust: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eine Spawner-Freigabe entfernen.&lt;/gray&gt;&#x27;
 standard-list: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eigene Spawner auflisten; fremde Bestände brauchen Adminrechte.&lt;/gray&gt;&#x27;
@@ -995,20 +1047,83 @@ standard-transactions: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/gre
 standard-resolve: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Eine zuvor extern geklärte Transaktion abschließen.&lt;/gray&gt;&#x27;
 standard-reload: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Konfiguration nach vollständiger Prüfung neu laden.&lt;/gray&gt;&#x27;
 standard-diagnostics: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Betriebszustand und Anbindungen prüfen.&lt;/gray&gt;&#x27;
-standard-update: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Updates prüfen und für den nächsten Start vorbereiten.&lt;/gray&gt;&#x27;</pre>
+standard-update: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt; &lt;dark_gray&gt;–&lt;/dark_gray&gt; Updates prüfen und für den nächsten Start vorbereiten.&lt;/gray&gt;&#x27;
+</pre>
 </section>
 
-<section class="page" data-id="gui-konfiguration" data-group="Konfiguration und Rechte" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du den Inventartitel, Item-Materialien und die Plätze der sechs Bedienknöpfe. Chatnachrichten stehen in einer eigenen Datei.</p>
-<h2 data-anchor="hinweise">Hinweise</h2><p>Knopfplätze müssen eindeutig zwischen 45 und 53 liegen. Materialien müssen gültige Items sein. Der Titel nutzt <code>&lt;type&gt;</code>, <code>&lt;page&gt;</code> und <code>&lt;pages&gt;</code>.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/gui.yml" data-source="paper/src/main/resources/config/gui.yml"># EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
-config-version: &#x27;2026-11-28&#x27;
+<section class="page" data-id="gui-konfiguration" data-group="Konfiguration und Rechte" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du Titel, Informationstexte, Materialien und Bedienplätze des Spawner-Menüs sowie die Texte der Übersicht. Chatnachrichten stehen in einer eigenen Datei.</p>
+<h2 data-anchor="hinweise">Hinweise</h2><p>Die sechs bisherigen Knöpfe bleiben zwischen 45 und 53. Die neuen Kopfknöpfe <code>overview</code> und <code>production</code> liegen zwischen 0 und 8; Platz 4 ist für die Information reserviert. Materialien müssen gültige Items sein. Der Titel versteht <code>&lt;name&gt;</code>, <code>&lt;type&gt;</code>, <code>&lt;page&gt;</code> und <code>&lt;pages&gt;</code>. Die Textlisten unter <code>info</code> und <code>overview</code> verwenden zusätzlich Namen, Standort, Bestand, Kapazität, Füllstand, Wert, Stundenwert und Zustand. Die Bedienplätze der Übersicht sind fest. Spielernamen und Spawnernamen werden als normaler Text eingesetzt.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/gui.yml" data-source="paper/src/main/resources/config/gui.yml"># EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
+config-version: &#x27;2026-12-01&#x27;
 title: &#x27;&lt;dark_gray&gt;Spawner · &lt;red&gt;&lt;type&gt;&lt;/red&gt; · &lt;page&gt;/&lt;pages&gt;&#x27;
 buttons:
+  # Die neuen Kopfknöpfe liegen zwischen 0 und 8; Platz 4 bleibt die Info.
+  overview: {slot: 0, material: BOOK, name: &#x27;&lt;yellow&gt;Meine Spawner&#x27;}
+  production: {slot: 8, material: REDSTONE_TORCH, name: &#x27;&lt;yellow&gt;&lt;production&gt;&#x27;}
   previous: {slot: 45, material: ARROW, name: &#x27;&lt;yellow&gt;Vorherige Seite&#x27;}
   sell: {slot: 48, material: EMERALD, name: &#x27;&lt;green&gt;Alles verkaufen&#x27;}
   take: {slot: 49, material: CHEST, name: &#x27;&lt;yellow&gt;Ins Inventar entnehmen&#x27;}
   drop: {slot: 50, material: DROPPER, name: &#x27;&lt;gold&gt;In die Welt auswerfen&#x27;}
   close: {slot: 52, material: BARRIER, name: &#x27;&lt;red&gt;Schließen&#x27;}
-  next: {slot: 53, material: ARROW, name: &#x27;&lt;yellow&gt;Nächste Seite&#x27;}</pre>
+  next: {slot: 53, material: ARROW, name: &#x27;&lt;yellow&gt;Nächste Seite&#x27;}
+
+# Platzhalter sind normaler Text; Spielernamen und Spawnernamen werden nicht als MiniMessage gelesen.
+info:
+  name: &#x27;&lt;gold&gt;&lt;name&gt; × &lt;count&gt;&#x27;
+  lore:
+    - &#x27;&lt;gray&gt;Typ: &lt;type&gt; · Besitzer: &lt;owner&gt;&#x27;
+    - &#x27;&lt;gray&gt;Speicher: &lt;amount&gt;/&lt;capacity&gt; Items (&lt;percent&gt;%)&#x27;
+    - &#x27;&lt;gray&gt;Verkaufswert: &lt;value&gt;&#x27;
+    - &#x27;&lt;gray&gt;Erwartung je aktiver Stunde: &lt;rate&gt;&#x27;
+    - &#x27;&lt;yellow&gt;&lt;state&gt;&#x27;
+    - &#x27;&lt;gray&gt;Mitverwalter-Verkauf: &lt;share&gt;% Provision&#x27;
+production:
+  pause: &#x27;Produktion pausieren&#x27;
+  resume: &#x27;Produktion fortsetzen&#x27;
+
+# Übersicht: 36 Einträge pro Seite. Bedienplätze sind fest: 45/47/49/52/53.
+# Die Übersicht ist ein gespeicherter Stand; der Uhrknopf lädt die Seite neu.
+overview:
+  title: &#x27;&lt;dark_gray&gt;&lt;scope&gt; · Seite &lt;page&gt;&#x27;
+  owned: &#x27;Eigene Spawner&#x27;
+  trusted: &#x27;Freigegebene Spawner&#x27;
+  info:
+    name: &#x27;&lt;gold&gt;&lt;scope&gt; · Seite &lt;page&gt;&#x27;
+    lore:
+      - &#x27;&lt;gray&gt;Suche nach Name oder Typ: &lt;search&gt;&#x27;
+      - &#x27;&lt;gray&gt;Auf dieser Seite: &lt;amount&gt; Spawner-Stacks&#x27;
+      - &#x27;&lt;gray&gt;Neue Suche: /easyspawners menu Suchtext&#x27;
+      - &#x27;&lt;gray&gt;Ungeladen: letzter gespeicherter Stand&#x27;
+  entry:
+    name: &#x27;&lt;gold&gt;&lt;name&gt; × &lt;count&gt;&#x27;
+    lore:
+      - &#x27;&lt;gray&gt;Typ: &lt;type&gt; · Besitzer: &lt;owner&gt;&#x27;
+      - &#x27;&lt;gray&gt;Ort: &lt;world&gt; &lt;x&gt;/&lt;y&gt;/&lt;z&gt;&#x27;
+      - &#x27;&lt;gray&gt;Speicher: &lt;amount&gt;/&lt;capacity&gt; Items (&lt;percent&gt;%)&#x27;
+      - &#x27;&lt;gray&gt;Wert: &lt;value&gt; · je aktiver Stunde: &lt;rate&gt;&#x27;
+      - &#x27;&lt;yellow&gt;&lt;state&gt;&#x27;
+      - &#x27;&lt;gray&gt;Klick: Standort im Chat; in der Nähe auch Menü öffnen&#x27;
+  loading:
+    name: &#x27;&lt;yellow&gt;Spawner werden geladen …&#x27;
+    lore: []
+  empty:
+    name: &#x27;&lt;gray&gt;Keine passenden Spawner auf dieser Seite&#x27;
+    lore: [&#x27;&lt;gray&gt;Suche und Ansicht prüfen oder eine Seite zurückgehen.&#x27;]
+  previous:
+    name: &#x27;&lt;yellow&gt;Vorherige Seite&#x27;
+    lore: []
+  next:
+    name: &#x27;&lt;yellow&gt;Nächste Seite&#x27;
+    lore: []
+  scope:
+    name: &#x27;&lt;yellow&gt;Ansicht wechseln&#x27;
+    lore: [&#x27;&lt;gray&gt;Aktuell: &lt;scope&gt;&#x27;, &#x27;&lt;gray&gt;Zwischen eigenen und freigegebenen Spawnern wechseln.&#x27;]
+  refresh:
+    name: &#x27;&lt;yellow&gt;Seite aktualisieren&#x27;
+    lore: [&#x27;&lt;gray&gt;Gespeicherten Stand erneut lesen.&#x27;]
+  close:
+    name: &#x27;&lt;red&gt;Schließen&#x27;
+    lore: []
+</pre>
 </section>
 
 <section class="page" data-id="aliase" data-group="Konfiguration und Rechte" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Lege zusätzliche Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updateverwaltung fest.</p>
@@ -1022,14 +1137,17 @@ aliases:
   version: [easyspawners-version, es-version]
   reload: [easyspawners-reload, es-reload]
   diagnostics: [easyspawners-diagnostics, es-diagnostics]
-  update: [easyspawners-update, es-update]</pre>
+  update: [easyspawners-update, es-update]
+</pre>
 </section>
 
 <section class="page" data-id="speicher" data-aliases="speicherung" data-group="Betrieb" data-title="Speicherung und Sicherungen"><h1>Speicherung und Sicherungen</h1><p class="lead">MySQL speichert Spawner, Freigaben, Loot und noch nicht abgeschlossene Verkäufe oder Übergaben.</p>
-<h2 data-anchor="tabellen">Tabellen</h2><div class="tbl"><table><thead><tr><th scope="col">Tabellen</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td>es_spawner, es_stock, es_trust</td><td>Zustand, Lootmengen und Freigaben.</td></tr><tr><td>es_sale, es_payment</td><td>Verkäufe und feste Teilzahlungen.</td></tr><tr><td>es_transfer</td><td>Vorher-/Nachher-Zustände physischer Übergaben.</td></tr><tr><td>es_meta, es_instance</td><td>Schema und Instanz-Leases.</td></tr></tbody></table></div>
+<h2 data-anchor="tabellen">Tabellen</h2><div class="tbl"><table><thead><tr><th scope="col">Tabellen</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td>es_spawner, es_stock, es_trust</td><td>Zustand, Lootmengen und Freigaben.</td></tr><tr><td>es_settings</td><td>Eigene Namen und ausdrücklich gesetzte Produktionspausen; fehlende Einträge bedeuten unbenannt und freigegeben.</td></tr><tr><td>es_sale, es_payment</td><td>Verkäufe und feste Teilzahlungen.</td></tr><tr><td>es_transfer</td><td>Vorher-/Nachher-Zustände physischer Übergaben.</td></tr><tr><td>es_meta, es_instance</td><td>Schema und Instanz-Leases.</td></tr></tbody></table></div>
 <h2 data-anchor="speichervertrag">Speichervertrag</h2><p>Eine begrenzte Queue mit einem Worker führt SQL-Aufgaben aus. Der Serverthread wartet nicht blockierend auf Futures. Schreibvorgänge vergleichen Revisionen; Konflikte sperren den Spawner zum Abgleich. Produktion erhält standardmäßig alle fünf Sekunden einen Checkpoint. Ein harter Abbruch kann unbestätigte Produktion verlieren.</p>
 <h2 data-anchor="mehrere-server">Mehrere Server</h2><p>Jeder Paper-Server hat eine dauerhafte Instanzkennung. Daten sind nach Instanz und Welt getrennt. Ein Lease verhindert gleichzeitige Schreibzugriffe zweier Prozesse auf dieselbe Instanz.</p><p>Beim Klonen für einen anderen Server entferne dessen kopierte <code>instance-id.txt</code> und leere eine manuell gesetzte Kennung. Bei Wiederherstellung desselben Servers gehören Kennung, Welten und Datenbank zusammen.</p>
 <h2 data-anchor="ausfallverhalten">Ausfallverhalten</h2><p>Blockmarkierungen helfen bei unterbrochener Erstregistrierung. Bereits registrierte, aber fehlende Daten werden nicht als leere neue Spawner angelegt. Während einer Datenbankstörung pausieren betroffene Aktionen und Produktion.</p>
+<h2 data-anchor="verwaltungseinstellungen">Namen und Pausen speichern</h2>
+<p>Änderungen an Namen und Pausen werden erst nach erfolgreicher Datenbankbestätigung im Spiel aktiv. Bei einem Schreibfehler bleibt der vorherige Stand sichtbar und der Spawner wird zum Abgleich gesperrt. Die zusätzliche Tabelle <code>es_settings</code> wird beim Start angelegt; bestehende Spawnerdaten werden nicht ersetzt. Ein Index auf Freigaben beschleunigt die persönliche Übersicht. Alte Journale bleiben lesbar. Datenbank, Welten und Plugin-Daten vor dem Update gemeinsam sichern; ältere Pluginversionen werten Namen und Pausen nicht aus.</p>
 </section>
 
 <section class="page" data-id="betrieb" data-group="Betrieb" data-title="Betrieb und Updates"><h1>Betrieb und Updates</h1><p class="lead">Sichere Datenbank, Welt und Serverkennung gemeinsam. Nur so passen die platzierten Spawner und die gespeicherten Vorgänge nach einer Wiederherstellung zusammen.</p>
@@ -1042,6 +1160,18 @@ aliases:
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1>
+<h2 data-anchor="v0-5-0">v0.5.0</h2>
+<p><time datetime="2026-12-01">01.12.2026</time> · Stabile Version</p>
+<ul>
+<li>Persönliche Inventarübersicht mit 36 Spawner-Stacks pro Seite, Suche nach Name oder technischem Typ und Umschaltung zwischen eigenen und freigegebenen Spawnern. Ein Klick nennt den Standort und öffnet in der Nähe nach Rechte- und Schutzprüfung das lokale Menü.</li>
+<li>Eigene Spawnernamen mit <code>/easyspawners name &lt;Name ...|reset&gt;</code> und dauerhafte Produktionspausen mit <code>/easyspawners production &lt;pause|resume&gt;</code>. Bestand, Bruchteilsfortschritt und Zykluszeit bleiben während einer Pause erhalten.</li>
+<li>Menü und Info ergänzen Kapazität, Füllstand, erwarteten Stundenwert und konkrete Produktionszustände. Pausierte und volle Spawner zählen nicht mehr als aktiv.</li>
+<li>Namen und Pausen bleiben bei Verkauf, Erstattung, Besitzerübergabe und Journal-Wiederherstellung erhalten. Verwaltungsänderungen machen offene Übergabeangebote ungültig.</li>
+<li>Begrenzte asynchrone Übersichtsabfragen, erneute Rechteprüfung bei Rückmeldungen und Menüschutz gegen verspätetes Öffnen, Verschieben von Items und parallele Anfragen.</li>
+</ul>
+<h3>Update-Hinweise</h3>
+<p>Datenbank, Welten und Plugin-Daten gemeinsam sichern und bei gestopptem Server genau die passende Plattform-JAR ersetzen. Beim Start entstehen die zusätzliche Tabelle <code>es_settings</code> und der Index <code>es_trust_player</code>; der Datenbanknutzer braucht Rechte zum Anlegen von Tabellen und Indizes. Bestehende Spawnerdaten und eigene Konfigurationswerte bleiben erhalten, fehlende Schlüssel in <code>gui.yml</code> und <code>messages.yml</code> werden nach Prüfung ergänzt und vorhandene Dateien gesichert.</p>
+<p>Neue Rechte: <code>easyspawners.menu</code> für die Übersicht und <code>easyspawners.configure</code> für eigene Namen und Pausen. Beide sind standardmäßig erlaubt und zusätzlich zu <code>easyspawners.use</code> erforderlich. Besitz und Gebietsschutz werden weiter geprüft. Ältere Pluginversionen kennen die Pausen nicht; ein Downgrade kann deshalb die Produktion wieder freigeben. Namen und Pausen gelten für den platzierten Spawner und werden beim vollständigen Abbau nicht auf die normalen Spawner-Items übertragen.</p>
 <h2>v0.4.0</h2>
 <p><time datetime="2026-11-28">28.11.2026</time></p>
 <ul>
@@ -1170,7 +1300,8 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre></div></details>
+SOFTWARE.
+</pre></div></details>
 <!-- SHARED:interface-license -->
 <h2 data-anchor="handbuchoberflaeche">Handbuchoberfläche</h2>
 <p>Die gemeinsame Handbuchoberfläche stammt aus PunishSystem und steht unter der MIT-Lizenz. Der Lizenztext liegt zusätzlich unter <code>docs/licenses/PunishSystem-MIT.txt</code>.</p>

@@ -6,6 +6,7 @@ import de.lightrixx.easyspawners.core.Settings;
 import de.lightrixx.easyspawners.economy.EconomyGateway;
 import de.lightrixx.easyspawners.model.BlockPosition;
 import de.lightrixx.easyspawners.model.Sale;
+import de.lightrixx.easyspawners.model.SpawnerDirectory;
 import de.lightrixx.easyspawners.model.SpawnerState;
 import de.lightrixx.easyspawners.model.Transfer;
 import de.lightrixx.easyspawners.storage.IoQueue;
@@ -34,6 +35,21 @@ import java.util.function.BooleanSupplier;
 import java.util.random.RandomGenerator;
 
 public final class SpawnerManager {
+    public enum ProductionStatus {
+        ACTIVE,
+        NO_PLAYER,
+        PAUSED,
+        FULL,
+        WILD,
+        UNLOADED,
+        DISABLED,
+        BUSY,
+        LOCKED,
+        UNAVAILABLE,
+        MISSING,
+        UNKNOWN_TYPE
+    }
+
     public static final class Entry {
         public SpawnerState state, persisted;
         public boolean busy, failed, loaded = true;
@@ -60,6 +76,8 @@ public final class SpawnerManager {
     private final Map<UUID, Transfer> transfers = new LinkedHashMap<>();
     private final Map<UUID, UUID> sales = new LinkedHashMap<>();
     private final Set<UUID> ownerQueries = new HashSet<>();
+    private final Set<UUID> directoryQueries = new HashSet<>();
+    private Set<UUID> nearby = Set.of();
     private final SaleProcessor processor;
     private final RandomGenerator random = RandomGenerator.getDefault();
     private int tick, active, scanRunning, retryCursor;
@@ -293,6 +311,7 @@ public final class SpawnerManager {
 
     private void produce() {
         active = 0;
+        nearby = Set.of();
         if (!store.healthy()) return;
         Set<UUID> eligible = new HashSet<>();
         double radius = settings().radius(), radiusSquared = radius * radius;
@@ -318,15 +337,20 @@ public final class SpawnerManager {
                     }
                 }
         }
+        nearby = Set.copyOf(eligible);
         for (UUID id : eligible) {
             Entry entry = entries.get(id);
             if (entry == null
                     || entry.busy
                     || entry.failed
                     || locked(id)
-                    || entry.state.owner() == null) continue;
+                    || entry.state.owner() == null
+                    || entry.state.paused()) continue;
             var type = settings().types().get(entry.state.type());
-            if (type == null || block(entry.state) == null) continue;
+            if (type == null
+                    || entry.state.total()
+                            >= type.capacity(entry.state.count(), settings().storageHours())
+                    || block(entry.state) == null) continue;
             entry.state =
                     Production.advance(
                             entry.state,
@@ -734,35 +758,237 @@ public final class SpawnerManager {
     }
 
     public String value(Entry entry) {
+        return value(entry.state);
+    }
+
+    public String value(SpawnerState state) {
         try {
-            return economy.format(
-                    settings().types().get(entry.state.type()).value(entry.state.stock()));
+            return economy.format(settings().types().get(state.type()).value(state.stock()));
         } catch (RuntimeException failure) {
             return "Preis fehlt";
         }
     }
 
+    public long capacity(SpawnerState state) {
+        var type = settings().types().get(state.type());
+        return type == null ? 0 : type.capacity(state.count(), settings().storageHours());
+    }
+
+    public String hourlyValue(SpawnerState state) {
+        var type = settings().types().get(state.type());
+        return type == null
+                ? "–"
+                : economy.format(type.moneyPerHour().multiply(BigDecimal.valueOf(state.count())));
+    }
+
+    public ProductionStatus productionStatus(SpawnerState state) {
+        if (state.owner() == null) return ProductionStatus.WILD;
+        if (!store.healthy()) return ProductionStatus.UNAVAILABLE;
+        Entry entry = entries.get(state.id());
+        if (locked(state.id()) || entry != null && entry.failed) return ProductionStatus.LOCKED;
+        if (entry != null && entry.busy) return ProductionStatus.BUSY;
+        var world = Bukkit.getWorld(state.position().world());
+        if (world != null && !settings().enabled(world.getName())) return ProductionStatus.DISABLED;
+        if (state.paused()) return ProductionStatus.PAUSED;
+        if (world == null || entry == null || !entry.loaded) return ProductionStatus.UNLOADED;
+        if (!settings().types().containsKey(state.type())) return ProductionStatus.UNKNOWN_TYPE;
+        if (state.total() >= capacity(state)) return ProductionStatus.FULL;
+        if (block(state) == null) return ProductionStatus.MISSING;
+        return nearby.contains(state.id()) ? ProductionStatus.ACTIVE : ProductionStatus.NO_PLAYER;
+    }
+
+    public String productionText(SpawnerState state) {
+        return settings()
+                .messages()
+                .getString(
+                        "production-"
+                                + productionStatus(state)
+                                        .name()
+                                        .toLowerCase(java.util.Locale.ROOT));
+    }
+
+    public void configure(Player player, Entry entry, String name, boolean paused) {
+        if (!plugin.hasPermission(player, "easyspawners.configure")) {
+            messages.send(player, "no-permission");
+            return;
+        }
+        if (!allowed(player, entry, true)) return;
+        var block = block(entry.state);
+        if (block == null || !plugin.worldListener().canInteract(player, block.getBlock())) return;
+        if (entry.state.label().equals(name) && entry.state.paused() == paused) {
+            messages.send(player, "settings-unchanged");
+            return;
+        }
+        SpawnerState next = entry.state.configure(name, paused), persisted = entry.persisted;
+        entry.busy = true;
+        io.submit(
+                        () -> {
+                            store.save(List.of(new MysqlStore.Change(persisted, next)));
+                            return null;
+                        })
+                .whenComplete(
+                        (unused, failure) ->
+                                plugin.main(
+                                        () -> {
+                                            entry.busy = false;
+                                            if (failure != null) {
+                                                entry.failed = true;
+                                                plugin.failure(
+                                                        "Spawner-Einstellungen konnten nicht gespeichert werden: "
+                                                                + next.id(),
+                                                        failure);
+                                                messages.send(player, "failed");
+                                                return;
+                                            }
+                                            entry.state = next;
+                                            entry.persisted = next;
+                                            if (!entry.loaded) remove(entry);
+                                            messages.send(
+                                                    player,
+                                                    "settings-saved",
+                                                    Map.of(
+                                                            "name",
+                                                            next.label().isEmpty()
+                                                                    ? next.type()
+                                                                    : next.label(),
+                                                            "state",
+                                                            next.paused()
+                                                                    ? productionText(next)
+                                                                    : settings()
+                                                                            .messages()
+                                                                            .getString(
+                                                                                    "production-enabled")));
+                                        }));
+    }
+
+    public boolean directory(
+            Player player,
+            SpawnerDirectory request,
+            java.util.function.Consumer<MysqlStore.OwnerPage> result) {
+        if (!player.getUniqueId().equals(request.player())
+                || !plugin.hasPermission(player, "easyspawners.use")
+                || !plugin.hasPermission(player, "easyspawners.menu")) {
+            messages.send(player, "no-permission");
+            return false;
+        }
+        if (!store.healthy()) {
+            messages.send(player, "not-ready");
+            return false;
+        }
+        if (directoryQueries.size() >= 64 || !directoryQueries.add(request.player())) {
+            messages.send(player, "busy");
+            return false;
+        }
+        io.submit(() -> store.directory(request))
+                .whenComplete(
+                        (page, failure) ->
+                                plugin.main(
+                                        () -> {
+                                            directoryQueries.remove(request.player());
+                                            if (!player.isOnline()
+                                                    || !plugin.hasPermission(
+                                                            player, "easyspawners.use")
+                                                    || !plugin.hasPermission(
+                                                            player, "easyspawners.menu")) return;
+                                            if (failure != null) {
+                                                plugin.failure(
+                                                        "Spawner-Menüübersicht konnte nicht gelesen werden",
+                                                        failure);
+                                                messages.send(player, "failed");
+                                                result.accept(null);
+                                                return;
+                                            }
+                                            var current =
+                                                    page.entries().stream()
+                                                            .map(
+                                                                    saved -> {
+                                                                        Entry loaded =
+                                                                                entries.get(
+                                                                                        saved.id());
+                                                                        return loaded == null
+                                                                                ? saved
+                                                                                : loaded.state;
+                                                                    })
+                                                            .filter(request::includes)
+                                                            .toList();
+                                            result.accept(
+                                                    new MysqlStore.OwnerPage(current, page.more()));
+                                        }));
+        return true;
+    }
+
     public void owned(org.bukkit.command.CommandSender sender, UUID owner, int page) {
         if (!store.healthy()) { messages.send(sender, "not-ready"); return; }
         if (!ownerQueries.add(owner)) { messages.send(sender, "busy"); return; }
-        io.submit(() -> store.owned(owner, page, 12)).whenComplete((result, failure) -> plugin.main(() -> {
-            ownerQueries.remove(owner);
-            if (sender instanceof Player player && (!player.isOnline() || !plugin.hasPermission(player, "easyspawners.use")
-                    || (!player.getUniqueId().equals(owner) && !plugin.hasPermission(player, "easyspawners.admin")))) return;
-            if (failure != null) { plugin.failure("Spawnerübersicht konnte nicht gelesen werden", failure); messages.send(sender, "failed"); return; }
-            messages.send(sender, "owned-title", Map.of("page", page, "more", result.more() ? "ja" : "nein"));
-            if (result.entries().isEmpty()) messages.send(sender, "owned-empty");
-            for (SpawnerState persisted : result.entries()) {
-                Entry loaded = entries.get(persisted.id());
-                SpawnerState state = loaded == null ? persisted : loaded.state;
-                if (!owner.equals(state.owner())) continue;
-                var world = Bukkit.getWorld(state.position().world());
-                messages.send(sender, "owned-entry", Map.of("id", state.id(), "type", state.type(), "count", state.count(),
-                        "amount", state.total(), "world", world == null ? state.position().world() : world.getName(),
-                        "x", state.position().x(), "y", state.position().y(), "z", state.position().z(),
-                        "state", loaded == null || !loaded.loaded ? "gespeichert; Chunk ungeladen" : loaded.busy || locked(state.id()) ? "Vorgang läuft" : loaded.failed ? "Speicherfehler" : "geladen"));
-            }
-        }));
+        io.submit(() -> store.owned(owner, page, 12))
+                .whenComplete(
+                        (result, failure) ->
+                                plugin.main(
+                                        () -> {
+                                            ownerQueries.remove(owner);
+                                            if (sender instanceof Player player
+                                                    && (!player.isOnline()
+                                                            || !plugin.hasPermission(
+                                                                    player, "easyspawners.use")
+                                                            || (!player.getUniqueId().equals(owner)
+                                                                    && !plugin.hasPermission(
+                                                                            player,
+                                                                            "easyspawners.admin"))))
+                                                return;
+                                            if (failure != null) {
+                                                plugin.failure(
+                                                        "Spawnerübersicht konnte nicht gelesen werden",
+                                                        failure);
+                                                messages.send(sender, "failed");
+                                                return;
+                                            }
+                                            messages.send(
+                                                    sender,
+                                                    "owned-title",
+                                                    Map.of(
+                                                            "page",
+                                                            page,
+                                                            "more",
+                                                            result.more() ? "ja" : "nein"));
+                                            if (result.entries().isEmpty())
+                                                messages.send(sender, "owned-empty");
+                                            for (SpawnerState persisted : result.entries()) {
+                                                Entry loaded = entries.get(persisted.id());
+                                                SpawnerState state =
+                                                        loaded == null ? persisted : loaded.state;
+                                                if (!owner.equals(state.owner())) continue;
+                                                var world =
+                                                        Bukkit.getWorld(state.position().world());
+                                                messages.send(
+                                                        sender,
+                                                        "owned-entry",
+                                                        Map.of(
+                                                                "id",
+                                                                state.id(),
+                                                                "name",
+                                                                state.label().isEmpty()
+                                                                        ? state.type()
+                                                                        : state.label(),
+                                                                "type",
+                                                                state.type(),
+                                                                "count",
+                                                                state.count(),
+                                                                "amount",
+                                                                state.total(),
+                                                                "world",
+                                                                world == null
+                                                                        ? state.position().world()
+                                                                        : world.getName(),
+                                                                "x",
+                                                                state.position().x(),
+                                                                "y",
+                                                                state.position().y(),
+                                                                "z",
+                                                                state.position().z(),
+                                                                "state",
+                                                                productionText(state)));
+                                            }
+                                        }));
     }
 
     public void transferOwner(Player owner, Player recipient, Entry entry, SpawnerState offered) {

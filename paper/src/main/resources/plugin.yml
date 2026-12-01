@@ -15,6 +15,12 @@ permissions:
   easyspawners.update: { description: Updates prüfen und bestätigt für den nächsten Start vorbereiten., default: op }
   easyspawners.use:
     default: true
+  easyspawners.menu:
+    description: Eigene und freigegebene Spawner im Übersichtsmenü finden.
+    default: true
+  easyspawners.configure:
+    description: Eigene Spawner benennen und ihre Produktion steuern.
+    default: true
   easyspawners.mine:
     default: true
   easyspawners.admin:
@@ -22,6 +28,8 @@ permissions:
     children:
       easyspawners.mine: true
       easyspawners.use: true
+      easyspawners.menu: true
+      easyspawners.configure: true
       easyspawners.update: true
       easyspawners.diagnostics: true
       easyspawners.reload: true

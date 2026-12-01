@@ -6,6 +6,7 @@ import com.zaxxer.hikari.HikariDataSource;
 import de.lightrixx.easyspawners.core.MysqlKonfiguration;
 import de.lightrixx.easyspawners.model.BlockPosition;
 import de.lightrixx.easyspawners.model.Sale;
+import de.lightrixx.easyspawners.model.SpawnerDirectory;
 import de.lightrixx.easyspawners.model.SpawnerState;
 import de.lightrixx.easyspawners.model.Transfer;
 
@@ -78,6 +79,7 @@ public final class MysqlStore implements AutoCloseable {
                         "CREATE TABLE IF NOT EXISTS es_spawner (id CHAR(36) PRIMARY KEY,instance_id CHAR(36) NOT NULL,world_id CHAR(36) NOT NULL,x INT NOT NULL,y INT NOT NULL,z INT NOT NULL,chunk_x INT NOT NULL,chunk_z INT NOT NULL,type_id VARCHAR(48) NOT NULL,units INT NOT NULL,owner_id CHAR(36),owner_name VARCHAR(64) NOT NULL,credit DOUBLE NOT NULL,remaining_ticks INT NOT NULL,revision BIGINT NOT NULL,UNIQUE KEY es_position(instance_id,world_id,x,y,z),KEY es_chunk(instance_id,world_id,chunk_x,chunk_z))",
                         "CREATE TABLE IF NOT EXISTS es_stock (spawner_id CHAR(36) NOT NULL,material VARCHAR(64) NOT NULL,quantity BIGINT NOT NULL,PRIMARY KEY(spawner_id,material),FOREIGN KEY(spawner_id) REFERENCES es_spawner(id) ON DELETE CASCADE)",
                         "CREATE TABLE IF NOT EXISTS es_trust (spawner_id CHAR(36) NOT NULL,player_id CHAR(36) NOT NULL,PRIMARY KEY(spawner_id,player_id),FOREIGN KEY(spawner_id) REFERENCES es_spawner(id) ON DELETE CASCADE)",
+                        "CREATE TABLE IF NOT EXISTS es_settings (spawner_id CHAR(36) PRIMARY KEY,label VARCHAR(32) NOT NULL,paused BOOLEAN NOT NULL,FOREIGN KEY(spawner_id) REFERENCES es_spawner(id) ON DELETE CASCADE)",
                         "CREATE TABLE IF NOT EXISTS es_sale (id CHAR(36) PRIMARY KEY,instance_id CHAR(36) NOT NULL,spawner_id CHAR(36) NOT NULL,actor_id CHAR(36) NOT NULL,total DECIMAL(30,8) NOT NULL,before_snapshot LONGTEXT NOT NULL,status VARCHAR(16) NOT NULL,created_at BIGINT NOT NULL,KEY es_pending_sale(instance_id,status))",
                         "CREATE TABLE IF NOT EXISTS es_payment (id CHAR(36) PRIMARY KEY,sale_id CHAR(36) NOT NULL,recipient CHAR(36) NOT NULL,player_name VARCHAR(64) NOT NULL,amount DECIMAL(30,8) NOT NULL,paid BOOLEAN NOT NULL,sort_order INT NOT NULL,FOREIGN KEY(sale_id) REFERENCES es_sale(id))",
                         "CREATE TABLE IF NOT EXISTS es_transfer (id CHAR(36) PRIMARY KEY,instance_id CHAR(36) NOT NULL,spawner_id CHAR(36) NOT NULL,actor_id CHAR(36) NOT NULL,operation VARCHAR(32) NOT NULL,before_snapshot LONGTEXT,after_snapshot LONGTEXT,description VARCHAR(512) NOT NULL,status VARCHAR(16) NOT NULL,created_at BIGINT NOT NULL,KEY es_pending_transfer(instance_id,status))"
@@ -96,6 +98,15 @@ public final class MysqlStore implements AutoCloseable {
                 while (indexes.next()) if ("es_owner".equalsIgnoreCase(indexes.getString("INDEX_NAME"))) ownerIndex = true;
             }
             if (!ownerIndex) s.executeUpdate("CREATE INDEX es_owner ON es_spawner(instance_id,owner_id,id)");
+            boolean trustIndex = false;
+            try (var indexes =
+                    c.getMetaData().getIndexInfo(c.getCatalog(), null, "es_trust", false, false)) {
+                while (indexes.next())
+                    if ("es_trust_player".equalsIgnoreCase(indexes.getString("INDEX_NAME")))
+                        trustIndex = true;
+            }
+            if (!trustIndex)
+                s.executeUpdate("CREATE INDEX es_trust_player ON es_trust(player_id,spawner_id)");
         }
         try (Connection c = source.getConnection()) {
             c.setAutoCommit(false);
@@ -246,7 +257,7 @@ public final class MysqlStore implements AutoCloseable {
                 changed(s);
             }
         }
-        for (String table : new String[] {"es_stock", "es_trust"}) {
+        for (String table : new String[] {"es_stock", "es_trust", "es_settings"}) {
             try (var s = c.prepareStatement("DELETE FROM " + table + " WHERE spawner_id=?")) {
                 s.setString(1, after.id().toString());
                 s.executeUpdate();
@@ -270,6 +281,17 @@ public final class MysqlStore implements AutoCloseable {
                 s.addBatch();
             }
             s.executeBatch();
+        }
+        // Additive Erweiterung: Bestehende Spawner und Journale behalten ihre Vorgabewerte.
+        if (!after.label().isEmpty() || after.paused()) {
+            try (var s =
+                    c.prepareStatement(
+                            "INSERT INTO es_settings(spawner_id,label,paused) VALUES(?,?,?)")) {
+                s.setString(1, after.id().toString());
+                s.setString(2, after.label());
+                s.setBoolean(3, after.paused());
+                s.executeUpdate();
+            }
         }
     }
 
@@ -340,24 +362,73 @@ public final class MysqlStore implements AutoCloseable {
         }
     }
 
+    public OwnerPage directory(SpawnerDirectory request) throws Exception {
+        java.util.Objects.requireNonNull(request);
+        String scope =
+                request.scope() == SpawnerDirectory.Scope.OWNED
+                        ? "s.owner_id=?"
+                        : "s.owner_id IS NOT NULL AND s.owner_id<>? AND s.id IN (SELECT spawner_id FROM es_trust WHERE player_id=?)";
+        String sql =
+                "SELECT s.* FROM es_spawner s LEFT JOIN es_settings d ON d.spawner_id=s.id "
+                        + "WHERE s.instance_id=? AND "
+                        + scope
+                        + " AND (LOWER(COALESCE(d.label,'')) LIKE ? ESCAPE '!' OR LOWER(s.type_id) LIKE ? ESCAPE '!') ORDER BY s.id LIMIT ? OFFSET ?";
+        try (Connection c = source.getConnection();
+                var query = c.prepareStatement(sql)) {
+            query.setQueryTimeout(10);
+            int parameter = 1;
+            query.setString(parameter++, instance);
+            query.setString(parameter++, request.player().toString());
+            if (request.scope() == SpawnerDirectory.Scope.TRUSTED)
+                query.setString(parameter++, request.player().toString());
+            query.setString(parameter++, request.sqlSearch());
+            query.setString(parameter++, request.sqlSearch());
+            query.setInt(parameter++, SpawnerDirectory.PAGE_SIZE + 1);
+            query.setInt(
+                    parameter, Math.multiplyExact(request.page() - 1, SpawnerDirectory.PAGE_SIZE));
+            var result = new ArrayList<SpawnerState>();
+            try (var rows = query.executeQuery()) {
+                while (rows.next()) result.add(row(c, rows));
+            }
+            boolean more = result.size() > SpawnerDirectory.PAGE_SIZE;
+            return new OwnerPage(
+                    more ? result.subList(0, SpawnerDirectory.PAGE_SIZE) : result, more);
+        }
+    }
+
     private static SpawnerState row(Connection c, ResultSet r) throws SQLException {
         UUID id = UUID.fromString(r.getString("id"));
         var stock = new HashMap<String, Long>();
         var trusted = new HashSet<UUID>();
         try (var s =
                 c.prepareStatement("SELECT material,quantity FROM es_stock WHERE spawner_id=?")) {
+            s.setQueryTimeout(10);
             s.setString(1, id.toString());
             try (var rows = s.executeQuery()) {
                 while (rows.next()) stock.put(rows.getString(1), rows.getLong(2));
             }
         }
         try (var s = c.prepareStatement("SELECT player_id FROM es_trust WHERE spawner_id=?")) {
+            s.setQueryTimeout(10);
             s.setString(1, id.toString());
             try (var rows = s.executeQuery()) {
                 while (rows.next()) trusted.add(UUID.fromString(rows.getString(1)));
             }
         }
         String owner = r.getString("owner_id");
+        String label = "";
+        boolean paused = false;
+        try (var s =
+                c.prepareStatement("SELECT label,paused FROM es_settings WHERE spawner_id=?")) {
+            s.setQueryTimeout(10);
+            s.setString(1, id.toString());
+            try (var rows = s.executeQuery()) {
+                if (rows.next()) {
+                    label = rows.getString(1);
+                    paused = rows.getBoolean(2);
+                }
+            }
+        }
         return new SpawnerState(
                 id,
                 new BlockPosition(
@@ -373,7 +444,9 @@ public final class MysqlStore implements AutoCloseable {
                 stock,
                 r.getDouble("credit"),
                 r.getInt("remaining_ticks"),
-                r.getLong("revision"));
+                r.getLong("revision"),
+                label,
+                paused);
     }
 
     public void transfer(SpawnerState persisted, Transfer transfer) throws Exception {
@@ -435,7 +508,9 @@ public final class MysqlStore implements AutoCloseable {
                                                                         ? 0
                                                                         : transfer.after()
                                                                                 .revision())
-                                                        + 1);
+                                                        + 1,
+                                                before.label(),
+                                                before.paused());
                         mutate(c, transfer.after(), result);
                     }
                     try (var s =

@@ -16,9 +16,21 @@ class StateCodecTest {
                                 java.util.Set.of(Fixtures.MANAGER),
                                 java.util.Map.of("ROTTEN_FLESH", 1234L),
                                 .75,
-                                417);
+                                417)
+                        .configure("Höhle West", true);
         assertEquals(state, StateCodec.decode(StateCodec.encode(state)));
         assertNull(StateCodec.decode(StateCodec.encode(null)));
+    }
+
+    @Test
+    void oldJournalSnapshotsDefaultToUnnamedAndEnabled() {
+        var state = Fixtures.state(3, 17);
+        var json =
+                com.google.gson.JsonParser.parseString(StateCodec.encode(state)).getAsJsonObject();
+        var snapshot = json.getAsJsonObject("state");
+        snapshot.remove("label");
+        snapshot.remove("paused");
+        assertEquals(state, StateCodec.decode(json.toString()));
     }
 
     @Test
