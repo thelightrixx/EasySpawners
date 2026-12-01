@@ -1,4 +1,4 @@
-# EasySpawners v0.5.0
+# EasySpawners v0.5.1
 
 EasySpawners macht normale Minecraft-Spawner zu einer Einnahmequelle ohne physische Mobs. Spieler bauen Naturspawner mit Behutsamkeit ab, platzieren sie an ihrem Standort und fassen gleiche Typen zu einem Stack zusammen. Der erzeugte Loot bleibt zunächst virtuell und lässt sich im Menü verkaufen oder als Item entnehmen.
 
@@ -18,6 +18,8 @@ Installiere genau eine Variante. Auch EconomySystem muss zu deiner Serverversion
 <!-- COMMAND-QUICKSTART -->
 Mit `/easyspawners` oder `/easyspawners help [Seite]` siehst du die für deine Rechte verfügbaren Befehle. Die Verwaltung folgt `/easyspawners version`, `reload`, `diagnostics` und `update`. Ein Aufruf ohne Unterbefehl zeigt die Hilfe.
 <!-- /COMMAND-QUICKSTART -->
+
+Alle Unterbefehle funktionieren auch mit `/es`, `/spawners` und `/spawner`, zum Beispiel `/es menu`, `/spawners list` oder `/spawner production pause`. Diese Kurzformen sind fest im Plugin hinterlegt und stehen auch mit älteren Konfigurationsdateien bereit.
 
 Rechtsklick öffnet das Spawner-Menü. Gleiche Spawner-Items vergrößern den Stack; produziert wird nur bei geladenem Chunk und einem Spieler in Reichweite. Es gibt keine Offline-Nachberechnung.
 
@@ -57,7 +59,7 @@ Direkt zu [Installation](docs/index.html#/installation), [Schnellstart](docs/ind
 
 ## Download und eigener Build
 
-Im [Release v0.5.0](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.5.0) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
+Im [Release v0.5.1](https://github.com/thelightrixx/EasySpawners/releases/tag/v0.5.1) findest du die JARs und `SHA256SUMS.txt`. Prüfe den Hash der gewählten Datei vor der Installation.
 
 <!-- SHARED:readme-build -->
 Zum Bauen brauchst du JDK 25 oder neuer und Python ab 3.10. Unter Windows führt `build_all_jars.bat nobump ci` alle Prüfungen aus und stellt die Ergebnisse in `dist/` bereit. Maven wird gefunden oder als Version 3.9.11 heruntergeladen. Die [Entwicklungsanleitung](docs/index.html#/projektstandard) beschreibt auch den Build unter Linux und macOS. Ein Build erhöht keine Versionsnummer.

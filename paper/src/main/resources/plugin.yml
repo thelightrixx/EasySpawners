@@ -8,6 +8,7 @@ commands:
   easyspawners:
     description: Hilfe, Freigaben und Verwaltung der Money-Spawner
     usage: /easyspawners help
+    aliases: [es, spawners, spawner]
 permissions:
   easyspawners.help: { description: Erlaubte Befehle und ihre Verwendung anzeigen., default: true }
   easyspawners.reload: { description: Konfiguration nach vollständiger Prüfung neu laden., default: op }

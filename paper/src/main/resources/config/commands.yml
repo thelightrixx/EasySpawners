@@ -1,10 +1,12 @@
 # =========================================================
 # EasySpawners - Befehle und Aliase
-# Aliase werden beim Start registriert; Änderungen benötigen Neustart.
+# Zusätzliche Aliase werden beim Start und beim Plugin-Reload registriert.
+# /es, /spawners und /spawner sind feste Aliase für alle Unterbefehle.
+# Die Listen ergänzen diese Kurzformen; leere Listen entfernen sie nicht.
 # =========================================================
-config-version: '2026-11-28'
+config-version: '2026-12-01'
 aliases:
-  root: [espawners, es]
+  root: [espawners]
   version: [easyspawners-version, es-version]
   reload: [easyspawners-reload, es-reload]
   diagnostics: [easyspawners-diagnostics, es-diagnostics]

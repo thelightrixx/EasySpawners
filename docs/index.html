@@ -562,7 +562,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#99620a"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 9 5v10l-9 4-9-4V10l9-5ZM5 10l9 4 9-4M14 14v10M9 8v14M19 8v14M5 15l9 4 9-4"/><path d="m14 9-2 3 2 2 2-2-2-3Z" fill="white" stroke="none"/></g></svg>EasySpawners <small>Handbuch</small></button>
-  <span class="ver">v0.5.0</span>
+  <span class="ver">v0.5.1</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -635,13 +635,13 @@ details>div{padding:14px 18px 2px}
 <!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.5.0-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.5.0-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.5.1-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.5.1-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
 <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
 <div class="tbl"><table>
   <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
   <tbody>
-    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.0/EasySpawners-v0.5.0-paper-1.21.jar"><code>EasySpawners-v0.5.0-paper-1.21.jar</code></a></td></tr>
-    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.0/EasySpawners-v0.5.0-paper.jar"><code>EasySpawners-v0.5.0-paper.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.1/EasySpawners-v0.5.1-paper-1.21.jar"><code>EasySpawners-v0.5.1-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.1/EasySpawners-v0.5.1-paper.jar"><code>EasySpawners-v0.5.1-paper.jar</code></a></td></tr>
   </tbody>
 </table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
 <h2 data-anchor="einrichtung">Einrichtung</h2><ol><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
@@ -657,16 +657,16 @@ details>div{padding:14px 18px 2px}
     pool-max: 4</pre><p>Der Datenbankbenutzer benötigt Lesen, Einfügen, Ändern, Löschen und das Anlegen der Tabellen im EasySpawners-Schema. Spätere Schemaänderungen können weitere DDL-Rechte erfordern.</p>
 <h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
 <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
-<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.3.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.0-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
 <h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.0-paper.jar
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.1-paper.jar
 Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
 <h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum EasySpawners-v0.5.0-paper.jar
+<pre data-lang="shell">sha256sum EasySpawners-v0.5.1-paper.jar
 cat SHA256SUMS.txt</pre>
 <h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.0-paper.jar
+<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.1-paper.jar
 cat SHA256SUMS.txt</pre>
 <p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 </section>
@@ -745,6 +745,7 @@ cat SHA256SUMS.txt</pre>
 </section>
 
 <section class="page" data-id="befehle" data-group="Befehlsreferenz" data-title="Befehlsreferenz"><h1>Befehlsreferenz</h1>
+<p>Für jeden folgenden Unterbefehl kannst du <code>/easyspawners</code> durch <code>/es</code>, <code>/spawners</code> oder <code>/spawner</code> ersetzen. Beispiele: <code>/es menu</code>, <code>/spawners list</code> und <code>/spawner production pause</code>. Rechte, Argumente, Hilfe und TAB-Vorschläge bleiben gleich.</p>
 <!-- SHARED:command-syntax -->
 <h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
 <div class="tbl"><table>
@@ -1127,13 +1128,16 @@ overview:
 </section>
 
 <section class="page" data-id="aliase" data-group="Konfiguration und Rechte" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Lege zusätzliche Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updateverwaltung fest.</p>
-<h2 data-anchor="hinweise">Hinweise</h2><p>Erlaubt sind kleine Buchstaben, Ziffern, Unterstriche und Bindestriche. Belegte Namen werden nicht überschrieben. Eine leere Liste deaktiviert die zusätzlichen Aliase der Aktion.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/commands.yml" data-source="paper/src/main/resources/config/commands.yml"># =========================================================
+<h2 data-anchor="hinweise">Hinweise</h2><p>Die festen Hauptaliase <code>/es</code>, <code>/spawners</code> und <code>/spawner</code> erreichen alle Unterbefehle. Sie stehen unabhängig von den Listen in <code>commands.yml</code> bereit. Ältere Einträge wie <code>es</code> unter <code>aliases.root</code> dürfen erhalten bleiben; sie werden nicht doppelt registriert.
+</p><p>Die Listen ergänzen weitere Aliase. Erlaubt sind kleine Buchstaben, Ziffern, Unterstriche und Bindestriche. Belegte zusätzliche Namen werden nicht überschrieben. Eine leere Liste deaktiviert nur die zusätzlichen Aliase der Aktion. Änderungen an diesen Listen werden beim Start und beim Plugin-Reload übernommen.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/commands.yml" data-source="paper/src/main/resources/config/commands.yml"># =========================================================
 # EasySpawners - Befehle und Aliase
-# Aliase werden beim Start registriert; Änderungen benötigen Neustart.
+# Zusätzliche Aliase werden beim Start und beim Plugin-Reload registriert.
+# /es, /spawners und /spawner sind feste Aliase für alle Unterbefehle.
+# Die Listen ergänzen diese Kurzformen; leere Listen entfernen sie nicht.
 # =========================================================
-config-version: &#x27;2026-11-28&#x27;
+config-version: &#x27;2026-12-01&#x27;
 aliases:
-  root: [espawners, es]
+  root: [espawners]
   version: [easyspawners-version, es-version]
   reload: [easyspawners-reload, es-reload]
   diagnostics: [easyspawners-diagnostics, es-diagnostics]
@@ -1160,6 +1164,11 @@ aliases:
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1>
+<h2 data-anchor="v0-5-1">v0.5.1</h2>
+<p><time datetime="2026-12-01">01.12.2026</time> · Stabile Version</p>
+<ul><li><code>/es</code>, <code>/spawners</code> und <code>/spawner</code> sind feste Aliase für den gesamten Hauptbefehl. Alle Unterbefehle, Rechte und TAB-Vorschläge sind darüber erreichbar.</li><li>Die Kurzformen stehen auch bei älteren oder leeren Aliaslisten bereit. Vorhandene Konfigurationen bleiben erhalten; bereits registrierte eigene Hauptaliase erzeugen keine Kollisionswarnung und bleiben beim Plugin-Reload erhalten.</li></ul>
+<h3>Update-Hinweise</h3>
+<p>Die zur Serverversion passende JAR bei gestopptem Server durch v0.5.1 ersetzen und normal starten. An der Datenbank ändert sich gegenüber v0.5.0 nichts. Vorhandene Aliaslisten müssen nicht angepasst werden. Zusätzliche eigene Aliase bleiben über <code>config/commands.yml</code> konfigurierbar.</p>
 <h2 data-anchor="v0-5-0">v0.5.0</h2>
 <p><time datetime="2026-12-01">01.12.2026</time> · Stabile Version</p>
 <ul>

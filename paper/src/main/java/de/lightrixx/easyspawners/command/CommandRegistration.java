@@ -19,7 +19,11 @@ public final class CommandRegistration implements AutoCloseable {
         for (String action : List.of("root", "version", "reload", "diagnostics", "update")) {
             for (String alias : plugin.settings().commands().getStringList("aliases." + action)) {
                 var map = plugin.getServer().getCommandMap();
-                if (map.getCommand(alias) != null) {
+                Command existing = map.getCommand(alias);
+                if (existing != null) {
+                    // Ältere Konfigurationen führen auch die inzwischen festen Hauptaliase auf.
+                    if (action.equals("root") && existing == plugin.getCommand("easyspawners"))
+                        continue;
                     plugin.getSLF4JLogger()
                             .warn(
                                     "Befehlsalias {} ist bereits belegt und wird nicht übernommen.",
