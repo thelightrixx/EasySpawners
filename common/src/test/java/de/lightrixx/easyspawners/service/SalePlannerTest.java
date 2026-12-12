@@ -13,6 +13,32 @@ import java.util.UUID;
 
 class SalePlannerTest {
     @Test
+    void quoteMatchesPaymentsIncludingRoundingAndZeroShares() {
+        var state = Fixtures.state(1, 3);
+        for (var actor : List.of(Fixtures.OWNER, Fixtures.MANAGER)) {
+            for (int percent : List.of(0, 33, 100)) {
+                var quote = SalePlanner.quote(state, Fixtures.zombie(), actor, percent, 2);
+                var sale = SalePlanner.plan(state, Fixtures.zombie(), actor, "Actor", percent, 2);
+                assertEquals(new BigDecimal("0.45"), quote.total());
+                assertEquals(sale.total(), quote.total());
+                for (var recipient : List.of(Fixtures.OWNER, Fixtures.MANAGER)) {
+                    var paid =
+                            sale.payments().stream()
+                                    .filter(payment -> recipient.equals(payment.recipient()))
+                                    .map(payment -> payment.amount())
+                                    .findFirst()
+                                    .orElse(new BigDecimal("0.00"));
+                    assertEquals(
+                            paid,
+                            recipient.equals(Fixtures.OWNER)
+                                    ? quote.ownerAmount()
+                                    : quote.commission());
+                }
+            }
+        }
+    }
+
+    @Test
     void ownerGetsEntireProceeds() {
         var sale =
                 SalePlanner.plan(

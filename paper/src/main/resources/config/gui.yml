@@ -1,5 +1,5 @@
 # EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
-config-version: '2026-12-01'
+config-version: '2026-12-12'
 title: '<dark_gray>Spawner · <red><type></red> · <page>/<pages>'
 buttons:
   # Die neuen Kopfknöpfe liegen zwischen 0 und 8; Platz 4 bleibt die Info.
@@ -13,6 +13,25 @@ buttons:
   next: {slot: 53, material: ARROW, name: '<yellow>Nächste Seite'}
 
 # Platzhalter sind normaler Text; Spielernamen und Spawnernamen werden nicht als MiniMessage gelesen.
+loot:
+  owner:
+    - '<gold>Gesamt: <amount>'
+    - '<yellow>Linksklick: bis zu einen Stack entnehmen'
+    - '<yellow>Rechtsklick: so viel dieser Art entnehmen, wie ins Inventar passt'
+  viewer:
+    - '<gold>Gesamt: <amount>'
+    - '<gray>Nur der Besitzer kann Items entnehmen.'
+
+# Vorschau für den aktuellen Bestand. Beim Verkauf wird der Betrag neu berechnet.
+sale:
+  owner:
+    - '<green>Deine Auszahlung: <seller>'
+  manager:
+    - '<green>Deine Provision: <seller>'
+    - '<gray>An den Besitzer: <owner>'
+  unavailable:
+    - '<yellow>Für diesen Bestand ist kein Verkauf möglich.'
+
 info:
   name: '<gold><name> × <count>'
   lore:

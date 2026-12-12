@@ -12,13 +12,10 @@ import java.util.UUID;
 public final class SalePlanner {
     private SalePlanner() {}
 
-    public static Sale plan(
-            SpawnerState state,
-            SpawnerType type,
-            UUID actor,
-            String name,
-            int managerPercent,
-            int decimals) {
+    public record Quote(BigDecimal total, BigDecimal ownerAmount, BigDecimal commission) {}
+
+    public static Quote quote(
+            SpawnerState state, SpawnerType type, UUID actor, int managerPercent, int decimals) {
         if (state.owner() == null
                 || !state.canManage(actor)
                 || state.stock().isEmpty()
@@ -37,8 +34,20 @@ public final class SalePlanner {
                         : total.multiply(BigDecimal.valueOf(managerPercent))
                                 .movePointLeft(2)
                                 .setScale(decimals, RoundingMode.DOWN);
+        return new Quote(total, total.subtract(commission), commission);
+    }
+
+    public static Sale plan(
+            SpawnerState state,
+            SpawnerType type,
+            UUID actor,
+            String name,
+            int managerPercent,
+            int decimals) {
+        var quote = quote(state, type, actor, managerPercent, decimals);
         var payments = new ArrayList<Sale.Payment>();
-        BigDecimal ownerAmount = total.subtract(commission);
+        BigDecimal ownerAmount = quote.ownerAmount();
+        BigDecimal commission = quote.commission();
         if (ownerAmount.signum() > 0)
             payments.add(
                     new Sale.Payment(
@@ -53,7 +62,7 @@ public final class SalePlanner {
                 UUID.randomUUID(),
                 state.id(),
                 actor,
-                total,
+                quote.total(),
                 state.stock(),
                 payments,
                 "PENDING",

@@ -2,6 +2,8 @@ package de.lightrixx.easyspawners.core;
 
 import de.lightrixx.easyspawners.model.SpawnerType;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
+
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -141,7 +143,7 @@ public record Settings(
             if (!message.equals("help")) required(messages, message);
         }
         // MiniMessage-Syntax vor der gemeinsamen Übernahme prüfen.
-        var mini = net.kyori.adventure.text.minimessage.MiniMessage.miniMessage();
+        var mini = MiniMessage.miniMessage();
         for (String message : messages.getKeys(false))
             if (messages.isString(message)) mini.deserialize(messages.getString(message));
         var gui = read(prepared, "gui.yml");
@@ -179,9 +181,16 @@ public record Settings(
                         "overview.refresh",
                         "overview.close")) {
             mini.deserialize(required(gui, path + ".name"));
-            if (!gui.isList(path + ".lore"))
-                throw new IllegalArgumentException("GUI-Beschreibung fehlt: " + path);
-            for (String line : gui.getStringList(path + ".lore")) mini.deserialize(line);
+            validateDescription(gui, path + ".lore", mini);
+        }
+        for (String path :
+                List.of(
+                        "loot.owner",
+                        "loot.viewer",
+                        "sale.owner",
+                        "sale.manager",
+                        "sale.unavailable")) {
+            validateDescription(gui, path, mini);
         }
         for (String path :
                 List.of(
@@ -252,6 +261,13 @@ public record Settings(
         if (yaml.getKeys(false).isEmpty())
             throw new IllegalArgumentException("Leere Konfiguration: " + file);
         return yaml;
+    }
+
+    private static void validateDescription(
+            ConfigurationSection gui, String path, MiniMessage mini) {
+        if (!gui.isList(path))
+            throw new IllegalArgumentException("GUI-Beschreibung fehlt: " + path);
+        for (String line : gui.getStringList(path)) mini.deserialize(line);
     }
 
     private static String required(ConfigurationSection config, String path) {

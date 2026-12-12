@@ -38,9 +38,12 @@ class SpawnerConfigurationTest {
         assertEquals(8, ((Map<?, ?>) buttons.get("production")).get("slot"));
         assertTrue(gui.containsKey("overview"));
         assertTrue(gui.containsKey("info"));
+        assertTrue(((Map<?, ?>) gui.get("loot")).get("owner") instanceof java.util.List<?>);
+        assertTrue(((Map<?, ?>) gui.get("sale")).get("manager") instanceof java.util.List<?>);
         var messages = new Yaml().<Map<String, Object>>load(prepared.inhalte().get("messages.yml"));
         assertEquals("<gold>Mein Server: ", messages.get("prefix"));
         assertTrue(messages.containsKey("production-paused"));
+        assertTrue(messages.containsKey("loot-unavailable"));
         assertTrue(messages.containsKey("standard-menu"));
         assertEquals(oldGui, Files.readString(folder.resolve("config/gui.yml")));
         prepared.speichern();

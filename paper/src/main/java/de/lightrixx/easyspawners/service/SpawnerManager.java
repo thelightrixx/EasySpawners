@@ -29,6 +29,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.BooleanSupplier;
@@ -767,6 +768,32 @@ public final class SpawnerManager {
         } catch (RuntimeException failure) {
             return "Preis fehlt";
         }
+    }
+
+    public record SalePreview(String seller, String owner) {}
+
+    public Optional<SalePreview> salePreview(SpawnerState state, UUID viewer) {
+        var type = settings().types().get(state.type());
+        if (type == null
+                || state.owner() == null
+                || state.stock().isEmpty()
+                || !state.canManage(viewer)) return Optional.empty();
+        SalePlanner.Quote quote;
+        try {
+            quote =
+                    SalePlanner.quote(
+                            state,
+                            type,
+                            viewer,
+                            settings().managerPercent(),
+                            settings().decimals());
+        } catch (IllegalArgumentException unavailable) {
+            // Für Altbestände ohne Preis und auf null gerundete Beträge gibt es kein Angebot.
+            return Optional.empty();
+        }
+        String owner = economy.format(quote.ownerAmount());
+        String seller = state.isOwner(viewer) ? owner : economy.format(quote.commission());
+        return Optional.of(new SalePreview(seller, owner));
     }
 
     public long capacity(SpawnerState state) {

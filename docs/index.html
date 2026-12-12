@@ -618,7 +618,7 @@ details>div{padding:14px 18px 2px}
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
   </button>
   <button class="brand" id="brand" aria-label="Zur Startseite des Handbuchs"><svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#99620a"/><g fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 9 5v10l-9 4-9-4V10l9-5ZM5 10l9 4 9-4M14 14v10M9 8v14M19 8v14M5 15l9 4 9-4"/><path d="m14 9-2 3 2 2 2-2-2-3Z" fill="white" stroke="none"/></g></svg>EasySpawners <small>Handbuch</small></button>
-  <span class="ver">v0.5.1</span>
+  <span class="ver">v0.5.2</span>
   <div class="grow"></div>
   <button class="search-btn" id="searchBtn" aria-label="Handbuch durchsuchen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -691,13 +691,13 @@ details>div{padding:14px 18px 2px}
 <!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.5.1-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.5.1-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
+<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.5.2-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.5.2-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
 <h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
 <div class="tbl"><table>
   <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
   <tbody>
-    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.1/EasySpawners-v0.5.1-paper-1.21.jar"><code>EasySpawners-v0.5.1-paper-1.21.jar</code></a></td></tr>
-    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.1/EasySpawners-v0.5.1-paper.jar"><code>EasySpawners-v0.5.1-paper.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/EasySpawners-v0.5.2-paper-1.21.jar"><code>EasySpawners-v0.5.2-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/EasySpawners-v0.5.2-paper.jar"><code>EasySpawners-v0.5.2-paper.jar</code></a></td></tr>
   </tbody>
 </table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
 <h2 data-anchor="einrichtung">Einrichtung</h2><ol><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
@@ -713,16 +713,16 @@ details>div{padding:14px 18px 2px}
     pool-max: 4</pre><p>Der Datenbankbenutzer benötigt Lesen, Einfügen, Ändern, Löschen und das Anlegen der Tabellen im EasySpawners-Schema. Spätere Schemaänderungen können weitere DDL-Rechte erfordern.</p>
 <h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
 <h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
-<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.1-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.2-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
 <h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.1-paper.jar
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.2-paper.jar
 Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
 <h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum EasySpawners-v0.5.1-paper.jar
+<pre data-lang="shell">sha256sum EasySpawners-v0.5.2-paper.jar
 cat SHA256SUMS.txt</pre>
 <h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.1-paper.jar
+<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.2-paper.jar
 cat SHA256SUMS.txt</pre>
 <p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
 </section>
@@ -771,6 +771,10 @@ cat SHA256SUMS.txt</pre>
 <section class="page" data-id="gui" data-group="Bedienung" data-title="Menüs und Übersicht"><h1>Menüs und Übersicht</h1><p class="lead">Das Menü zeigt dir den gespeicherten Loot. Verkauf und Ausgabe als echte Items haben getrennte Knöpfe; die angezeigten Stacks lassen sich nicht frei verschieben.</p>
 <h2 data-anchor="aufbau">Aufbau</h2><p>Das Menü hat 54 Plätze und zeigt bis zu 36 Loot-Anzeigestacks pro Seite. Pfeile wechseln die Seite. Angezeigte Items können nicht frei verschoben werden.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Knopf</th><th scope="col">Wirkung</th><th scope="col">Zugriff</th></tr></thead><tbody><tr><td>Alles verkaufen</td><td>Reserviert den Bestand und zahlt aus.</td><td>Besitzer und Mitverwalter</td></tr><tr><td>Ins Inventar entnehmen</td><td>Entnimmt die passende Menge; Rest bleibt gespeichert.</td><td>Besitzer</td></tr><tr><td>In die Welt auswerfen</td><td>Begrenzt physische Stacks am Block ausgeben.</td><td>Besitzer</td></tr><tr><td>Pfeile / Schließen</td><td>Seiten wechseln oder Menü schließen.</td><td>Besitzer und Mitverwalter</td></tr></tbody></table></div>
+<h2 data-anchor="lootart">Eine Lootart entnehmen</h2>
+<p>Als Besitzer kannst du zum Beispiel nur die Knochen aus einem Skelett-Spawner holen. Klicke mit der linken Maustaste auf die Knochen, um bis zu einen Stack zu entnehmen. Mit der rechten Maustaste nimmst du so viele Knochen, wie in dein Inventar passen. Pfeile und übrige Knochen bleiben im Speicher. Für mehrere Lootarten auf einmal nutze „Ins Inventar entnehmen“.</p>
+<h2 data-anchor="verkaufsvorschau">Auszahlung vor dem Verkauf prüfen</h2>
+<p>Bewege den Mauszeiger bei gefülltem Speicher über „Alles verkaufen“. Als Besitzer siehst du deinen Erlös. Als Mitverwalter siehst du deine Provision und den Betrag für den Besitzer. Die Vorschau wird mit dem Menü aktualisiert. Produziert der Spawner bis zum Klick weiteren Loot, zählt beim Verkauf der neue Bestand.</p>
 <h2 data-anchor="ausgabe-und-gleichzeitige-bedienung">Ausgabe und gleichzeitige Bedienung</h2><p>Auswerfen ist standardmäßig auf 16 Itemstacks pro Aktion begrenzt. Bei Übergaben werden Rechte, Entfernung und Inventar erneut geprüft. Der betreffende Spawner bleibt während der Verarbeitung gesperrt. Ein unklarer Absturzverlauf kann eine manuelle Prüfung erfordern.</p>
 <h2 data-anchor="gestaltung">Gestaltung</h2><p><a href="#/gui-konfiguration">gui.yml</a> enthält Titel, Materialien und Bedienplätze. Die bisherigen Knöpfe brauchen eindeutige Plätze zwischen 45 und 53. Übersicht und Produktion liegen im Kopf zwischen 0 und 8; Platz 4 bleibt die Information.</p>
 <h2 data-anchor="bestandsuebersicht">Eigene und freigegebene Spawner</h2>
@@ -782,6 +786,7 @@ cat SHA256SUMS.txt</pre>
 <tr><td>Uhr, Platz 49</td><td>Aktuelle Seite neu aus MySQL lesen.</td></tr>
 <tr><td>Barriere, Platz 52</td><td>Übersicht schließen.</td></tr></tbody></table></div>
 <p>Die Suche umfasst Namen und technische Typkennungen und ist auf 48 Zeichen begrenzt. Prozentzeichen und Unterstriche gelten als normale Zeichen. Die Übersicht lädt keine Chunks, teleportiert keine Spieler und führt aus der Ferne keine Verkäufe oder Inventaränderungen aus. Der globale Zugriff erlaubt höchstens eine offene Übersichtsabfrage pro Spieler und 64 gleichzeitig.</p>
+<p>Öffnest du einen Treffer, führt dich das Buch im Spawner-Menü zurück zur gleichen Ansicht, Suche und Seite. Das gilt auch nach dem Blättern im Loot. Die Übersicht prüft deine Rechte erneut und lädt die Seite neu. Die Auswahl gilt nur für das offene Menü. Nach einem direkten Rechtsklick auf den Block zeigt das Buch deine eigenen Spawner ab Seite 1 ohne Suchfilter.</p>
 <h2 data-anchor="produktionskopf">Information und Produktionsknopf</h2>
 <p>Der mittlere Kopfplatz des lokalen Menüs zeigt Name, Typ, Besitzer, Speicherfüllung in Items und Prozent, Verkaufswert, erwarteten Stundenwert und Produktionszustand. Links führt ein Buch zurück zur Übersicht. Rechts kann der Besitzer die Produktion pausieren oder fortsetzen; der Knopf fehlt ohne <code>easyspawners.configure</code>. Die Information aktualisiert sich alle zwei Sekunden.</p>
 </section>
@@ -997,7 +1002,7 @@ types:
 # EasySpawners - Nachrichten (Adventure / MiniMessage)
 # Eigene Werte und Listen bleiben beim Konfigurationsabgleich erhalten.
 # =========================================================
-config-version: &#x27;2026-12-01&#x27;
+config-version: &#x27;2026-12-12&#x27;
 prefix: &#x27;&lt;dark_gray&gt;[&lt;red&gt;EasySpawners&lt;/red&gt;&lt;dark_gray&gt;] &lt;gray&gt;&#x27;
 no-permission: &#x27;&lt;red&gt;Dazu hast du keine Berechtigung.&#x27;
 not-ready: &#x27;&lt;yellow&gt;Die Speicherung ist noch nicht bereit. Bitte kurz warten.&#x27;
@@ -1010,6 +1015,7 @@ silk-required: &#x27;&lt;yellow&gt;Du brauchst eine Spitzhacke mit Behutsamkeit.
 stack-full: &#x27;&lt;yellow&gt;Dieser Stack hat sein Limit erreicht.&#x27;
 wrong-type: &#x27;&lt;yellow&gt;Du kannst nur Spawner desselben Typs zusammenfassen.&#x27;
 empty: &#x27;&lt;gray&gt;Der Speicher ist leer.&#x27;
+loot-unavailable: &#x27;&lt;gray&gt;Diese Lootart ist inzwischen aufgebraucht.&#x27;
 inventory-full: &#x27;&lt;yellow&gt;Dein Inventar hat keinen passenden freien Platz.&#x27;
 transferred: &#x27;&lt;green&gt;&lt;amount&gt; Items ausgegeben. Übriger Loot bleibt gespeichert.&#x27;
 stacked: &#x27;&lt;green&gt;&lt;amount&gt; Spawner hinzugefügt. Neuer Stack: &lt;count&gt;.&#x27;
@@ -1109,8 +1115,9 @@ standard-update: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt;
 </section>
 
 <section class="page" data-id="gui-konfiguration" data-group="Konfiguration und Rechte" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du Titel, Informationstexte, Materialien und Bedienplätze des Spawner-Menüs sowie die Texte der Übersicht. Chatnachrichten stehen in einer eigenen Datei.</p>
+<p>Unter <code>loot.owner</code> legst du die Klickhinweise für Besitzer fest. Andere Spieler sehen <code>loot.viewer</code>. Der Platzhalter <code>&lt;amount&gt;</code> zeigt den Bestand dieser Lootart. Unter <code>sale.owner</code> und <code>sale.manager</code> stehen die Texte für den Verkaufsknopf. <code>&lt;seller&gt;</code> ist die eigene Auszahlung, <code>&lt;owner&gt;</code> der Betrag für den Besitzer. Bei einem fehlenden Preis oder einem auf null gerundeten Gesamtbetrag erscheint <code>sale.unavailable</code>.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Die sechs bisherigen Knöpfe bleiben zwischen 45 und 53. Die neuen Kopfknöpfe <code>overview</code> und <code>production</code> liegen zwischen 0 und 8; Platz 4 ist für die Information reserviert. Materialien müssen gültige Items sein. Der Titel versteht <code>&lt;name&gt;</code>, <code>&lt;type&gt;</code>, <code>&lt;page&gt;</code> und <code>&lt;pages&gt;</code>. Die Textlisten unter <code>info</code> und <code>overview</code> verwenden zusätzlich Namen, Standort, Bestand, Kapazität, Füllstand, Wert, Stundenwert und Zustand. Die Bedienplätze der Übersicht sind fest. Spielernamen und Spawnernamen werden als normaler Text eingesetzt.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/gui.yml" data-source="paper/src/main/resources/config/gui.yml"># EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
-config-version: &#x27;2026-12-01&#x27;
+config-version: &#x27;2026-12-12&#x27;
 title: &#x27;&lt;dark_gray&gt;Spawner · &lt;red&gt;&lt;type&gt;&lt;/red&gt; · &lt;page&gt;/&lt;pages&gt;&#x27;
 buttons:
   # Die neuen Kopfknöpfe liegen zwischen 0 und 8; Platz 4 bleibt die Info.
@@ -1124,6 +1131,25 @@ buttons:
   next: {slot: 53, material: ARROW, name: &#x27;&lt;yellow&gt;Nächste Seite&#x27;}
 
 # Platzhalter sind normaler Text; Spielernamen und Spawnernamen werden nicht als MiniMessage gelesen.
+loot:
+  owner:
+    - &#x27;&lt;gold&gt;Gesamt: &lt;amount&gt;&#x27;
+    - &#x27;&lt;yellow&gt;Linksklick: bis zu einen Stack entnehmen&#x27;
+    - &#x27;&lt;yellow&gt;Rechtsklick: so viel dieser Art entnehmen, wie ins Inventar passt&#x27;
+  viewer:
+    - &#x27;&lt;gold&gt;Gesamt: &lt;amount&gt;&#x27;
+    - &#x27;&lt;gray&gt;Nur der Besitzer kann Items entnehmen.&#x27;
+
+# Vorschau für den aktuellen Bestand. Beim Verkauf wird der Betrag neu berechnet.
+sale:
+  owner:
+    - &#x27;&lt;green&gt;Deine Auszahlung: &lt;seller&gt;&#x27;
+  manager:
+    - &#x27;&lt;green&gt;Deine Provision: &lt;seller&gt;&#x27;
+    - &#x27;&lt;gray&gt;An den Besitzer: &lt;owner&gt;&#x27;
+  unavailable:
+    - &#x27;&lt;yellow&gt;Für diesen Bestand ist kein Verkauf möglich.&#x27;
+
 info:
   name: &#x27;&lt;gold&gt;&lt;name&gt; × &lt;count&gt;&#x27;
   lore:
@@ -1220,6 +1246,15 @@ aliases:
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1>
+<h2 data-anchor="v0-5-2">v0.5.2</h2>
+<p><time datetime="2026-12-12">12.12.2026</time> · Stabile Version</p>
+<ul>
+<li>Das Buch im Spawner-Menü lädt die vorherige Übersicht mit derselben Suche, Ansicht und Seite neu.</li>
+<li>Besitzer können gezielt eine Lootart entnehmen. Ein Linksklick nimmt bis zu einen Stack, ein Rechtsklick so viel dieser Art, wie ins Inventar passt.</li>
+<li>„Alles verkaufen“ zeigt die erwartete Auszahlung für den aktuellen Bestand. Mitverwalter sehen ihre Provision und den Anteil des Besitzers.</li>
+</ul>
+<h3>Update-Hinweise</h3>
+<p>Sichere Datenbank, Welten und Plugin-Daten gemeinsam. Ersetze bei gestopptem Server die passende JAR durch v0.5.2 und starte den Server. Fehlende Einträge in <code>config/gui.yml</code> und <code>config/messages.yml</code> werden automatisch ergänzt. Eigene Werte bleiben erhalten. Gegenüber v0.5.1 ändern sich weder Datenbankschema noch Rechte.</p>
 <h2 data-anchor="v0-5-1">v0.5.1</h2>
 <p><time datetime="2026-12-01">01.12.2026</time> · Stabile Version</p>
 <ul><li><code>/es</code>, <code>/spawners</code> und <code>/spawner</code> sind feste Aliase für den gesamten Hauptbefehl. Alle Unterbefehle, Rechte und TAB-Vorschläge sind darüber erreichbar.</li><li>Die Kurzformen stehen auch bei älteren oder leeren Aliaslisten bereit. Vorhandene Konfigurationen bleiben erhalten; bereits registrierte eigene Hauptaliase erzeugen keine Kollisionswarnung und bleiben beim Plugin-Reload erhalten.</li></ul>

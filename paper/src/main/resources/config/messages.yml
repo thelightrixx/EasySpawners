@@ -2,7 +2,7 @@
 # EasySpawners - Nachrichten (Adventure / MiniMessage)
 # Eigene Werte und Listen bleiben beim Konfigurationsabgleich erhalten.
 # =========================================================
-config-version: '2026-12-01'
+config-version: '2026-12-12'
 prefix: '<dark_gray>[<red>EasySpawners</red><dark_gray>] <gray>'
 no-permission: '<red>Dazu hast du keine Berechtigung.'
 not-ready: '<yellow>Die Speicherung ist noch nicht bereit. Bitte kurz warten.'
@@ -15,6 +15,7 @@ silk-required: '<yellow>Du brauchst eine Spitzhacke mit Behutsamkeit.'
 stack-full: '<yellow>Dieser Stack hat sein Limit erreicht.'
 wrong-type: '<yellow>Du kannst nur Spawner desselben Typs zusammenfassen.'
 empty: '<gray>Der Speicher ist leer.'
+loot-unavailable: '<gray>Diese Lootart ist inzwischen aufgebraucht.'
 inventory-full: '<yellow>Dein Inventar hat keinen passenden freien Platz.'
 transferred: '<green><amount> Items ausgegeben. Übriger Loot bleibt gespeichert.'
 stacked: '<green><amount> Spawner hinzugefügt. Neuer Stack: <count>.'

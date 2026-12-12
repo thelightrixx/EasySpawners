@@ -55,6 +55,7 @@ class SpawnerSettingsTest {
     private final EasySpawnersPlugin plugin = mock(EasySpawnersPlugin.class);
     private final IoQueue io = mock(IoQueue.class);
     private final MysqlStore store = mock(MysqlStore.class);
+    private final EconomyGateway economy = mock(EconomyGateway.class);
     private final SpawnerItems items = mock(SpawnerItems.class);
     private final Settings settings = mock(Settings.class);
     private final Messages messages = mock(Messages.class);
@@ -104,7 +105,7 @@ class SpawnerSettingsTest {
                         plugin,
                         io,
                         store,
-                        mock(EconomyGateway.class),
+                        economy,
                         items,
                         messages,
                         new MysqlStore.Recovery(List.of(), List.of()));
@@ -114,6 +115,35 @@ class SpawnerSettingsTest {
     @AfterEach
     void cleanup() {
         bukkit.close();
+    }
+
+    @Test
+    void previewShowsOnlyApplicableAmountsWithoutStartingAnyPayments() {
+        var type =
+                new de.lightrixx.easyspawners.model.SpawnerType(
+                        "zombie",
+                        "ZOMBIE",
+                        "Zombie",
+                        BigDecimal.ONE,
+                        List.of(
+                                new de.lightrixx.easyspawners.model.SpawnerType.Loot(
+                                        "ROTTEN_FLESH", new BigDecimal("0.015"), 1)));
+        when(settings.types()).thenReturn(Map.of("zombie", type));
+        when(settings.decimals()).thenReturn(2);
+        when(settings.managerPercent()).thenReturn(33);
+        when(economy.format(any())).thenAnswer(call -> call.getArgument(0) + " Coins");
+        var trusted = before.trusted().iterator().next();
+        assertEquals(
+                new SpawnerManager.SalePreview("0.25 Coins", "0.25 Coins"),
+                manager.salePreview(before, ownerId).orElseThrow());
+        assertEquals(
+                new SpawnerManager.SalePreview("0.08 Coins", "0.17 Coins"),
+                manager.salePreview(before, trusted).orElseThrow());
+        assertTrue(manager.salePreview(before, UUID.randomUUID()).isEmpty());
+        assertTrue(manager.salePreview(before.withStock(Map.of()), ownerId).isEmpty());
+        assertTrue(manager.salePreview(before.withStock(Map.of("BONE", 1L)), ownerId).isEmpty());
+        verify(economy, never()).deposit(any(), any(), any(), any(), any());
+        verifyNoInteractions(io);
     }
 
     @Test
