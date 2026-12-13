@@ -140,10 +140,9 @@ kbd{font:500 11.5px/1 var(--mono);border:1px solid var(--line-2);border-bottom-w
 .brand small{font:400 14px/1 var(--font);letter-spacing:0;color:var(--chrome-dim);margin-left:1px}
 .ver{font:500 12px/1 var(--mono);color:var(--chrome-dim);border:1px solid var(--chrome-line);border-radius:var(--r-pill);padding:5px 8px}
 .header .grow{flex:1}
-.search-btn{display:flex;align-items:center;gap:10px;width:100%;max-width:440px;height:38px;padding:0 10px 0 15px;border:1px solid var(--search-line);border-radius:var(--r-pill);background:var(--search-bg);color:var(--chrome-dim);font-size:14.5px}
-.search-btn:hover,.search-btn:focus-visible{border-color:var(--focus);color:var(--chrome-hi)}
-.search-btn:focus-visible{outline-offset:3px}
-.search-btn .k{margin-left:auto;font:500 11.5px/1 var(--mono);color:var(--chrome-dim);border:1px solid var(--chrome-line);border-radius:var(--r-pill);padding:4px 7px;background:var(--chrome)}
+.search-btn{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border:0;border-radius:var(--r-m);background:transparent;color:var(--chrome-dim);font-size:14px}
+.search-btn:hover,.search-btn:focus-visible{background:var(--chrome-hover);color:var(--chrome-hi)}
+.search-btn .k{font:500 11px/1 var(--mono);border:1px solid var(--chrome-line);border-radius:5px;padding:4px 6px}
 .icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:var(--r-pill);border:0;background:transparent;color:var(--chrome-text)}
 .icon-btn:hover{background:var(--chrome-hover);color:var(--chrome-hi)}
 .icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -151,6 +150,10 @@ kbd{font:500 11.5px/1 var(--mono);border:1px solid var(--line-2);border-bottom-w
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:99;pointer-events:none}
 
 /* ---------- Layout ---------- */
+.sidebar-grip{user-select:none;position:fixed;inset:var(--header-h) auto 0 var(--sidebar-w);transform:translateX(-50%);z-index:12;width:12px;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+.sidebar-grip::before{content:"";width:4px;height:40px;border-radius:4px;background:var(--line-2)}
+.sidebar-grip:is(:focus-visible,:hover,.dragging)::before{background:var(--accent);height:64px}
+body:has(.sidebar-grip.dragging){cursor:col-resize;user-select:none}
 .shell{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr) var(--toc-w);padding-top:var(--header-h);min-height:100vh}
 main{min-width:0;padding:56px 56px 96px}
 main:focus-visible{outline:none}
@@ -160,12 +163,12 @@ main:focus-visible{outline:none}
 
 /* Seitenleiste */
 .sidebar{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));overflow-y:auto;padding:24px 14px 48px 14px;background:var(--chrome);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-right:1px solid var(--chrome-line);scrollbar-width:thin;scrollbar-color:var(--chrome-line-hover) transparent}
-.sidebar .nav-group{margin:0 0 12px;background:none;border:0;border-radius:0;overflow:visible}
+.sidebar .nav-group{margin:0 0 6px;background:none;border:0;border-radius:0;overflow:visible}
 .sidebar .nav-group summary{padding:10px 12px;font:500 14px/1.4 var(--display);color:var(--chrome-hi);border:0}
 .sidebar .nav-group summary:hover{background:var(--chrome-hover);border-radius:var(--r-m)}
 .sidebar .nav-group summary::after{width:6px;height:6px}
 .sidebar .nav-group>div{padding:0 0 4px}
-.nav-group a{display:block;padding:6px 12px;margin:1px 0;border-radius:var(--r-pill);color:var(--chrome-text);font-size:14.5px;line-height:1.4}
+.nav-group a{display:block;padding:8px 12px 8px 22px;overflow-wrap:anywhere;margin:1px 0;border-radius:var(--r-pill);color:var(--chrome-text);font-size:14.5px;line-height:1.4}
 .nav-group a:hover{background:var(--chrome-hover);color:var(--chrome-hi)}
 .nav-group a[aria-current="page"]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-ink);font-weight:500}
 .nav-group a[aria-current="page"]:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
@@ -210,7 +213,7 @@ main:focus-visible{outline:none}
 #changelogCount{grid-area:1/2;text-align:right;font-variant-numeric:tabular-nums}
 #changelogFilterHint{grid-column:1/-1}
 #changelogVersions .callout.note{font-size:14px;line-height:1.55}
-.page h2.cl-entry{display:flex;align-items:baseline;gap:12px;margin:36px 0 6px;padding-top:30px;border-top:1px solid var(--line-2);break-after:avoid}
+.page h2.cl-entry{display:flex;align-items:center;gap:12px;margin:36px 0 6px;padding-top:30px;border-top:1px solid var(--line-2);break-after:avoid}
 .page h2.cl-entry:first-of-type{margin-top:28px;padding-top:0;border-top:0}
 .cl-ver{flex:none;padding:4px 11px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent-ink);font:600 13px/1.45 var(--mono);letter-spacing:0}
 .cl-title{font:650 22px/1.32 var(--display);letter-spacing:-.025em}
@@ -230,7 +233,7 @@ main:focus-visible{outline:none}
 .page .cl-details.cl-archiv:not([open]){background:transparent}
 #changelogVersions h3{margin-top:20px;font-size:16px}
 @container (max-width:540px){
-  .page h2.cl-entry{flex-direction:column;gap:9px}
+  .page h2.cl-entry{flex-direction:column;align-items:flex-start;gap:8px}
   .cl-title{font-size:20px}
   .command-filter-row{flex-direction:column}
   .command-filter-row input{flex:auto;width:100%}
@@ -258,22 +261,23 @@ main:focus-visible{outline:none}
 .page li{margin:6px 0}
 .page li::marker{color:var(--text-3)}
 .page strong{font-weight:600}
-.page :is(p,li,td,dd,.wk-note,.wk-hint) a{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:3px;text-decoration-thickness:1px}
-.page :is(p,li,td,dd,.wk-note) a:hover{text-decoration-color:currentColor}
-.page :is(p,li,td,dd,.wk-note) a:has(>code){text-decoration:none}
+.page :is(p,li,td,dd,.wk-note,.wk-hint) a{font-weight:550;overflow-wrap:anywhere}
+.page :is(p,li,td,dd,.wk-note,.wk-hint) a:hover{background:var(--accent-soft);border-radius:4px}
+.page :is(p,li,dd,summary,.wk,.cmd-card,.card,.hero),.page-toc,.toc,.foot,.results{overflow-wrap:anywhere}
 .page a>code{color:var(--link)}
 .anchor{position:relative}
 .anchor .hash{position:absolute;left:-1.15em;top:0;opacity:0;color:var(--text-3);font-weight:400;text-decoration:none!important;padding-right:6px}
 .anchor:hover .hash,.anchor .hash:focus{opacity:1}
 code{font:450 .86em var(--mono);background:var(--ic-bg);border-radius:5px;padding:.14em .42em;color:var(--ic-text);white-space:nowrap}
 pre code{background:none;padding:0;white-space:pre;font-size:inherit;color:inherit}
-.page :is(p,li,dd,.callout,.wk-note) code{white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page :is(p,li,dd,.callout,.wk-note) code{white-space:normal;overflow-wrap:anywhere;-webkit-box-decoration-break:slice;box-decoration-break:slice}
 
 /* ---------- Code ---------- */
 .code,.wk-out{background:var(--code-bg);border:1px solid var(--code-line);border-radius:var(--r-m);margin:18px 0 22px;overflow:hidden}
 .code-head{background:var(--code-head);display:flex;align-items:center;justify-content:space-between;min-height:38px;padding:4px 6px 4px 16px;border-bottom:1px solid var(--code-line);font-size:12.5px;color:var(--code-dim)}
 .copy{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:var(--r-pill);padding:5px 9px;color:var(--code-dim);font-size:12.5px}
-.copy:hover,.copy:focus-visible{background:var(--hover);color:var(--code-text)}
+.copy:enabled:is(:hover,:focus-visible){background:var(--hover);color:var(--code-text)}
+.copy:disabled{opacity:.55;cursor:not-allowed}
 .copy.done{color:var(--tok-str)}
 .copy svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .code pre,.wk-out pre{margin:0;padding:16px 18px;overflow-x:auto;font:400 13.5px/1.75 var(--mono);color:var(--code-text);tab-size:2}
@@ -283,11 +287,23 @@ pre code{background:none;padding:0;white-space:pre;font-size:inherit;color:inher
 /* ---------- Tabellen ---------- */
 .tbl{overflow-x:auto;margin:20px 0 26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-m)}
 .tbl table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
-.tbl th{text-align:left;font-weight:600;font-size:13.5px;color:var(--text-2);background:var(--surface-2);padding:10px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th{text-align:left;font-weight:600;font-size:13.5px;color:var(--text-2);background:var(--surface-2);padding:10px 16px;border-bottom:1px solid var(--line)}
 .tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tbody tr:hover td{background:color-mix(in srgb,var(--surface-2) 55%,transparent)}
-.tbl td code{white-space:nowrap}
+.tbl td code{white-space:normal;overflow-wrap:anywhere}
+.tbl td:first-child{min-width:10em}
+@media screen{
+  @container (max-width:560px){
+    .tbl .stack-table,.stack-table :is(tbody,tr,td){display:block;min-width:0}
+    .stack-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .tbl .stack-table td{padding:4px 14px;border:0;min-width:0}
+    .tbl .stack-table td:first-child{padding-block:10px;margin-bottom:5px;background:var(--surface-2);font-weight:600}
+    .tbl .stack-table td:last-child{padding-bottom:14px}
+    .stack-table tr+tr{border-top:1px solid var(--line-2)}
+    .stack-table td[data-label]::before{content:attr(data-label);font-size:13px;font-weight:550;color:var(--text-3);margin-right:8px}
+  }
+}
 .tbl td:first-child{font-weight:500}
 .tbl td:first-child code{font-weight:450}
 .command-tools{margin:20px 0}
@@ -372,7 +388,7 @@ details>div{padding:14px 18px 2px}
 .pager a.next{text-align:right;grid-column:2}
 .pager a.prev{grid-column:1}
 
-/* Start: Bann-Screen */
+/* Einstieg */
 .hero{display:grid;gap:28px;margin-bottom:34px}
 .hero .lead{margin-bottom:0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
@@ -381,17 +397,14 @@ details>div{padding:14px 18px 2px}
 .hero-action.primary{background:var(--accent);color:var(--on-accent)}
 .hero-action.primary:is(:hover,:focus-visible){background:var(--accent-hover)}
 .hero-action svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hero-art{align-self:start;justify-self:center;width:100%;max-width:340px;border-radius:var(--r-l);background:var(--mc-bg);border:1px solid var(--code-line);padding:22px 20px 16px;font:400 13px/1.7 var(--mono);color:#aaa;text-align:center;box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
-.hero-art .bs-title{color:#ff5555;font-weight:700;margin-bottom:12px}
-.hero-art .bs-row{white-space:nowrap}
-.hero-art .bs-row b{color:#fff;font-weight:400}
-.hero-art .bs-chat{margin-top:18px;padding-top:12px;border-top:1px solid #1d2530;text-align:left;font-size:12px;line-height:1.6}
-.hero-art .bs-chat i{font-style:normal;color:#7a7a7a}
-.hero-art .bs-chat em{font-style:normal;color:#ff5555}
-.hero-art .bs-chat b{font-weight:400;color:#fff}
-.hero-art .project-emblem{display:block;width:112px;height:112px;margin:16px auto}
+.hero-art{align-self:center;justify-self:center;width:100%;max-width:340px;margin:0;padding:16px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);color:var(--text);text-align:center}
+.hero-art svg{display:block;width:100%;height:auto;font:550 14px var(--font);fill:currentColor}
+.hero-art .diagram-key{fill:var(--accent-ink);font-weight:700}
+.hero-art figcaption{font-size:13px;line-height:1.45;color:var(--text-2);margin-top:10px}
+.hero-copy{align-self:center;min-width:0}
+.page .doc-meta+h2{margin-top:32px}
 @container (min-width:560px){
-  .hero:has(>.hero-art){grid-template-columns:minmax(0,1fr) 244px}
+  .hero:has(>.hero-art){grid-template-columns:minmax(0,1fr) min(46%,310px)}
 }
 
 /* ---------- Suche ---------- */
@@ -474,12 +487,11 @@ details>div{padding:14px 18px 2px}
   @keyframes enterUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .page.active>:is(.crumb,h1){animation:enterUp .35s cubic-bezier(.16,1,.3,1)}
   .page.active .hero-copy h1,.page.active .hero .lead,.page.active .hero-actions,
-  .page.active .hero-art,.page.active .hero-art .bs-chat,.page.active .cards .card{
+  .page.active .hero-art,.page.active .cards .card{
     animation:enterUp .55s cubic-bezier(.16,1,.3,1) backwards;
   }
   .page.active .hero .lead{animation-delay:.07s}
   .page.active .hero-actions,.page.active .hero-art{animation-delay:.14s}
-  .page.active .hero-art .bs-chat{animation-delay:.28s}
   .page.active .cards .card{animation-delay:.20s}
   .page.active .cards .card:nth-child(2){animation-delay:.26s}
   .page.active .cards .card:nth-child(3){animation-delay:.32s}
@@ -550,20 +562,27 @@ details>div{padding:14px 18px 2px}
 @media (max-width:860px){
   :root{--header-h:56px}
   .menu-btn{display:inline-grid}
+  .sidebar-grip{display:none}
+  body:not(.nav-open) .sidebar{visibility:hidden}
+  .nav-group a{padding-block:11px}
+  .nav-group summary{min-height:44px}
   .shell{grid-template-columns:minmax(0,1fr)}
-  .sidebar{position:fixed;left:0;top:var(--header-h);bottom:0;width:min(86vw,320px);height:auto;z-index:60;transform:translateX(-102%);border-right:1px solid var(--chrome-line)}
+  .sidebar{position:fixed;left:0;top:var(--header-h);bottom:0;width:min(calc(100vw - 32px),320px);height:auto;z-index:60;transform:translateX(-102%);border-right:1px solid var(--chrome-line)}
   body.nav-open .sidebar{transform:none}
   .scrim{display:block;position:fixed;inset:var(--header-h) 0 0 0;background:rgba(6,9,13,.55);z-index:55;opacity:0;pointer-events:none}
   body.nav-open .scrim{opacity:1;pointer-events:auto}
   main{padding:32px 20px 72px}
   .page h1{font-size:31px}
-  .page :is(p,li,dd,.callout,.wk-note) code{-webkit-box-decoration-break:slice;box-decoration-break:slice}
   .page h2{font-size:22px;margin-top:48px}
   .lead{font-size:17.5px}
   .header{padding:0 12px;gap:8px}
-  .header .grow,.brand small,.ver{display:none}
-  .search-btn{max-width:none;flex:1;width:auto}
-  .search-btn .k{display:none}
+  .brand small,.search-btn .k{display:none}
+  .brand{gap:7px;padding-right:0}
+  .ver{font-size:11px;padding:4px 6px}
+  .search-btn{justify-content:center;gap:0;padding:0;width:38px;font-size:0}
+  .search-btn svg{width:18px;height:18px}
+  .hero-actions{margin-top:16px}
+  .page[data-id="ueberblick"] h1{font-size:clamp(24px,6.6vw,31px)}
   .cards,.pager{grid-template-columns:1fr}
   .pager a.next,.pager a.prev{grid-column:auto}
   .cmd-card>header{padding:18px 18px 2px 22px}
@@ -573,13 +592,21 @@ details>div{padding:14px 18px 2px}
 }
 
 @media (max-width:410px){
-  .header{gap:4px;padding-inline:8px}
-  .search-btn{flex:0 0 38px;margin-left:auto;justify-content:center;gap:0;padding:0;font-size:0}
+  .header{gap:4px;padding-inline:6px}
+  .brand{font-size:15px}
+  .brand .mark{width:23px;height:23px}
+  .hero-action{flex:1 0 auto;padding-inline:14px}
+}
+@media (max-width:359px){
+  .brand .mark{display:none}
+  .header{gap:2px}
+  .header :is(.icon-btn,.search-btn){width:34px}
+  .ver{border:0;padding-inline:2px}
 }
 
 /* ---------- Druck ---------- */
 @media print{
-  .header,.sidebar,.toc,.page-toc,.pager,.copy,.wk,.scrim,#progress,.hero-actions,.command-tools,#commandEmpty,#changelogEmpty,.hash{display:none!important}
+  .header,.sidebar,.sidebar-grip,.overlay,.toc,.page-toc,.pager,.copy,.wk,.scrim,#progress,.hero-actions,.command-tools,#commandEmpty,#changelogEmpty,.hash{display:none!important}
   .card,.cmd-card{box-shadow:none}
   .shell{display:block;padding:0}
   main{padding:0}
@@ -595,7 +622,9 @@ details>div{padding:14px 18px 2px}
   .code pre span,.mc span{color:#000!important}
   .code pre{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere}
   .tbl{overflow:visible}
-  .tbl table{min-width:0}
+  .tbl table,.tbl td:first-child{min-width:0}
+  .tbl :is(th,td){padding:6px;font-size:10pt}
+  .hero-art,.card,.hero-art figcaption,.card span,.diagram-key{background:white;color:black;--accent-ink:#111;--accent-soft:#eee;--surface-2:#eee}
   .tbl :is(th,td) code{white-space:normal;overflow-wrap:anywhere}
   .tbl,.tbl th,.tbl td,details,details summary,.cmd-card,.callout{background:#fff!important;color:#000!important;border-color:#999!important}
   .cl-highlights li,.cl-details{background:#fff!important;color:#000!important;border-color:#999!important}
@@ -662,123 +691,81 @@ details>div{padding:14px 18px 2px}
 
   <main id="main" tabindex="-1">
 
-<!-- =============================== START =============================== -->
-
-<section class="page" data-id="ueberblick" data-anchor-aliases="finden-platzieren-sammeln: funktionsumfang:funktionen" data-group="Start" data-title="Überblick und Wegweiser">
+<section class="page" data-id="ueberblick" data-anchor-aliases="finden-platzieren-sammeln: funktionsumfang:funktionen einstieg-nach-aufgabe:was-moechtest-du-tun" data-group="Einstieg" data-title="Überblick">
 <h1>EasySpawners Handbuch</h1>
-<p class="lead">EasySpawners lässt normale Spawner virtuellen Loot erzeugen. Du kannst ihn im Menü verkaufen oder als Item entnehmen. Auszahlungen laufen direkt über EconomySystem.</p>
-<div class="hero"><div class="hero-copy"><p><strong>Finden. Platzieren. Sammeln.</strong></p><p>Mehrere Spawner desselben Typs lassen sich in einem Block zusammenfassen und gemeinsam verwalten. Physische Mobs entstehen dabei nicht.</p><div class="hero-actions"><a class="hero-action primary" href="#/installation">Installation starten</a><a class="hero-action" href="#/schnellstart">Erste Schritte</a></div></div><div class="hero-art"><svg viewBox="0 0 244 214" role="img" aria-label="Ein Stack sammelt virtuellen Loot"><rect x="29" y="15" width="164" height="164" rx="20" fill="var(--surface-2)" stroke="var(--line-2)" stroke-width="3"/><path d="M29 58h164M29 97h164M29 136h164M70 15v164M111 15v164M152 15v164" stroke="var(--line-2)" stroke-width="3"/><use href="#spawner-logo" transform="translate(82 69) scale(1.8125)"/><rect x="115" y="153" width="106" height="41" rx="10" fill="var(--surface)" stroke="var(--line-2)"/><text x="168" y="179" text-anchor="middle" fill="var(--text)" font-family="system-ui" font-size="17">64 × Spawner</text></svg></div></div>
-<p class="doc-meta">Handbuchstand · <time datetime="2026-12-12">12.12.2026</time> · <a href="#/changelog/v0-5-2">v0.5.2</a> · Paper/Purpur</p>
-<!-- SHARED:overview-cards -->
-<h2 data-anchor="was-moechtest-du-tun">Was möchtest du tun?</h2>
-<div class="cards">
-  <a class="card" href="#/installation"><b>Zum ersten Mal einrichten</b><span>Voraussetzungen, passende JARs und den ersten Start prüfen.</span></a>
-  <a class="card" href="#/schnellstart"><b>Die ersten Schritte machen</b><span>Ein Beispiel durchspielen und das Ergebnis im Spiel prüfen.</span></a>
-  <a class="card" href="#/befehle"><b>Einen Befehl nachschlagen</b><span>Syntax, Rechte, Aliase und Beispiele finden.</span></a>
-  <a class="card" href="#/config-uebersicht"><b>Eine Einstellung ändern</b><span>Die zuständige Datei und die richtige Übernahme der Änderung finden.</span></a>
-  <a class="card" href="#/betrieb"><b>Aktualisieren oder sichern</b><span>Updates vorbereiten, Daten sichern und einen Stand wiederherstellen.</span></a>
-  <a class="card" href="#/fehlerbehebung"><b>Ein Problem lösen</b><span>Symptome eingrenzen und die passende Prüfung durchführen.</span></a>
+<p class="lead">Ein platzierter Spawner sammelt Beute im Speicher. Du kannst sie verkaufen oder als Items mitnehmen.</p>
+<div class="hero">
+  <div class="hero-copy">
+    <p>Baue einen Spawner mit einer Behutsamkeits-Spitzhacke ab und platziere ihn neu. Bleib in der Nähe. Ein Rechtsklick öffnet das Menü mit deinem Vorrat.</p>
+    <div class="hero-actions">
+      <a class="hero-action primary" href="#/schnellstart">Erster Verkauf</a>
+      <a class="hero-action" href="#/balancing">Ertrag berechnen</a>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <svg viewBox="0 0 260 170" role="img" aria-label="1 aktive Stunde · Ø 60 × Verrottetes Fleisch · 60 × 0,15 = 9,00"><rect x="8" y="3" width="244" height="42" rx="7" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="130" y="29" text-anchor="middle" font-size="14">1 aktive Stunde</text><rect x="8" y="64" width="244" height="42" rx="7" fill="var(--surface-2)" stroke="var(--line-2)"/><text x="130" y="90" text-anchor="middle" font-size="14">Ø 60 × Verrottetes Fleisch</text><rect x="8" y="125" width="244" height="42" rx="7" fill="var(--accent-soft)" stroke="var(--accent-ink)"/><text x="130" y="151" text-anchor="middle" font-size="16" class="diagram-key">60 × 0,15 = 9,00</text><path d="M130 45v15m-4-4 4 4 4-4m-4 50v15m-4-4 4 4 4-4" stroke="var(--text-3)" stroke-width="2" fill="none"/></svg>
+    <figcaption>Beispiel für einen Zombie-Spawner bei voller Aktivität und Standardpreisen. Der Verkauf erfolgt im Menü.</figcaption>
+  </figure>
 </div>
-<!-- /SHARED:overview-cards -->
+<p class="doc-meta">Handbuchstand · <time datetime="2026-12-13">13.12.2026</time> · <a href="#/changelog/v0-5-2">v0.5.2</a> · Paper/Purpur</p>
+<h2 data-anchor="was-moechtest-du-tun">Im Spiel</h2>
+<div class="cards">
+  <a class="card" href="#/produktion"><b>Der Speicher bleibt leer</b><span>Prüfe Abstand, Pause und Platz im Speicher.</span></a>
+  <a class="card" href="#/gui"><b>Nur Knochen mitnehmen</b><span>Wähle die Beute und die Menge im Menü.</span></a>
+  <a class="card" href="#/besitz"><b>Zugriff erlauben</b><span>Entscheide, ob jemand mitverwalten oder den ganzen Spawner übernehmen soll.</span></a>
+  <a class="card" href="#/economy"><b>Wer bekommt das Geld?</b><span>Rechne nach, wie der Verkaufserlös aufgeteilt wird.</span></a>
+</div>
+<h2 data-anchor="funktionen">Server einrichten</h2>
+<p>Die <a href="#/installation">Installation</a> zeigt, welche Dateien du brauchst. Danach kannst du <a href="#/rechte">Rechte vergeben</a> und die <a href="#/config-uebersicht">Einstellungen anpassen</a>.</p>
+<h2 data-anchor="wo-finde-ich-was">Schnellzugriff</h2>
+<p><a href="#/befehle">Befehle</a> · <a href="#/speicher">Daten und Backups</a> · <a href="#/changelog">Changelog</a> · <a href="#/fehlerbehebung">Fehler beheben</a></p>
 <!-- SHARED:navigation-help -->
 <h2 data-anchor="navigation-und-suche">Navigation und Suche</h2>
-<p>Links stehen die Themen nach Aufgaben. Öffne eine Gruppe, um ihre Kapitel zu sehen. Rechts findest du die Abschnitte der aktuellen Seite; auf schmalen Bildschirmen stehen sie unter der Einleitung. Die Menütaste öffnet dort die Navigation.</p>
-<p>Mit <kbd>Strg</kbd> + <kbd>K</kbd>, auf macOS <kbd>⌘</kbd> + <kbd>K</kbd>, oder <kbd>/</kbd> öffnest du die Suche. Sie findet auch Befehle, Berechtigungen und Konfigurationsschlüssel. <kbd>Esc</kbd> schließt sie. Das <code>#</code> an einer Überschrift verlinkt direkt auf den Abschnitt.</p>
-<p>Die <a href="#/befehle">Befehlsreferenz</a> und der <a href="#/changelog">Changelog</a> haben eigene Filter. Der Farbschalter in der Kopfzeile wechselt zwischen System, Hell und Dunkel.</p>
+<p>Mit der Lupe, <kbd>/</kbd> oder <kbd>Strg</kbd> + <kbd>K</kbd> (Mac <kbd>⌘</kbd> + <kbd>K</kbd>) suchst du auch nach Befehlen und Rechten. <kbd>Esc</kbd> schließt die Suche. Der Farbschalter wechselt zwischen Hell und Dunkel.</p>
+<p>Am Handy öffnet die Menütaste die Kapitel. Am Rechner kannst du den rechten Rand der Seitenleiste ziehen oder mit den Pfeiltasten verschieben. Ein Doppelklick oder <kbd>Enter</kbd> stellt die ursprüngliche Breite wieder her.</p>
 <!-- /SHARED:navigation-help -->
-<h2 data-anchor="funktionen">Was EasySpawners kann</h2>
-<ul>
-  <li><strong>Produktion:</strong> <a href="#/produktion">Gleiche Spawner zusammenfassen und virtuellen Loot ohne physische Mobs erzeugen.</a></li>
-  <li><strong>Bedienung:</strong> <a href="#/gui">Loot im Menü verkaufen oder entnehmen und Spawner mit Mitverwaltern teilen.</a></li>
-  <li><strong>Wirtschaft:</strong> <a href="#/economy">MySQL, Instanzkennung und direkte Auszahlungen über EconomySystem einrichten.</a></li>
-</ul>
-<!-- SHARED:wayfinder -->
-<h2 data-anchor="wo-finde-ich-was">Wo finde ich was?</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Aufgabe</th><th scope="col">Einstieg</th></tr></thead>
-  <tbody>
-    <tr><td>Einrichten</td><td><a href="#/installation">Installation</a> und <a href="#/schnellstart">Schnellstart</a>.</td></tr>
-    <tr><td>Nachschlagen</td><td><a href="#/befehle">Befehlsreferenz</a>, <a href="#/rechte">Berechtigungen</a> und <a href="#/config-uebersicht">Dateien und Zuständigkeiten</a>.</td></tr>
-    <tr><td>Betreiben</td><td><a href="#/speicher">Speicherung und Sicherungen</a>, <a href="#/betrieb">Betrieb und Updates</a> und <a href="#/changelog">Changelog</a>.</td></tr>
-    <tr><td>Hilfe finden</td><td><a href="#/fehlerbehebung">Fehlerbehebung</a> und <a href="#/faq">häufige Fragen</a>.</td></tr>
-    <tr><td>Am Projekt arbeiten</td><td><a href="#/projektstandard">Entwicklung</a> und <a href="#/lizenz">Lizenzen</a>.</td></tr>
-  </tbody>
-</table></div>
-<h2 data-anchor="einstieg-nach-aufgabe">Einstieg nach Aufgabe</h2>
-<ul>
-  <li><strong>Administration:</strong> <a href="#/installation">installieren und prüfen</a> → <a href="#/rechte">Rechte vergeben</a> → <a href="#/config-uebersicht">Einstellungen pflegen</a> → <a href="#/betrieb">Updates und Sicherungen vorbereiten</a>.</li>
-  <li><strong>Benutzung:</strong> <a href="#/schnellstart">ein Beispiel durchspielen</a> → <a href="#/befehle">Befehle nachschlagen</a> → <a href="#/faq">offene Fragen klären</a>.</li>
-</ul>
-<!-- /SHARED:wayfinder -->
 <!-- SHARED:offline-help -->
 <h2 data-anchor="offline">Offline lesen und drucken</h2>
-<p>Öffne <code>docs/index.html</code> direkt im Browser. Inhalte, Suche, Schriften und interaktive Beispiele sind in der Datei enthalten und funktionieren ohne Server oder Internet. Beispiele führen keine Befehle auf deinem Server aus. Downloads, GitHub und externe Referenzen benötigen eine Verbindung.</p>
-<p>Die Druckfunktion des Browsers gibt das ganze Handbuch aus, öffnet Detailabschnitte und hebt aktive Befehls- und Changelogfilter für den Druck auf. Über den Druckdialog kannst du das Handbuch als PDF speichern. Die Filtereinstellungen werden nach dem Druck wiederhergestellt.</p>
+<p>Öffne <code>docs/index.html</code> im Browser. Suche und Beispiele funktionieren offline. Externe Links und Downloads brauchen Internet. Beim Drucken erhältst du alle Kapitel mit aufgeklappten Details und ungefilterten Tabellen.</p>
 <!-- /SHARED:offline-help -->
 </section>
 
-<section class="page" data-id="installation" data-group="Start" data-title="Installation"><h1>Installation</h1><div class="callout note"><p>Ab v0.3.1: genau eine Variante wählen. <code>EasySpawners-v0.5.2-paper-1.21.jar</code> für Paper/Purpur 1.21.8 mit Java 21 oder <code>EasySpawners-v0.5.2-paper.jar</code> für Paper/Purpur 26.1 mit Java 25. Plugin-Abhängigkeiten müssen ebenfalls zur Serverversion passen. Beide Varianten werden separat gebaut und geprüft.</p></div><p class="lead">Eine Paper-JAR, eine MySQL-Datenbank und EconomySystem. Jeder Paper-Server erhält eine eigene Instanzkennung.</p>
-<h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
-  <tbody>
-    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/EasySpawners-v0.5.2-paper-1.21.jar"><code>EasySpawners-v0.5.2-paper-1.21.jar</code></a></td></tr>
-    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/EasySpawners-v0.5.2-paper.jar"><code>EasySpawners-v0.5.2-paper.jar</code></a></td></tr>
-  </tbody>
-</table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Server</td><td>Paper/Purpur 1.21.8 oder 26.1; getrennte API-Builds für beide Varianten.</td></tr><tr><td>Java</td><td>Java 21 für Paper 1.21.8; Java 25 für Paper 26.1. Build mit JDK 25 auf Bytecode-Ziel 21.</td></tr><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Die installierte EconomySystem-Version bestimmt zusätzlich ihre eigene Paper-Mindestversion. Die API-Compile-Prüfung bestätigt keine Laufzeitkompatibilität aller Kombinationen.</p>
-<h2 data-anchor="einrichtung">Einrichtung</h2><ol><li><strong>Dateien ablegen</strong>Lege die zu deinem Server passende EasySpawners-JAR und EconomySystem in <code>plugins/</code>.</li><li><strong>Konfiguration erzeugen</strong>Starte einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen die fünf Dateien. Ohne passende Datenbank kann dieser Start mit einer Diagnose enden.</li><li><strong>MySQL konfigurieren</strong>Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen werden automatisch angelegt.</li><li><strong>Normal neu starten</strong>Prüfe Startbanner und Bereitschaftsmeldung, dann <code>/easyspawners version</code> und <code>/easyspawners diagnostics</code>.</li></ol>
-<h2 data-anchor="verbindung">Verbindung</h2><pre data-lang="yaml" data-file="config/general.yml (Auszug)">speicher:
-  typ: mysql
-  mysql:
-    host: 127.0.0.1
-    port: 3306
-    datenbank: easyspawners
-    benutzer: easyspawners
-    passwort: 'DEIN_PASSWORT'
-    use-ssl: false
-    pool-max: 4</pre><p>Der Datenbankbenutzer benötigt Lesen, Einfügen, Ändern, Löschen und das Anlegen der Tabellen im EasySpawners-Schema. Spätere Schemaänderungen können weitere DDL-Rechte erfordern.</p>
-<h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen <a href="#/entwicklung">isolierten Testserver</a>.</p>
-<h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
-<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
-<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.2-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
-<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
-<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.2-paper.jar
-Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
-<h3 data-anchor="linux">Linux</h3>
-<pre data-lang="shell">sha256sum EasySpawners-v0.5.2-paper.jar
-cat SHA256SUMS.txt</pre>
-<h3 data-anchor="macos">macOS</h3>
-<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.2-paper.jar
-cat SHA256SUMS.txt</pre>
-<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
+<section class="page" data-id="schnellstart" data-group="Einstieg" data-title="Erste Schritte"><h1>Erste Schritte</h1><p class="lead">So verkaufst du zum ersten Mal Beute aus einem Zombie-Spawner.</p>
+<ol class="steps">
+  <li><strong>Spawner abbauen</strong>Schaffe Platz im Inventar. Baue einen natürlichen Zombie-Spawner mit einer Spitzhacke mit Behutsamkeit ab. Ein Trial-Spawner eignet sich dafür nicht.</li>
+  <li><strong>Neu platzieren</strong>Setze den Spawner am gewünschten Ort. Erst jetzt gehört er dir und kann Beute sammeln.</li>
+  <li><strong>In der Nähe bleiben</strong>Bleib im Aktivierungsradius von standardmäßig 16 Blöcken. Im Speicher sammelt sich nach und nach verrottetes Fleisch. Es erscheinen keine Zombies.</li>
+  <li><strong>Verkaufen</strong>Öffne das Menü per Rechtsklick mit leerer Hand. Bewege den Mauszeiger über „Alles verkaufen“, prüfe den Betrag und klicke zum Verkauf.</li>
+</ol>
+<p>Der Speicher ist noch leer? <a href="#/produktion">Prüfe die Produktionsbedingungen</a>. Wenn du die Beute behalten willst, kannst du sie auch <a href="#/gui">ins Inventar nehmen</a>.</p>
+<h2 data-anchor="mitverwalter">Gemeinsam spielen</h2>
+<p><a href="#/besitz">Gib den Spawner für andere frei</a>, wenn sie mitverkaufen und ihn auch abbauen dürfen.</p>
+<h2 data-anchor="umziehen">Umziehen</h2>
+<p>Leere vor dem <a href="#/stacking">Abbau</a> den Speicher. Wer den Spawner neu platziert, wird Besitzer.</p>
+<h2 data-anchor="uebersicht-und-uebergabe">Besitzer wechseln</h2>
+<p>Für eine <a href="#/besitz/uebersicht-und-uebergabe">Übergabe samt Beute</a> lässt du den Block stehen.</p>
+<h2 data-anchor="namen-und-pausen">Spawner wiederfinden</h2>
+<p>Öffne <code>/es menu</code>. Du kannst deine Spawner <a href="#/besitz/namen-und-pausen">benennen und pausieren</a>.</p>
 </section>
 
-<section class="page" data-id="schnellstart" data-group="Start" data-title="Schnellstart"><h1>Schnellstart</h1><p class="lead">So wird aus einem gefundenen Naturspawner deine erste Einnahmequelle.</p>
-<ol class="steps"><li><strong>Spawner finden</strong>Ein unplatzierter Naturspawner produziert noch nichts.</li><li><strong>Mit Behutsamkeit abbauen</strong>Nutze eine Behutsamkeits-Spitzhacke und ausreichend Inventarplatz.</li><li><strong>Am Wunschort platzieren</strong>Du wirst Besitzer. Ein Spieler in Reichweite und ein geladener Chunk aktivieren die Produktion.</li><li><strong>Rechtsklick: GUI</strong>Verkaufe den Bestand oder entnimm als Besitzer echte Items.</li><li><strong>Stack vergrößern</strong>Rechtsklick mit gleichem Spawner-Item fügt eines hinzu, schleichend den möglichen Handbestand.</li></ol>
-<h2 data-anchor="mitverwalter">Mitverwalter</h2><p>Sieh den Spawner aus höchstens sechs Blöcken Entfernung an: <code>/easyspawners trust Spielername</code>. Mit <code>untrust</code> entfernst du die Freigabe. Nur der Besitzer ändert Freigaben.</p><div class="callout"><div><strong class="ttl">Was eine Freigabe erlaubt</strong><p>Mitverwalter dürfen stacken, verkaufen und leere Spawner abbauen. Nur der Besitzer entnimmt oder verwirft physischen Loot. Vertraue deshalb nur Spielern, denen du auch den Spawner selbst anvertrauen möchtest.</p></div></div>
-<h2 data-anchor="umziehen">Umziehen</h2><p>Leere den Speicher. Normaler Abbau nimmt einen Spawner mit; schleichender Abbau den gesamten Stack. Beim Neuplatzieren wird der platzierende Spieler Besitzer.</p>
-<h2 data-anchor="uebersicht-und-uebergabe">Wiederfinden und übergeben</h2><pre data-lang="cmd">/easyspawners list
-/easyspawners transfer Alex</pre><p>Die Übersicht liest gespeicherte Spawner aus MySQL, zwölf pro Seite. Bei geladenen Spawnern ergänzt sie den aktuellen Arbeitsspeicherstand. Werte ungeladener Spawner sind der letzte gespeicherte Stand. Die Liste lädt keine Chunks und erzeugt keinen Loot.</p><p>Der Empfänger muss online sein, Spawner benutzen dürfen und innerhalb von 60 Sekunden am angebotenen Spawner <code>/easyspawners accept</code> eingeben. Beide Spieler müssen bei der Annahme noch höchstens acht Blöcke vom Spawner entfernt sein. Schutzplugins werden für beide erneut gefragt. Der Absender muss weiterhin Besitzer sein.</p><p>Die Übergabe umfasst den ganzen Stack, Loot und angespartes Guthaben. Alle bisherigen Freigaben werden entfernt; der neue Besitzer legt sie danach selbst fest. Offene Verkäufe, Itemvorgänge, ein veränderter Besitz-/Stack-/Freigabestand oder Speicherfehler verhindern die Übergabe. Produktion darf während eines Angebots weiterlaufen.</p>
-<h2 data-anchor="namen-und-pausen">Namen und Produktionspausen</h2>
-<pre data-lang="cmd">/easyspawners name Farm Nord
-/easyspawners production pause
-/easyspawners production resume
-/easyspawners menu Farm Nord</pre>
-<p>Sieh zum Benennen und Steuern deinen eigenen Spawner an. Namen erlauben 1–32 Buchstaben, Zahlen, Leerzeichen, Punkte, Unterstriche und Bindestriche. <code>/easyspawners name reset</code> entfernt den eigenen Namen. Eine Pause hält Loot, Bruchteilszähler und verbleibende Zykluszeit fest; Fortsetzen holt die Pause nicht nach.</p>
-<p>Das Übersichtsmenü zeigt 36 Spawner-Stacks pro Seite. Mit dem Kopfknopf wechselst du zwischen eigenen und freigegebenen Spawnern; der Uhrknopf aktualisiert die Seite. Die Suche vergleicht Namen und technische Typkennungen, etwa <code>zombie</code> oder <code>cave_spider</code>, ohne Beachtung der Großschreibung. Ein Klick nennt den Standort im Chat. Bist du höchstens acht Blöcke entfernt, kann der Klick nach erneuter Rechte- und Schutzprüfung auch das lokale Spawner-Menü öffnen.</p>
-</section>
-
-<section class="page" data-id="beschaffung" data-group="Spawner" data-title="Welt und Beschaffung"><h1>Welt und Beschaffung</h1><p class="lead">EasySpawners erkennt normale Spawner in neu erzeugten und bereits vorhandenen Chunks. Ungeladene Gebiete werden erst geprüft, wenn sie jemand lädt.</p>
+<section class="page" data-id="beschaffung" data-group="Im Spiel" data-title="Spawner finden"><h1>Spawner finden</h1><p class="lead">EasySpawners erkennt normale Spawner in neu erzeugten und bereits vorhandenen Chunks. Ungeladene Gebiete werden erst geprüft, wenn sie jemand lädt.</p>
 <h2 data-anchor="erkennung">Erkennung</h2><p>Eine begrenzte Warteschlange prüft Blockentitäten geladener Chunks. Dies gilt beim Start für bereits geladene Chunks und beim weiteren Laden oder Generieren. Alte ungeladene Spawner werden beim nächsten Chunkladen erkannt. MySQL speichert ihren Zustand; die Blockmarkierung dient der Identität.</p>
 <h2 data-anchor="profile">Profile</h2><div class="tbl"><table><thead><tr><th scope="col">Mobtyp</th><th scope="col">Profil-ID</th></tr></thead><tbody><tr><td>Zombie</td><td>zombie</td></tr><tr><td>Skelett</td><td>skeleton</td></tr><tr><td>Spinne</td><td>spider</td></tr><tr><td>Höhlenspinne</td><td>cave_spider</td></tr><tr><td>Lohe</td><td>blaze</td></tr><tr><td>Magmawürfel</td><td>magma_cube</td></tr><tr><td>Silberfischchen</td><td>silverfish</td></tr></tbody></table></div>
 <p>Trial-Spawner sind eigene Minecraft-Blöcke und werden nicht umgewandelt. Zusätzliche reguläre Mobtypen brauchen ein Profil. In aktivierten Welten werden physische Spawns aus regulären Spawnern grundsätzlich unterbunden.</p>
-<h2 data-anchor="naturspawner">Naturspawner</h2><p>Sie haben keinen Besitzer und produzieren nichts. Mit Behutsamkeit sind sie frei abbaubar. Das Platzieren eines EasySpawners-Items setzt den Besitzer. Unmarkierte Spawner-Items werden in aktivierten Welten nicht angenommen.</p>
+<h2 data-anchor="naturspawner">Naturspawner</h2><p>Sie haben keinen Besitzer und produzieren nichts. Zum Abbau brauchst du <code>easyspawners.mine</code>, eine Spitzhacke mit Behutsamkeit und Platz im Inventar. Auch der Gebietsschutz muss den Abbau erlauben. Das Platzieren eines EasySpawners-Items setzt den Besitzer. Unmarkierte Spawner-Items werden in aktivierten Welten nicht angenommen.</p>
 <h2 data-anchor="welten-und-schutz">Welten und Schutz</h2><p><code>general.worlds: []</code> aktiviert alle Welten. Eine Liste begrenzt die Funktion. Interaktion und Abbau berücksichtigen Bukkit-Schutzereignisse. Explosionen und Kolben geben Spawner nicht als kostenlose Items aus. Konkrete Claim-Plugins benötigen einen gemeinsamen Test.</p>
 </section>
 
-<section class="page" data-id="produktion" data-group="Spawner" data-title="Virtuelle Produktion"><h1>Virtuelle Produktion</h1><p class="lead">Spawner produzieren in Server-Ticks. Ihr Loot liegt zunächst im virtuellen Speicher und wird erst bei einer Entnahme zu echten Items.</p>
-<h2 data-anchor="aktivierung">Aktivierung</h2><ul><li>Der Spawner ist platziert und hat einen Besitzer.</li><li>Die Welt ist aktiviert und der Chunk geladen.</li><li>Ein Spieler außer einem Zuschauer befindet sich im Aktivierungsradius.</li><li>Der Speicher hat Platz und kein offener Vorgang sperrt den Spawner.</li><li>Der Besitzer hat die Produktion nicht ausdrücklich pausiert.</li></ul><p>Der Besitzer muss nicht selbst anwesend sein. Mehrere Spieler erhöhen die Rate nicht.</p>
-<h2 data-anchor="intervalle">Intervalle</h2><p>Ein gemeinsamer Scheduler prüft aktive Spawner einmal pro Sekunde. Ausgabecycles liegen standardmäßig zwischen 200 und 800 Ticks. Bruchteilszähler bewahren kleine Mengen. Die Gewichte des Lootprofils bestimmen die Itemauswahl.</p><p>Maßgeblich ist der konfigurierte durchschnittliche Stundenwert, keine unveränderte Vanilla-Mobdropmenge.</p>
+<section class="page" data-id="stacking" data-group="Im Spiel" data-title="Stapeln und abbauen"><h1>Stapeln und abbauen</h1><p class="lead">Du kannst Spawner desselben Typs in einem Block stapeln. Mit der Anzahl steigen Produktion und Speicherplatz.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Aktion</th><th scope="col">Bedienung</th></tr></thead><tbody><tr><td>Einen hinzufügen</td><td>Rechtsklick mit gleichem Spawner-Item.</td></tr><tr><td>Handbestand hinzufügen</td><td>Schleichender Rechtsklick mit gleichem Typ bis zum Limit.</td></tr><tr><td>Einen abbauen</td><td>Behutsamkeits-Spitzhacke.</td></tr><tr><td>Alle abbauen</td><td>Schleichend mit Behutsamkeits-Spitzhacke.</td></tr></tbody></table></div>
+<h2 data-anchor="grenzen">Grenzen</h2><p>Standardlimit: 64. Unterschiedliche Typen lassen sich nicht mischen. Es gibt keine Upgrades und kein automatisches Zusammenfassen benachbarter Blöcke. <code>general.stack-limit</code> ist konfigurierbar.</p>
+<h2 data-anchor="eigentum-und-bestand">Eigentum und Bestand</h2><p>Hinzufügen erhält Besitzer und Freigaben. Abbau benötigt leeren Lootspeicher, Rechte und genug Inventarplatz. Bei einer Teilentnahme bleiben die Freigaben des übrigen Stacks erhalten. Items tragen weder gefüllte Lootspeicher noch die früheren Freigaben mit.</p>
+<h2 data-anchor="konfigurationsaenderungen">Konfigurationsänderungen</h2><p>Ein kleineres Limit zerteilt bestehende Blöcke nicht automatisch. Teste veränderte Raten und Kapazitäten an einer Kopie. Entferne keine Lootart aus Profilen, solange sie noch in Speichern vorkommt.</p>
+</section>
+
+<section class="page" data-id="produktion" data-group="Im Spiel" data-title="Loot sammeln"><h1>Loot sammeln</h1><p class="lead">Ein Rechtsklick zeigt dir die gesammelte Beute. Erst wenn du sie entnimmst, entstehen Items. Solange der Speicher voll ist, kommt nichts mehr hinzu.</p>
+<h2 data-anchor="aktivierung">Aktivierung</h2><ul><li>Der Spawner ist platziert und hat einen Besitzer.</li><li>Die Welt ist aktiviert und der Chunk geladen.</li><li>Mindestens ein Spieler ist innerhalb von standardmäßig 16 Blöcken. Zuschauer zählen nicht.</li><li>Der Speicher hat Platz und kein offener Vorgang sperrt den Spawner.</li><li>Der Besitzer hat die Produktion nicht ausdrücklich pausiert.</li></ul><p>Der Besitzer muss nicht selbst anwesend sein. Mehrere Spieler erhöhen die Rate nicht.</p>
+<h2 data-anchor="intervalle">Intervalle</h2><p>Ein gemeinsamer Scheduler prüft aktive Spawner einmal pro Sekunde. Die Zeit zwischen zwei Ausgaben liegt standardmäßig zwischen 200 und 800 Ticks (10 bis 40 Sekunden bei 20 TPS). Bruchteile zählen für die nächste Ausgabe weiter. Die Gewichte des Lootprofils bestimmen die Itemauswahl.</p><p>Maßgeblich ist der konfigurierte durchschnittliche Stundenwert, keine unveränderte Vanilla-Mobdropmenge.</p>
 <h2 data-anchor="pause">Pause</h2><p>Entfernte Spieler, ungeladene Chunks und voller Speicher pausieren die Produktion. Offline-Zeit wird nicht nachberechnet. Unter 20 TPS läuft die Produktionszeit langsamer als reale Zeit.</p>
 <h2 data-anchor="kapazitaet">Kapazität</h2><p>Standardmäßig etwa acht aktive Stunden pro enthaltenem Spawner. Ganze Itemzahlen werden pro Einzelspawner aufgerundet; die Kapazität wächst mit dem Stack. Nach dem Leeren gibt es keinen rückwirkenden Ertrag für die Zeit mit vollem Speicher.</p>
 <h2 data-anchor="steuern-und-pruefen">Steuern und prüfen</h2>
@@ -787,14 +774,7 @@ cat SHA256SUMS.txt</pre>
 <p>Eine bestätigte Pause bleibt nach Chunkwechsel, Neustart und Besitzerübergabe erhalten. Verkauf und Entnahme sind während einer Pause weiter möglich. Bei vollständigem Abbau endet die Identität des platzierten Spawners: seine normalen Spawner-Items tragen Namen und Pausen nicht mit.</p>
 </section>
 
-<section class="page" data-id="stacking" data-group="Spawner" data-title="Stacking und Abbau"><h1>Stacking und Abbau</h1><p class="lead">Du kannst Spawner desselben Typs in einem Block stapeln. Mit der Anzahl steigen Produktion und Speicherplatz.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Aktion</th><th scope="col">Bedienung</th></tr></thead><tbody><tr><td>Einen hinzufügen</td><td>Rechtsklick mit gleichem Spawner-Item.</td></tr><tr><td>Handbestand hinzufügen</td><td>Schleichender Rechtsklick mit gleichem Typ bis zum Limit.</td></tr><tr><td>Einen abbauen</td><td>Behutsamkeits-Spitzhacke.</td></tr><tr><td>Alle abbauen</td><td>Schleichend mit Behutsamkeits-Spitzhacke.</td></tr></tbody></table></div>
-<h2 data-anchor="grenzen">Grenzen</h2><p>Standardlimit: 64. Unterschiedliche Typen lassen sich nicht mischen. Es gibt keine Upgrades und kein automatisches Zusammenfassen benachbarter Blöcke. <code>general.stack-limit</code> ist konfigurierbar.</p>
-<h2 data-anchor="eigentum-und-bestand">Eigentum und Bestand</h2><p>Hinzufügen erhält Besitzer und Freigaben. Abbau benötigt leeren Lootspeicher, Rechte und genug Inventarplatz. Bei einer Teilentnahme bleiben die Freigaben des übrigen Stacks erhalten. Items tragen weder gefüllte Lootspeicher noch die früheren Freigaben mit.</p>
-<h2 data-anchor="konfigurationsaenderungen">Konfigurationsänderungen</h2><p>Ein kleineres Limit zerteilt bestehende Blöcke nicht automatisch. Teste veränderte Raten und Kapazitäten an einer Kopie. Entferne keine Lootart aus Profilen, solange sie noch in Speichern vorkommt.</p>
-</section>
-
-<section class="page" data-id="gui" data-group="Bedienung" data-title="Menüs und Übersicht"><h1>Menüs und Übersicht</h1><p class="lead">Das Menü zeigt dir den gespeicherten Loot. Verkauf und Ausgabe als echte Items haben getrennte Knöpfe; die angezeigten Stacks lassen sich nicht frei verschieben.</p>
+<section class="page" data-id="gui" data-group="Im Spiel" data-title="Menüs und Entnahme"><h1>Menüs und Entnahme</h1><p class="lead">Das Menü zeigt dir den gespeicherten Loot. Verkauf und Ausgabe als echte Items haben getrennte Knöpfe; die angezeigten Stacks lassen sich nicht frei verschieben.</p>
 <h2 data-anchor="aufbau">Aufbau</h2><p>Das Menü hat 54 Plätze und zeigt bis zu 36 Loot-Anzeigestacks pro Seite. Pfeile wechseln die Seite. Angezeigte Items können nicht frei verschoben werden.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Knopf</th><th scope="col">Wirkung</th><th scope="col">Zugriff</th></tr></thead><tbody><tr><td>Alles verkaufen</td><td>Reserviert den Bestand und zahlt aus.</td><td>Besitzer und Mitverwalter</td></tr><tr><td>Ins Inventar entnehmen</td><td>Entnimmt die passende Menge; Rest bleibt gespeichert.</td><td>Besitzer</td></tr><tr><td>In die Welt auswerfen</td><td>Begrenzt physische Stacks am Block ausgeben.</td><td>Besitzer</td></tr><tr><td>Pfeile / Schließen</td><td>Seiten wechseln oder Menü schließen.</td><td>Besitzer und Mitverwalter</td></tr></tbody></table></div>
 <h2 data-anchor="lootart">Eine Lootart entnehmen</h2>
@@ -817,39 +797,47 @@ cat SHA256SUMS.txt</pre>
 <p>Der mittlere Kopfplatz des lokalen Menüs zeigt Name, Typ, Besitzer, Speicherfüllung in Items und Prozent, Verkaufswert, erwarteten Stundenwert und Produktionszustand. Links führt ein Buch zurück zur Übersicht. Rechts kann der Besitzer die Produktion pausieren oder fortsetzen; der Knopf fehlt ohne <code>easyspawners.configure</code>. Die Information aktualisiert sich alle zwei Sekunden.</p>
 </section>
 
-<section class="page" data-id="economy" data-group="Bedienung" data-title="EconomySystem und Auszahlungen"><h1>EconomySystem und Auszahlungen</h1><p class="lead">EasySpawners verwendet die öffentliche EconomyApi von EconomySystem. Vault oder ein anderes Economy-Plugin können diese Verbindung nicht ersetzen.</p>
-<h2 data-anchor="api">API</h2><p>Der ServicesManager liefert <code>de.Minefalo.economySystem.api.EconomyApi</code>. Ohne verbindlich veröffentlichtes Maven-API-Artefakt bindet der Adapter diese öffentliche Schnittstelle beim Start. Interne Economy-Dienste werden nicht aufgerufen.</p><p>Erforderlich ist <code>erstatten(UUID, UUID, String, BigDecimal, String, String)</code> mit dauerhafter Transaktions-ID und asynchronem Ergebnis. Ein inkompatibler Anbieter führt zu einer Startdiagnose. Quelle: <a href="https://github.com/minefalo/EconomySystem">minefalo/EconomySystem</a>.</p>
-<h2 data-anchor="verteilung">Verteilung</h2><div class="tbl"><table><thead><tr><th scope="col">Verkäufer</th><th scope="col">Auszahlung</th></tr></thead><tbody><tr><td>Besitzer</td><td>100 % an den Besitzer.</td></tr><tr><td>Mitverwalter</td><td>Standardmäßig 40 % an ihn und 60 % an den Besitzer.</td></tr></tbody></table></div><p>Bei 100 Spielgeld erhält ein verkaufender Mitverwalter 40, der Besitzer 60. Rundungsreste gehen an den Besitzer. Provision und Nachkommastellen stehen in <code>general.yml</code>.</p>
-<h2 data-anchor="wiederholbarkeit">Wiederholbarkeit</h2><p>MySQL speichert Empfänger, Beträge und feste Teilzahlungs-IDs vor dem Aufruf. Ein Retry verwendet dieselben IDs; <code>OK</code> und <code>DUPLIKAT</code> bestätigen dieselbe Zahlung. Eine Teilzahlung kann schon abgeschlossen sein, während die andere nachgeholt wird.</p>
+<section class="page" data-id="besitz" data-title="Teilen und übergeben" data-group="Im Spiel">
+<h1>Teilen und übergeben</h1>
+<p class="lead">Eine Freigabe lässt dir den Besitz. Bei einer Übergabe erhält der andere Spieler den ganzen Spawner samt Inhalt.</p>
+<h2 data-anchor="mitverwalter">Mitverwalter</h2><p>Sieh den Spawner aus höchstens sechs Blöcken Entfernung an: <code>/easyspawners trust Spielername</code>. Mit <code>untrust</code> entfernst du die Freigabe. Nur der Besitzer ändert Freigaben.</p><div class="callout"><div><strong class="ttl">Was eine Freigabe erlaubt</strong><p>Mitverwalter dürfen stacken, verkaufen und leere Spawner abbauen. Nur der Besitzer darf Beute ins Inventar nehmen oder in die Welt auswerfen. Vertraue deshalb nur Spielern, denen du auch den Spawner selbst anvertrauen möchtest.</p></div></div>
+<h2 data-anchor="umziehen">Umziehen</h2><p>Leere den Speicher. Normaler Abbau nimmt einen Spawner mit; schleichender Abbau den gesamten Stack. Beim Neuplatzieren wird der platzierende Spieler Besitzer.</p>
+<h2 data-anchor="uebersicht-und-uebergabe">Besitz an Alex übergeben</h2><p>Mit <code>/es list</code> findest du deine Spawner, zwölf pro Seite. Bei geladenen Spawnern ergänzt sie den aktuellen Arbeitsspeicherstand. Werte ungeladener Spawner sind der letzte gespeicherte Stand. Die Liste lädt keine Chunks und erzeugt keinen Loot.</p><p>Schau aus höchstens sechs Blöcken Entfernung auf deinen Spawner und gib <code>/es transfer Alex</code> ein. Mit <code>/es transfer cancel</code> ziehst du das Angebot zurück.</p><p>Alex muss online sein, Spawner benutzen dürfen und innerhalb von 60 Sekunden am angebotenen Spawner <code>/easyspawners accept</code> eingeben. Beide Spieler müssen bei der Annahme noch höchstens acht Blöcke vom Spawner entfernt sein. Schutzplugins werden für beide erneut gefragt. Der Absender muss weiterhin Besitzer sein.</p><p>Die Übergabe umfasst den ganzen Stack, Beute und den bereits angesammelten Anteil am nächsten Item. Alle bisherigen Freigaben werden entfernt; der neue Besitzer legt sie danach selbst fest. Offene Verkäufe, Itemvorgänge, ein veränderter Besitz-/Stack-/Freigabestand oder Speicherfehler verhindern die Übergabe. Produktion darf während eines Angebots weiterlaufen.</p>
+<h2 data-anchor="namen-und-pausen">Namen und Produktionspausen</h2>
+<pre data-lang="cmd">/easyspawners name Farm Nord
+/easyspawners production pause
+/easyspawners production resume
+/easyspawners menu Farm Nord</pre>
+<p>Sieh zum Benennen und Steuern deinen eigenen Spawner an. Namen erlauben 1–32 Buchstaben, Zahlen, Leerzeichen, Punkte, Unterstriche und Bindestriche. <code>/easyspawners name reset</code> entfernt den eigenen Namen. Eine Pause hält Loot, den Anteil am nächsten Item und verbleibende Zykluszeit fest; Fortsetzen holt die Pause nicht nach.</p>
+<p>Das Übersichtsmenü zeigt 36 Spawner-Stacks pro Seite. Mit dem Kopfknopf wechselst du zwischen eigenen und freigegebenen Spawnern; der Uhrknopf aktualisiert die Seite. Die Suche vergleicht Namen und technische Typkennungen, etwa <code>zombie</code> oder <code>cave_spider</code>, ohne Beachtung der Großschreibung. Ein Klick nennt den Standort im Chat. Bist du höchstens acht Blöcke entfernt, kann der Klick nach erneuter Rechte- und Schutzprüfung auch das lokale Spawner-Menü öffnen.</p>
+
+</section>
+
+<section class="page" data-id="economy" data-group="Im Spiel" data-title="Verkauf und Provision"><h1>Verkauf und Provision</h1><p class="lead">Verkaufst du als Besitzer, bekommst du den ganzen Erlös. Verkauft ein Mitverwalter, erhält er standardmäßig 40 Prozent. Die Auszahlung läuft über EconomySystem.</p>
+<h2 data-anchor="api">Verbindung prüfen</h2>
+<p>Mit <code>/es diagnostics</code> prüfst du die Anbindung. EconomySystem muss die öffentliche <code>EconomyApi</code> mit <code>erstatten</code> und dauerhafter Transaktionskennung bereitstellen. Bei offenen Verkäufen prüfe die <a href="#/betrieb/offene-verkaeufe">Vorgänge</a>, bevor du eingreifst.</p>
+<h2 data-anchor="verteilung">Verteilung</h2><div class="tbl"><table><thead><tr><th scope="col">Verkäufer</th><th scope="col">Auszahlung</th></tr></thead><tbody><tr><td>Besitzer</td><td>100 % an den Besitzer.</td></tr><tr><td>Mitverwalter</td><td>Standardmäßig 40 % an ihn und 60 % an den Besitzer.</td></tr></tbody></table></div><p>Bei 100 Spielgeld erhält ein verkaufender Mitverwalter 40, der Besitzer 60. Das Plugin rundet zuerst den Gesamtbetrag und dann die Provision auf die eingestellten Nachkommastellen ab. Der Besitzer erhält den Rest des Gesamtbetrags. Provision und Nachkommastellen stehen in <code>general.yml</code>.</p>
+<h2 data-anchor="wiederholbarkeit">Wiederholbarkeit</h2><p>MySQL speichert Empfänger, Beträge und feste Teilzahlungs-IDs vor dem Aufruf. Jeder weitere Versuch verwendet dieselben IDs; <code>OK</code> und <code>DUPLIKAT</code> bestätigen dieselbe Zahlung. Eine Teilzahlung kann schon abgeschlossen sein, während die andere nachgeholt wird.</p>
 <h2 data-anchor="shoppreise">Shoppreise</h2><p>Interne Stückpreise sind keine automatische Verbindung zu einem Shop. Andere Ankaufspreise ändern den tatsächlichen Ertrag physisch entnommener Drops. Stimme deine Shops und Lootprofile aufeinander ab.</p>
 </section>
 
-<section class="page" data-id="balancing" data-group="Bedienung" data-title="Balancing und Ertragsrechner"><h1>Balancing und Ertragsrechner</h1><p class="lead">Die Vorgabe sind neun Spielgeld pro Einzelspawner und aktiver Stunde. Kostet ein Rotten Flesh 0,15, entspricht das im Mittel 60 Stück.</p>
-<h2 data-anchor="startwerte">Startwerte</h2><p>Alle Typen zielen auf ähnlichen Stundenwert. Die Menge hängt vom gewichteten mittleren Stückpreis ab. Ein 64er-Stack erreicht rechnerisch 576 Spielgeld pro aktiver Stunde.</p><div class="callout warn"><div><strong class="ttl">Verhältnis zur aktiven Farm</strong><p>Ein gemessener aktiver Stundenverdienst fehlt noch. Das gewünschte Verhältnis von 10–20 % lässt sich deshalb bisher nicht bestätigen. 576 pro Stunde entsprechen diesem Bereich bei etwa 2.880 bis 5.760 aktiver Farmleistung pro Stunde.</p></div></div>
-<h2 data-anchor="rechner">Rechner</h2><div class="wk" id="balanceCalculator"><div class="wk-grid"><div class="wk-field"><label for="hourlyRate">Spielgeld / Spawner / Stunde</label><input id="hourlyRate" type="number" min="0.01" step="0.01" value="9"></div><div class="wk-field"><label for="itemPrice">Preis je Item</label><input id="itemPrice" type="number" min="0.001" step="0.01" value="0.15"></div><div class="wk-field"><label for="stackCount">Enthaltene Spawner</label><input id="stackCount" type="number" min="1" max="4096" value="64"></div><div class="wk-field"><label for="storageHours">Aktive Speicherstunden</label><input id="storageHours" type="number" min="0.01" max="168" value="8"></div></div><output id="balanceResult" class="wk-result" aria-live="polite"></output><p class="wk-note">Rechenhilfe für einen festen Itempreis. Gewichte, Rundung, Cycle-Rest, Pausen und TPS beeinflussen konkrete Zeitfenster.</p></div>
+<section class="page" data-id="balancing" data-group="Im Spiel" data-title="Ertrag berechnen"><h1>Ertrag berechnen</h1><p class="lead">Die Vorgabe sind neun Spielgeld pro Einzelspawner und aktiver Stunde. Kostet ein Stück verrottetes Fleisch 0,15, entspricht das im Mittel 60 Stück.</p>
+<h2 data-anchor="startwerte">Startwerte</h2><p>Alle Typen zielen auf ähnlichen Stundenwert. Die Menge hängt vom gewichteten mittleren Stückpreis ab. Ein 64er-Stack erreicht rechnerisch 576 Spielgeld pro aktiver Stunde.</p>
+<h2 data-anchor="rechner">Rechner</h2><div class="wk" id="balanceCalculator"><div class="wk-grid"><div class="wk-field"><label for="hourlyRate">Spielgeld / Spawner / Stunde</label><input id="hourlyRate" type="number" min="0.01" step="0.01" value="9"></div><div class="wk-field"><label for="itemPrice">Preis je Item</label><input id="itemPrice" type="number" min="0.001" step="0.001" value="0.15"></div><div class="wk-field"><label for="stackCount">Enthaltene Spawner</label><input id="stackCount" type="number" min="1" max="4096" value="64"></div><div class="wk-field"><label for="storageHours">Aktive Speicherstunden</label><input id="storageHours" type="number" step="0.01" min="0.01" max="168" value="8"></div></div><output id="balanceResult" class="wk-result" aria-live="polite"></output><p class="wk-note">Rechenhilfe für einen festen Itempreis. Gewichte, Rundung, angesammelte Bruchteile, Pausen und TPS beeinflussen konkrete Zeitfenster.</p></div>
 <h2 data-anchor="formeln">Formeln</h2><pre data-lang="text" data-file="Rechenweg">Items / Stunde = money-per-hour / gewichteter mittlerer Itempreis\nKapazität = ceil(Items / Stunde × storage-hours) × Stackgröße\nStackwert / Stunde = money-per-hour × Stackgröße</pre>
-<h2 data-anchor="abstimmen">Abstimmen</h2><p>Miss eine aktive Farmstunde. Nimm davon 10–20 % als Ziel für 64 Spawner und teile durch 64. Beobachte die aktiven Blöcke und Geldmenge im Testbetrieb, bevor du die Rate erhöhst.</p>
+<h2 data-anchor="abstimmen">Abstimmen</h2><p>Vergleiche den Erlös im Menü mit dem Preis im Server-Shop. Bei mehreren Beutearten rechne mit dem nach Gewichten gemittelten Stückpreis.</p>
 </section>
 
-<section class="page" data-id="befehle" data-group="Befehlsreferenz" data-title="Befehlsreferenz"><h1>Befehlsreferenz</h1>
+<section class="page" data-id="befehle" data-group="Nachschlagen" data-title="Befehle"><h1>Befehle</h1>
 <p>Für jeden folgenden Unterbefehl kannst du <code>/easyspawners</code> durch <code>/es</code>, <code>/spawners</code> oder <code>/spawner</code> ersetzen. Beispiele: <code>/es menu</code>, <code>/spawners list</code> und <code>/spawner production pause</code>. Rechte, Argumente, Hilfe und TAB-Vorschläge bleiben gleich.</p>
 <!-- SHARED:command-syntax -->
-<h2 data-anchor="lesehilfe-zur-syntax">Lesehilfe zur Syntax</h2>
-<div class="tbl"><table>
-  <thead><tr><th scope="col">Schreibweise</th><th scope="col">Bedeutung</th></tr></thead>
-  <tbody>
-    <tr><td><code>&lt;Wert&gt;</code></td><td>Pflichtangabe. Ersetze den Platzhalter durch den passenden Wert.</td></tr>
-    <tr><td><code>[Wert]</code></td><td>Optionale Angabe. Ohne sie gilt die beim Befehl beschriebene Vorgabe.</td></tr>
-    <tr><td><code>a|b</code></td><td>Wähle eine der angegebenen Alternativen.</td></tr>
-  </tbody>
-</table></div>
-<p>Klammern und senkrechte Striche werden nicht mitgetippt. Im Spiel beginnt ein Befehl mit <code>/</code>; in der Serverkonsole lässt du den Schrägstrich weg. Ob die Konsole einen Befehl ausführen kann, steht bei seiner Beschreibung. Verwende für Spielerargumente den echten Minecraft-Namen, sofern der Befehl nichts anderes beschreibt.</p>
-<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Name, Stichwort oder Version" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p><p class="lead">Hauptbefehl: /easyspawners. Zusätzliche Kurzformen stehen in commands.yml.</p>
+<h2 data-anchor="lesehilfe-zur-syntax">So liest du die Befehle</h2>
+<p>Ersetze <code>&lt;Wert&gt;</code> durch eine Angabe. <code>[Wert]</code> kannst du weglassen. Bei <code>a|b</code> wählst du eine der beiden Möglichkeiten. Tippe die Klammern und den Strich nicht mit. In der Konsole entfällt das führende <code>/</code>.</p>
+<!-- /SHARED:command-syntax --><div class="command-tools" role="search" aria-label="Befehle filtern"><label for="commandFilter">Befehle filtern</label><div class="command-filter-row"><input id="commandFilter" type="search" placeholder="Befehl, Recht oder Stichwort" autocomplete="off" spellcheck="false" aria-controls="commandIndex" aria-describedby="commandFilterHint"><button type="button" id="commandReset">Zurücksetzen</button></div><p id="commandFilterHint">Mehrere Wörter grenzen die Treffer ein.</p><p id="commandCount" role="status"></p></div><p id="commandEmpty" class="empty" hidden>Keine passenden Treffer. Filter zurücksetzen.</p>
 <!-- COMMAND-STANDARD -->
-<p><code>/easyspawners</code> und <code>/easyspawners help [Seite]</code> zeigen die für deine Rechte verfügbaren Befehle, zehn pro Seite. TAB bietet nur erlaubte Befehle und passende Argumente an. Ein Aufruf ohne Unterbefehl führt keine Spielaktion aus.</p>
-<p>Verwaltung: <code>/easyspawners version</code>, <code>/easyspawners reload</code>, <code>/easyspawners diagnostics</code> und <code>/easyspawners update</code>. Der Reload prüft auch die Update-Einstellungen. Ein Download braucht <code>update apply confirm</code>; übernommen wird die JAR beim nächsten normalen Serverstart.</p>
+<p>Mit <code>/easyspawners</code> siehst du die Befehle, die du verwenden darfst. Die Hilfe zeigt zehn Einträge pro Seite. Mit <code>/easyspawners help 2</code> öffnest du die zweite Seite, sofern es eine gibt. Mit <kbd>Tab</kbd> ergänzt du Befehle und Argumente.</p>
 <div class="tbl"><table data-command-index id="commandIndex"><thead><tr><th scope="col">Befehl</th><th scope="col">Wirkung</th><th scope="col">Recht</th><th scope="col">Ausführung</th></tr></thead><tbody>
-<tr><td><code>/easyspawners help [Seite]</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>easyspawners.help</code></td><td>Spiel und Konsole</td></tr>
+<tr><td><code>/easyspawners help [Seite]</code><br>Auch <code>/easyspawners hilfe</code></td><td>Erlaubte Befehle und ihre Verwendung anzeigen.</td><td><code>easyspawners.help</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/easyspawners version</code></td><td>Installierte Plugin-Version anzeigen.</td><td><code>easyspawners.version</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/easyspawners info</code></td><td>Den anvisierten Money-Spawner prüfen.</td><td><code>easyspawners.use</code></td><td>Nur im Spiel</td></tr>
 <tr><td><code>/easyspawners menu [Suche ...]</code></td><td>Eigene und freigegebene Spawner nach Name oder Typ finden.</td><td><code>easyspawners.use</code> und <code>easyspawners.menu</code></td><td>Nur im Spiel</td></tr>
@@ -868,19 +856,12 @@ cat SHA256SUMS.txt</pre>
 <tr><td><code>/easyspawners diagnostics</code></td><td>Betriebszustand und Anbindungen prüfen.</td><td><code>easyspawners.diagnostics</code></td><td>Spiel und Konsole</td></tr>
 <tr><td><code>/easyspawners update [status|check|apply confirm]</code></td><td>Updates prüfen und für den nächsten Start vorbereiten.</td><td><code>easyspawners.update</code></td><td>Spiel und Konsole</td></tr>
 </tbody></table></div>
-<!-- /COMMAND-STANDARD --><p>Alle Einträge sind Unterbefehle von <code>/easyspawners</code>.</p>
+<!-- /COMMAND-STANDARD -->
 <h2 data-anchor="aliase">Aliase</h2><p>Standard: <code>/espawners</code>, <code>/es</code>, <code>/es-version</code>, <code>/es-reload</code>, <code>/es-diagnostics</code>, <code>/es-update</code> sowie längere Varianten. Bereits belegte Aliase werden mit Loghinweis übersprungen. <code>/es-update check</code> entspricht <code>/easyspawners update check</code>.</p>
 <h2 data-anchor="freigabe-eingaben">Freigabe-Eingaben</h2><p>Spielernamen müssen online oder im Servercache bekannt sein. Verwende für andere Spieler eine UUID. Es gibt keine blockierende externe Namensabfrage.</p>
 </section>
 
-<section class="page" data-id="config-uebersicht" data-aliases="konfiguration" data-group="Konfiguration und Rechte" data-title="Dateien und Zuständigkeiten"><h1>Dateien und Zuständigkeiten</h1><p class="lead">Die Einstellungen verteilen sich auf fünf YAML-Dateien im Ordner <code>plugins/EasySpawners/config/</code>.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><a href='#/general-konfiguration'>config/general.yml</a></td><td>MySQL, Produktion, Economy, Updates, Rang-Bündel.</td></tr><tr><td><a href='#/profile'>config/spawners.yml</a></td><td>Mobtypen, Loot, Preise und Stundenraten.</td></tr><tr><td><a href='#/nachrichten'>config/messages.yml</a></td><td>MiniMessage und Prefix.</td></tr><tr><td><a href='#/gui-konfiguration'>config/gui.yml</a></td><td>Titel und Bedienknöpfe.</td></tr><tr><td><a href='#/aliase'>config/commands.yml</a></td><td>Befehlsaliase.</td></tr></tbody></table></div>
-<h2 data-anchor="ergaenzen-und-validieren">Ergänzen und validieren</h2><p>Start und Reload ergänzen fehlende Standardschlüssel. Eigene Werte, Listen und zusätzliche Schlüssel bleiben erhalten. Standardkommentare werden aktualisiert. Erst nach Prüfung von Wertebereichen, Profilen, Materialien und GUI-Plätzen wird der vorbereitete Dateisatz geschrieben.</p><p>Doppelte Schlüssel und ungültiges YAML werden abgewiesen. Geänderte vorhandene Dateien erhalten <code>.vor-config-update.bak</code>. Temporäre Dateien und atomarer Ersatz werden verwendet, soweit das Dateisystem dies unterstützt.</p>
-<h2 data-anchor="reload">Reload</h2><p><code>/easyspawners reload</code> oder <code>/easyspawners-reload</code> lädt Einstellungen und schließt offene Menüs. MySQL, Instanzkennung und Queue-Größe benötigen Neustart. Bei Fehlern bleibt die bisher aktive Konfiguration bestehen.</p>
-<h2 data-anchor="migration">Migration</h2><p>Alte <code>config.yml</code>, <code>messages.yml</code>, <code>gui.yml</code> und <code>spawners.yml</code> direkt im Pluginordner werden bei Bedarf übernommen. MySQL-Schlüssel werden übersetzt. Quellen bleiben als <code>.vor-config-split.bak</code> erhalten. Vorhandene neue Dateien haben Vorrang.</p>
-</section>
-
-<section class="page" data-id="rechte" data-aliases="permissions" data-group="Konfiguration und Rechte" data-title="Berechtigungen"><h1>Berechtigungen</h1><p class="lead">Ein Serverrecht erlaubt einen Befehl. Ob du einen bestimmten Spawner verwalten darfst, hängt zusätzlich von Besitz oder Freigabe ab.</p>
+<section class="page" data-id="rechte" data-aliases="permissions" data-group="Nachschlagen" data-title="Berechtigungen"><h1>Berechtigungen</h1><p class="lead">Ein Serverrecht erlaubt einen Befehl. Ob du einen bestimmten Spawner verwalten darfst, hängt zusätzlich von Besitz oder Freigabe ab.</p>
 <!-- PERMISSION-STANDARD -->
 <p><code>true</code> ist standardmäßig erlaubt, <code>op</code> gilt für Operatoren. Rechte mit <code>false</code> müssen ausdrücklich vergeben werden. Administrative Bündel enthalten keine Schutzumgehung.</p>
 <div class="tbl"><table><thead><tr><th scope="col">Recht</th><th scope="col">Standard</th><th scope="col">Aufgabe</th><th scope="col">Enthaltene Rechte</th></tr></thead><tbody>
@@ -905,7 +886,56 @@ cat SHA256SUMS.txt</pre>
 <p>Für Übergaben reichen Verwaltungsrechte allein ebenfalls nicht: Der Absender muss tatsächlicher Besitzer sein. Nur Administratoren dürfen die gespeicherte Übersicht eines anderen Spielers abfragen.</p>
 </section>
 
-<section class="page" data-id="general-konfiguration" data-group="Konfiguration und Rechte" data-title="Allgemeine Einstellungen"><h1>Allgemeine Einstellungen</h1><p class="lead">In <code>general.yml</code> stehen die MySQL-Verbindung, Serverkennung, Produktionseinstellungen und Wartungsgrenzen.</p>
+<section class="page" data-id="installation" data-group="Einrichtung" data-title="Installation"><h1>Installation</h1><p class="lead">Wähle genau eine JAR für deinen Server. Du brauchst außerdem MySQL und eine passende Version von EconomySystem. Jeder Server erhält eine eigene Instanzkennung.</p>
+<h2 data-anchor="voraussetzungen">Voraussetzungen</h2>
+<div class="tbl"><table>
+  <thead><tr><th scope="col">Server</th><th scope="col">Java</th><th scope="col">JAR</th></tr></thead>
+  <tbody>
+    <tr><td>Paper/Purpur 1.21.8</td><td>21</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/EasySpawners-v0.5.2-paper-1.21.jar"><code>EasySpawners-v0.5.2-paper-1.21.jar</code></a></td></tr>
+    <tr><td>Paper/Purpur 26.1</td><td>25</td><td><a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/EasySpawners-v0.5.2-paper.jar"><code>EasySpawners-v0.5.2-paper.jar</code></a></td></tr>
+  </tbody>
+</table></div><div class="tbl"><table><thead><tr><th scope="col">Komponente</th><th scope="col">Vorgabe</th></tr></thead><tbody><tr><td>Economy</td><td>EconomySystem mit öffentlicher EconomyApi und idempotentem erstatten-Aufruf.</td></tr><tr><td>Datenbank</td><td>MySQL mit eigenem Schema, Benutzer und Passwort.</td></tr></tbody></table></div><p>Prüfe vor der Installation, ob deine EconomySystem-Version dieselbe Paper-Version unterstützt.</p>
+<h2 data-anchor="einrichtung">Einrichtung</h2>
+<ol class="steps">
+  <li><strong>Dateien ablegen</strong>Stoppe den Server und lege die passenden JARs für EasySpawners und EconomySystem in <code>plugins/</code>.</li>
+  <li><strong>Konfiguration erzeugen</strong>Starte den Server einmal. Unter <code>plugins/EasySpawners/config/</code> entstehen fünf Dateien. Solange MySQL noch nicht eingerichtet ist, kann der Start des Plugins hier abbrechen.</li>
+  <li><strong>MySQL einrichten</strong>Stoppe den Server. Trage Host, Datenbank, Benutzer und Passwort unter <code>speicher.mysql</code> in <code>general.yml</code> ein. Die Tabellen legt das Plugin selbst an.</li>
+  <li><strong>Verbindung prüfen</strong>Starte den Server neu. Prüfe das Serverlog und führe <code>/es version</code> und <code>/es diagnostics</code> aus.</li>
+</ol>
+<h2 data-anchor="verbindung">Verbindung</h2><pre data-lang="yaml" data-file="config/general.yml (Auszug)">speicher:
+  typ: mysql
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    datenbank: easyspawners
+    benutzer: easyspawners
+    passwort: 'DEIN_PASSWORT'
+    use-ssl: false
+    pool-max: 4</pre><p>Der Datenbankbenutzer benötigt Lesen, Einfügen, Ändern, Löschen und das Anlegen der Tabellen im EasySpawners-Schema. Beim Ergänzen von Indizes braucht er auch das Recht <code>INDEX</code>.</p>
+<h2 data-anchor="erster-funktionstest">Erster Funktionstest</h2><p>Teste einen Naturspawner: abbauen, platzieren, Aktivität abwarten, GUI öffnen, verkaufen. Prüfe auch Neustart, Mitverwalter-Verkauf und Inventarentnahme. Verwende dafür einen separaten Testserver mit eigener Datenbank.</p>
+<h2 data-anchor="download-pruefen">Downloads mit SHA-256 prüfen</h2>
+<p>Lade die gewählte JAR und <a href="https://github.com/thelightrixx/EasySpawners/releases/download/v0.5.2/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> aus demselben Release in einen eigenen Downloadordner. Die Liste enthält alle Plattform-JARs und das Quellarchiv. Prüfe den Eintrag des genauen Dateinamens, den du installieren willst.</p>
+<p>Führe im Downloadordner den Befehl für dein Betriebssystem aus. Die Beispiele verwenden <code>EasySpawners-v0.5.2-paper.jar</code>; ersetze den Dateinamen durch die gewählte Plattformvariante. Vergleiche den vollständigen ausgegebenen Hash mit dem zugehörigen Eintrag in <code>SHA256SUMS.txt</code>.</p>
+<h3 data-anchor="windows-powershell">Windows PowerShell</h3>
+<pre data-lang="powershell">Get-FileHash -Algorithm SHA256 -LiteralPath .\EasySpawners-v0.5.2-paper.jar
+Get-Content -LiteralPath .\SHA256SUMS.txt</pre>
+<h3 data-anchor="linux">Linux</h3>
+<pre data-lang="shell">sha256sum EasySpawners-v0.5.2-paper.jar
+cat SHA256SUMS.txt</pre>
+<h3 data-anchor="macos">macOS</h3>
+<pre data-lang="shell">shasum -a 256 EasySpawners-v0.5.2-paper.jar
+cat SHA256SUMS.txt</pre>
+<p>Installiere die Datei erst, wenn ihr Hash genau übereinstimmt. Prüfsummen erkennen abweichende Dateien; die Liste muss aus derselben vertrauenswürdigen Release-Quelle stammen.</p>
+</section>
+
+<section class="page" data-id="config-uebersicht" data-aliases="konfiguration" data-group="Einrichtung" data-title="Konfigurationsdateien"><h1>Konfigurationsdateien</h1><p class="lead">Die Einstellungen verteilen sich auf fünf YAML-Dateien im Ordner <code>plugins/EasySpawners/config/</code>.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Datei</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><a href='#/general-konfiguration'>config/general.yml</a></td><td>MySQL, Produktion, Economy, Updates, Rang-Bündel.</td></tr><tr><td><a href='#/profile'>config/spawners.yml</a></td><td>Mobtypen, Loot, Preise und Stundenraten.</td></tr><tr><td><a href='#/nachrichten'>config/messages.yml</a></td><td>MiniMessage und Prefix.</td></tr><tr><td><a href='#/gui-konfiguration'>config/gui.yml</a></td><td>Titel und Bedienknöpfe.</td></tr><tr><td><a href='#/aliase'>config/commands.yml</a></td><td>Befehlsaliase.</td></tr></tbody></table></div>
+<h2 data-anchor="ergaenzen-und-validieren">Ergänzen und validieren</h2><p>Start und Reload ergänzen fehlende Standardschlüssel. Eigene Werte, Listen und zusätzliche Schlüssel bleiben erhalten. Standardkommentare werden aktualisiert. Erst nach Prüfung von Wertebereichen, Profilen, Materialien und GUI-Plätzen wird der vorbereitete Dateisatz geschrieben.</p><p>Doppelte Schlüssel und ungültiges YAML werden abgewiesen. Geänderte vorhandene Dateien erhalten <code>.vor-config-update.bak</code>. Temporäre Dateien und atomarer Ersatz werden verwendet, soweit das Dateisystem dies unterstützt.</p>
+<h2 data-anchor="reload">Reload</h2><p><code>/easyspawners reload</code> oder <code>/easyspawners-reload</code> lädt Einstellungen und schließt offene Menüs. MySQL, Instanzkennung und Queue-Größe benötigen Neustart. Bei Fehlern bleibt die bisher aktive Konfiguration bestehen.</p>
+<h2 data-anchor="migration">Migration</h2><p>Alte <code>config.yml</code>, <code>messages.yml</code>, <code>gui.yml</code> und <code>spawners.yml</code> direkt im Pluginordner werden bei Bedarf übernommen. MySQL-Schlüssel werden übersetzt. Quellen bleiben als <code>.vor-config-split.bak</code> erhalten. Vorhandene neue Dateien haben Vorrang.</p>
+</section>
+
+<section class="page" data-id="general-konfiguration" data-group="Einrichtung" data-title="Server und MySQL"><h1>Server und MySQL</h1><p class="lead">In <code>general.yml</code> stehen die MySQL-Verbindung, Serverkennung, Produktionseinstellungen und Wartungsgrenzen.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p><code>instance-id</code> bleibt gewöhnlich leer. Die automatisch erzeugte <code>instance-id.txt</code> bleibt über Neustarts stabil. Ein geklonter zweiter Server braucht eine andere Kennung. Das Passwort wird nicht in der Diagnose ausgegeben.</p><p>Die Update-Quelle ist auf das öffentliche Repository thelightrixx/EasySpawners eingestellt. Ein leerer Wert deaktiviert die Netzwerkanfragen.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/general.yml" data-source="paper/src/main/resources/config/general.yml"># =========================================================
 # EasySpawners - Allgemeine Konfiguration (Paper)
 # Entwickelt von: lightrixx
@@ -966,7 +996,7 @@ rang-buendel:
 </pre>
 </section>
 
-<section class="page" data-id="profile" data-group="Konfiguration und Rechte" data-title="Lootprofile und Preise"><h1>Lootprofile und Preise</h1><p class="lead">Ein Profil bestimmt den Spawner-Typ, seinen erwarteten Stundenwert und die Auswahl des erzeugten Loots.</p>
+<section class="page" data-id="profile" data-group="Einrichtung" data-title="Loot und Preise"><h1>Loot und Preise</h1><p class="lead">Ein Profil bestimmt den Spawner-Typ, seinen erwarteten Stundenwert und die Auswahl des erzeugten Loots.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p><code>entity</code> benennt den Bukkit-EntityType, <code>money-per-hour</code> den Erwartungswert je Einzelspawner. Jedes Lootmaterial braucht einen positiven Preis und ein relatives Gewicht.</p><p>Silberfischchen haben keinen normalen Itemdrop. Eisennuggets sind ausdrücklich eigener Loot. Alle Startpreise außer dem genannten Rotten-Flesh-Preis sind Vorschläge für deine Shopwirtschaft.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/spawners.yml" data-source="paper/src/main/resources/config/spawners.yml"># Der Zielwert ist der erwartete Verkaufswert bei 20 TPS und dauerhafter
 # Aktivierung. Lootmengen werden aus Zielwert, Gewichten und Stückpreisen abgeleitet.
 # Zombie: bestätigter Shoppreis 0.15 -&gt; 60 Rotten Flesh/Stunde -&gt; 9.00 Spielgeld.
@@ -1023,7 +1053,7 @@ types:
 </pre>
 </section>
 
-<section class="page" data-id="nachrichten" data-group="Konfiguration und Rechte" data-title="Nachrichten und Prefix"><h1>Nachrichten und Prefix</h1><p class="lead">Die Nachrichtenvorlagen nutzen MiniMessage. Du kannst Texte und Farben ändern, während Namen, Mengen und andere eingesetzte Werte als Text erhalten bleiben.</p>
+<section class="page" data-id="nachrichten" data-group="Einrichtung" data-title="Nachrichten"><h1>Nachrichten</h1><p class="lead">Die Nachrichtenvorlagen nutzen MiniMessage. Du kannst Texte und Farben ändern, während Namen, Mengen und andere eingesetzte Werte als Text erhalten bleiben.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Je nach Nachricht sind <code>&lt;amount&gt;</code>, <code>&lt;type&gt;</code>, <code>&lt;count&gt;</code>, <code>&lt;owner&gt;</code>, <code>&lt;version&gt;</code> und weitere benannte Werte verfügbar. Eingesetzte Werte werden als Text behandelt; MiniMessage gestaltet die Vorlage.</p><p>Eigene Listen bleiben vollständig erhalten. Neue Standardzeilen werden daher nicht in eine angepasste Hilfeliste hineingemischt.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/messages.yml" data-source="paper/src/main/resources/config/messages.yml"># =========================================================
 # EasySpawners - Nachrichten (Adventure / MiniMessage)
 # Eigene Werte und Listen bleiben beim Konfigurationsabgleich erhalten.
@@ -1140,7 +1170,7 @@ standard-update: &#x27;&lt;gray&gt;• &lt;green&gt;&lt;befehl&gt;&lt;/green&gt;
 </pre>
 </section>
 
-<section class="page" data-id="gui-konfiguration" data-group="Konfiguration und Rechte" data-title="GUI-Konfiguration"><h1>GUI-Konfiguration</h1><p class="lead">Hier änderst du Titel, Informationstexte, Materialien und Bedienplätze des Spawner-Menüs sowie die Texte der Übersicht. Chatnachrichten stehen in einer eigenen Datei.</p>
+<section class="page" data-id="gui-konfiguration" data-group="Einrichtung" data-title="Menüs anpassen"><h1>Menüs anpassen</h1><p class="lead">Hier änderst du Titel, Informationstexte, Materialien und Bedienplätze des Spawner-Menüs sowie die Texte der Übersicht. Chatnachrichten stehen in einer eigenen Datei.</p>
 <p>Unter <code>loot.owner</code> legst du die Klickhinweise für Besitzer fest. Andere Spieler sehen <code>loot.viewer</code>. Der Platzhalter <code>&lt;amount&gt;</code> zeigt den Bestand dieser Lootart. Unter <code>sale.owner</code> und <code>sale.manager</code> stehen die Texte für den Verkaufsknopf. <code>&lt;seller&gt;</code> ist die eigene Auszahlung, <code>&lt;owner&gt;</code> der Betrag für den Besitzer. Bei einem fehlenden Preis oder einem auf null gerundeten Gesamtbetrag erscheint <code>sale.unavailable</code>.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Die sechs bisherigen Knöpfe bleiben zwischen 45 und 53. Die neuen Kopfknöpfe <code>overview</code> und <code>production</code> liegen zwischen 0 und 8; Platz 4 ist für die Information reserviert. Materialien müssen gültige Items sein. Der Titel versteht <code>&lt;name&gt;</code>, <code>&lt;type&gt;</code>, <code>&lt;page&gt;</code> und <code>&lt;pages&gt;</code>. Die Textlisten unter <code>info</code> und <code>overview</code> verwenden zusätzlich Namen, Standort, Bestand, Kapazität, Füllstand, Wert, Stundenwert und Zustand. Die Bedienplätze der Übersicht sind fest. Spielernamen und Spawnernamen werden als normaler Text eingesetzt.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/gui.yml" data-source="paper/src/main/resources/config/gui.yml"># EasySpawners - Inventar-GUI. Inhalte und Bedienplätze separat von Nachrichten.
 config-version: &#x27;2026-12-12&#x27;
@@ -1235,7 +1265,7 @@ overview:
 </pre>
 </section>
 
-<section class="page" data-id="aliase" data-group="Konfiguration und Rechte" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Lege zusätzliche Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updateverwaltung fest.</p>
+<section class="page" data-id="aliase" data-group="Einrichtung" data-title="Befehlsaliase"><h1>Befehlsaliase</h1><p class="lead">Lege zusätzliche Kurzformen für Hauptbefehl, Version, Reload, Diagnose und Updateverwaltung fest.</p>
 <h2 data-anchor="hinweise">Hinweise</h2><p>Die festen Hauptaliase <code>/es</code>, <code>/spawners</code> und <code>/spawner</code> erreichen alle Unterbefehle. Sie stehen unabhängig von den Listen in <code>commands.yml</code> bereit. Ältere Einträge wie <code>es</code> unter <code>aliases.root</code> dürfen erhalten bleiben; sie werden nicht doppelt registriert.
 </p><p>Die Listen ergänzen weitere Aliase. Erlaubt sind kleine Buchstaben, Ziffern, Unterstriche und Bindestriche. Belegte zusätzliche Namen werden nicht überschrieben. Eine leere Liste deaktiviert nur die zusätzlichen Aliase der Aktion. Änderungen an diesen Listen werden beim Start und beim Plugin-Reload übernommen.</p><h2 data-anchor="vollstaendige-standarddatei">Vollständige Standarddatei</h2><pre data-lang="yaml" data-file="config/commands.yml" data-source="paper/src/main/resources/config/commands.yml"># =========================================================
 # EasySpawners - Befehle und Aliase
@@ -1253,22 +1283,34 @@ aliases:
 </pre>
 </section>
 
-<section class="page" data-id="speicher" data-aliases="speicherung" data-group="Betrieb" data-title="Speicherung und Sicherungen"><h1>Speicherung und Sicherungen</h1><p class="lead">MySQL speichert Spawner, Freigaben, Loot und noch nicht abgeschlossene Verkäufe oder Übergaben.</p>
+<section class="page" data-id="speicher" data-aliases="speicherung" data-group="Betrieb" data-title="Daten und Backups"><h1>Daten und Backups</h1><p class="lead">MySQL speichert Spawner, Freigaben, Loot und noch nicht abgeschlossene Verkäufe oder Übergaben.</p>
 <h2 data-anchor="tabellen">Tabellen</h2><div class="tbl"><table><thead><tr><th scope="col">Tabellen</th><th scope="col">Aufgabe</th></tr></thead><tbody><tr><td>es_spawner, es_stock, es_trust</td><td>Zustand, Lootmengen und Freigaben.</td></tr><tr><td>es_settings</td><td>Eigene Namen und ausdrücklich gesetzte Produktionspausen; fehlende Einträge bedeuten unbenannt und freigegeben.</td></tr><tr><td>es_sale, es_payment</td><td>Verkäufe und feste Teilzahlungen.</td></tr><tr><td>es_transfer</td><td>Vorher-/Nachher-Zustände physischer Übergaben.</td></tr><tr><td>es_meta, es_instance</td><td>Schema und Instanz-Leases.</td></tr></tbody></table></div>
-<h2 data-anchor="speichervertrag">Speichervertrag</h2><p>Eine begrenzte Queue mit einem Worker führt SQL-Aufgaben aus. Der Serverthread wartet nicht blockierend auf Futures. Schreibvorgänge vergleichen Revisionen; Konflikte sperren den Spawner zum Abgleich. Produktion erhält standardmäßig alle fünf Sekunden einen Checkpoint. Ein harter Abbruch kann unbestätigte Produktion verlieren.</p>
+<h2 data-anchor="speichervertrag">Wann gespeichert wird</h2><p>Das Plugin speichert die Produktion standardmäßig alle fünf Sekunden. Wenn gespeicherte und erwartete Version voneinander abweichen, sperrt es den Spawner zum Abgleich. Ein harter Abbruch kann unbestätigte Produktion verlieren.</p>
 <h2 data-anchor="mehrere-server">Mehrere Server</h2><p>Jeder Paper-Server hat eine dauerhafte Instanzkennung. Daten sind nach Instanz und Welt getrennt. Ein Lease verhindert gleichzeitige Schreibzugriffe zweier Prozesse auf dieselbe Instanz.</p><p>Beim Klonen für einen anderen Server entferne dessen kopierte <code>instance-id.txt</code> und leere eine manuell gesetzte Kennung. Bei Wiederherstellung desselben Servers gehören Kennung, Welten und Datenbank zusammen.</p>
 <h2 data-anchor="ausfallverhalten">Ausfallverhalten</h2><p>Blockmarkierungen helfen bei unterbrochener Erstregistrierung. Bereits registrierte, aber fehlende Daten werden nicht als leere neue Spawner angelegt. Während einer Datenbankstörung pausieren betroffene Aktionen und Produktion.</p>
 <h2 data-anchor="verwaltungseinstellungen">Namen und Pausen speichern</h2>
 <p>Änderungen an Namen und Pausen werden erst nach erfolgreicher Datenbankbestätigung im Spiel aktiv. Bei einem Schreibfehler bleibt der vorherige Stand sichtbar und der Spawner wird zum Abgleich gesperrt. Die zusätzliche Tabelle <code>es_settings</code> wird beim Start angelegt; bestehende Spawnerdaten werden nicht ersetzt. Ein Index auf Freigaben beschleunigt die persönliche Übersicht. Alte Journale bleiben lesbar. Datenbank, Welten und Plugin-Daten vor dem Update gemeinsam sichern; ältere Pluginversionen werten Namen und Pausen nicht aus.</p>
+<p>Die <a href="#/betrieb/backups">Backup-Anleitung</a> nennt alle Ordner und Datenbanken, die zusammengehören.</p>
 </section>
 
-<section class="page" data-id="betrieb" data-group="Betrieb" data-title="Betrieb und Updates"><h1>Betrieb und Updates</h1><p class="lead">Sichere Datenbank, Welt und Serverkennung gemeinsam. Nur so passen die platzierten Spawner und die gespeicherten Vorgänge nach einer Wiederherstellung zusammen.</p>
+<section class="page" data-id="betrieb" data-group="Betrieb" data-title="Serverbetrieb"><h1>Serverbetrieb</h1><p class="lead">Sichere Datenbank, Welt und Serverkennung gemeinsam. Nur so passen die platzierten Spawner und die gespeicherten Vorgänge nach einer Wiederherstellung zusammen.</p>
 <h2 data-anchor="backups">Backups</h2><p>Stoppe den Server regulär und sichere Welten, EasySpawners-Schema, Pluginordner inklusive <code>instance-id.txt</code> und die passende EconomySystem-Datenbank gemäß deren Dokumentation. Zugangsdaten bleiben geschützt.</p><p>Automatische YAML-Sicherungen ersetzen kein vollständiges Backup. <code>.pre-boot.bak.1</code> und <code>.pre-boot.bak.2</code> halten zwei Startstände.</p>
 <h2 data-anchor="offene-verkaeufe">Offene Verkäufe</h2><p><code>/easyspawners transactions</code> zeigt offene Vorgänge. Auszahlungen werden mit gespeicherten IDs wiederholt. Verändere ihre IDs und Empfänger nicht manuell. Bei zwei Empfängern kann eine Zahlung bereits bestätigt sein.</p>
-<h2 data-anchor="unklare-item-uebergaben">Unklare Item-Übergaben</h2><p>MySQL und Bukkit-Inventarzugriff können nicht gemeinsam atomar committen. Nach ungünstigem Absturz bleibt ein Übergang zur Prüfung gesperrt. Prüfe Journalbeschreibung, Block und Inventar auf die tatsächlich erfolgte Ausgabe.</p><pre data-lang="cmd" data-file="Manuelle Prüfung">/easyspawners transactions\n/easyspawners resolve VORGANGS-UUID accept confirm\n/easyspawners resolve VORGANGS-UUID rollback confirm</pre>
+<h2 data-anchor="unklare-item-uebergaben">Unklare Item-Übergaben</h2><p>Bei einem Absturz zwischen dem Speichern und der Itemausgabe kann ein Vorgang gesperrt bleiben. Prüfe Journalbeschreibung, Block und Inventar auf die tatsächlich erfolgte Ausgabe.</p><pre data-lang="cmd" data-file="Manuelle Prüfung">/easyspawners transactions\n/easyspawners resolve VORGANGS-UUID accept confirm\n/easyspawners resolve VORGANGS-UUID rollback confirm</pre>
 <p><code>accept</code> bestätigt den Nachher-Zustand, <code>rollback</code> den Vorher-Zustand. Es werden keine Items erneut ausgegeben oder bereits ausgegebene Items entfernt. Ein falscher Entschluss kann Loot verdoppeln oder verlieren. Chunk und Zielblock müssen passend sein.</p>
 <h2 data-anchor="neustart">Neustart</h2><p>Konfiguration wird per Plugin-Reload geladen. JAR-Wechsel, MySQL und Instanzänderung benötigen normalen Neustart. Reguläres Stoppen lässt angenommene Speicheraufträge auslaufen.</p>
 <h2 data-anchor="besitzerindex">Datenbankindex beim Update</h2><p>Beim Start wird der Index <code>es_owner</code> für Instanz, Besitzer und Spawner-ID ergänzt. Der Datenbanknutzer braucht dafür die entsprechenden Indexrechte. Die Spawnerdaten und ihre Transaktionskennungen bleiben erhalten. Die Übersicht selbst arbeitet asynchron, mit begrenzten Seiten und Zeitlimit, ohne Weltzugriffe auf dem Datenbankthread.</p>
+</section>
+
+<section class="page" data-id="updates" data-group="Betrieb" data-title="Updates"><h1>Updates</h1><p class="lead">Du kannst nach Updates suchen, ihren Status ansehen und eine geprüfte JAR für den nächsten Neustart bereitstellen.</p>
+<h2 data-anchor="quelle">Quelle</h2><p>Standardquelle ist <code>thelightrixx/EasySpawners</code>. Du kannst <code>update.github-repository</code> ändern oder leeren; leer bedeutet keine Netzwerkanfrage. Der Updater wählt <code>EasySpawners-VERSION-paper.jar</code> oder <code>EasySpawners-VERSION-paper-1.21.jar</code> passend zur laufenden Variante und prüft <code>SHA256SUMS.txt</code>.</p>
+<h2 data-anchor="kanaele">Kanäle</h2><div class="tbl"><table><thead><tr><th scope="col">Kanal</th><th scope="col">Akzeptierte Versionen</th></tr></thead><tbody><tr><td>Release</td><td>stabil</td></tr><tr><td>RC</td><td>RC und stabil</td></tr><tr><td>Preview</td><td>Preview, RC und stabil</td></tr><tr><td>Beta</td><td>Beta, Preview, RC und stabil</td></tr><tr><td>Alpha</td><td>alle unterstützten Kanäle</td></tr></tbody></table></div>
+<h2 data-anchor="bedienung">Bedienung</h2><pre data-lang="cmd" data-file="Admin">/easyspawners update check
+/easyspawners update status
+/easyspawners update apply confirm</pre>
+<p><code>apply</code> prüft erneut. Größenbegrenzung, SHA256 und Plugin-Metadaten müssen passen. Die Datei landet unter dem installierten Dateinamen im Paper-Update-Ordner. Es gibt keinen automatischen Neustart oder Live-Austausch.</p>
+<h2 data-anchor="release-workflow">Nach dem Neustart</h2>
+<p>Vergleiche <code>/es version</code> mit dem <a href="#/changelog">Changelog</a>. Läuft noch die alte Version, prüfe den Update-Ordner und die Startmeldungen.</p>
 </section>
 
 <section class="page" id="changelogVersions" data-id="changelog" data-group="Betrieb" data-title="Changelog"><h1>Changelog</h1>
@@ -1336,83 +1378,33 @@ aliases:
 </details>
 </section>
 
-<section class="page" data-id="updates" data-group="Betrieb" data-title="Update-Prüfung und Releases"><h1>Update-Prüfung und Releases</h1><p class="lead">Du kannst nach Updates suchen, ihren Status ansehen und eine geprüfte JAR für den nächsten Neustart bereitstellen.</p>
-<h2 data-anchor="quelle">Quelle</h2><p>Standardquelle ist <code>thelightrixx/EasySpawners</code>. Du kannst <code>update.github-repository</code> ändern oder leeren; leer bedeutet keine Netzwerkanfrage. Der Updater wählt <code>EasySpawners-VERSION-paper.jar</code> oder <code>EasySpawners-VERSION-paper-1.21.jar</code> passend zur laufenden Variante und prüft <code>SHA256SUMS.txt</code>.</p>
-<h2 data-anchor="kanaele">Kanäle</h2><div class="tbl"><table><thead><tr><th scope="col">Kanal</th><th scope="col">Akzeptierte Versionen</th></tr></thead><tbody><tr><td>Release</td><td>stabil</td></tr><tr><td>RC</td><td>RC und stabil</td></tr><tr><td>Preview</td><td>Preview, RC und stabil</td></tr><tr><td>Beta</td><td>Beta, Preview, RC und stabil</td></tr><tr><td>Alpha</td><td>alle unterstützten Kanäle</td></tr></tbody></table></div>
-<h2 data-anchor="bedienung">Bedienung</h2><pre data-lang="cmd" data-file="Admin">/easyspawners update check
-/easyspawners update status
-/easyspawners update apply confirm</pre>
-<p><code>apply</code> prüft erneut. Größenbegrenzung, SHA256 und Plugin-Metadaten müssen passen. Die Datei landet unter dem installierten Dateinamen im Paper-Update-Ordner. Es gibt keinen automatischen Neustart oder Live-Austausch.</p>
-<h2 data-anchor="release-workflow">Release-Workflow</h2><p>Der vorbereitete Workflow veröffentlicht erst bei einem Git-Tag, der exakt der POM-Version entspricht. Neue Versionen sind stabil. Ältere Vorabversionen bleiben für den Updater lesbar. Quellcode und Downloads liegen auf <a href="https://github.com/thelightrixx/EasySpawners">GitHub</a>; das Handbuch wird über den Pages-Workflow veröffentlicht.</p>
-</section>
-
-<section class="page" data-id="fehlerbehebung" data-aliases="fehlersuche" data-group="Hilfe" data-title="Fehlerbehebung"><h1>Fehlerbehebung</h1><p class="lead">Prüfe zuerst die Startmeldungen und <code>/easyspawners diagnostics</code>. Bei Verkäufen und Übergaben ist außerdem wichtig, ob noch ein Vorgang offen ist.</p>
-<div class="tbl"><table><thead><tr><th scope="col">Beobachtung</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Start scheitert</td><td>EconomyApi, Java/Paper und MySQL-Zugangsdaten.</td></tr><tr><td>Keine Produktion</td><td>Neu platziert? Spieler in Reichweite? Chunk/Welt aktiv? Speicher frei? Journal gesperrt?</td></tr><tr><td>Abbau verhindert</td><td>Behutsamkeit, leerer Speicher, Rechte, Inventar und Claim-Schutz.</td></tr><tr><td>Mitverwalter kann keine Items nehmen</td><td>Physische Lootausgabe ist dem Besitzer vorbehalten.</td></tr><tr><td>Reload abgelehnt</td><td>YAML/Log prüfen. MySQL, Instanz und Queue brauchen Neustart.</td></tr><tr><td>Alias fehlt</td><td>Ein anderes Plugin kann den Namen belegen; Log prüfen.</td></tr><tr><td>Update nicht eingerichtet</td><td>Ein realer Repository-Slug fehlt noch.</td></tr><tr><td>Nach Absturz gesperrt</td><td>Item-Übergabe mit transactions und Journalbeschreibung prüfen.</td></tr></tbody></table></div>
+<section class="page" data-id="fehlerbehebung" data-aliases="fehlersuche" data-group="Hilfe" data-title="Fehler beheben"><h1>Fehler beheben</h1><p class="lead">Prüfe zuerst die Startmeldungen und <code>/easyspawners diagnostics</code>. Bei Verkäufen und Übergaben ist außerdem wichtig, ob noch ein Vorgang offen ist.</p>
+<div class="tbl"><table><thead><tr><th scope="col">Beobachtung</th><th scope="col">Prüfung</th></tr></thead><tbody><tr><td>Start scheitert</td><td>EconomyApi, Java/Paper und MySQL-Zugangsdaten.</td></tr><tr><td>Keine Produktion</td><td>Prüfe <code>/es info</code>. Eine Pause beendest du als Besitzer mit <code>/es production resume</code>. Prüfe danach <a href="#/produktion">Abstand, Welt und Speicher</a>.</td></tr><tr><td>Abbau verhindert</td><td>Behutsamkeit, leerer Speicher, Rechte, Inventar und Claim-Schutz.</td></tr><tr><td>Mitverwalter kann keine Items nehmen</td><td>Physische Lootausgabe ist dem Besitzer vorbehalten.</td></tr><tr><td>Reload abgelehnt</td><td>YAML/Log prüfen. MySQL, Instanz und Queue brauchen Neustart.</td></tr><tr><td>Alias fehlt</td><td>Ein anderes Plugin kann den Namen belegen; Log prüfen.</td></tr><tr><td>Update nicht eingerichtet</td><td>Prüfe <code>update.github-repository</code> in <code>general.yml</code>. Standard ist <code>thelightrixx/EasySpawners</code>. Ein leerer Eintrag schaltet die Abfrage ab.</td></tr><tr><td>Nach Absturz gesperrt</td><td>Item-Übergabe mit transactions und Journalbeschreibung prüfen.</td></tr></tbody></table></div>
 <h2 data-anchor="diagnose">Diagnose</h2><pre data-lang="cmd" data-file="Befehle">/easyspawners version\n/easyspawners diagnostics\n/easyspawners stats\n/easyspawners transactions</pre><p>Veröffentliche in Fehlerberichten keine Passwörter oder Konfigurationsdateien mit Zugangsdaten.</p>
-<h2 data-anchor="leistung">Leistung</h2><p>Ohne physische Mobproduktion und einzelne Scheduler pro enthaltenem Spawner ist Skalierung vorgesehen. Belastbare Grenzen hängen von aktiven Blöcken, Spielern, Chunkverteilung, TPS und Datenbanklatenz ab. Ein Lasttest mit hunderten oder tausenden Spielern liegt nicht vor.</p>
-<h2 data-anchor="spaetere-funktionen">Spätere Funktionen</h2><p>Upgrades, Hologramme und PlaceholderAPI sind für später vorgesehen. Offline-Produktion ist im aktuellen Konzept deaktiviert.</p>
+<h2 data-anchor="leistung">Die Produktion läuft langsam</h2>
+<p>Vergleiche die aktiven Spawner in <code>/es stats</code> mit der Serverleistung. Sinkt die Tickrate, dauert ein Produktionszyklus länger. Mehr Spieler am selben Block erhöhen den Ertrag nicht.</p>
+<h2 data-anchor="spaetere-funktionen">Nach einer Pause fehlt Beute</h2>
+<p>Für die Zeit mit vollem Speicher, ohne Spieler in Reichweite oder bei ausgeschaltetem Server gibt es keine Nachzahlung.</p>
 </section>
 
 <section class="page" data-id="faq" data-group="Hilfe" data-title="Häufige Fragen">
 <h1>Häufige Fragen</h1>
-<p class="lead">Antworten zu Benutzung und Betrieb. Für konkrete Fehlermeldungen nutze die <a href="#/fehlerbehebung">Fehlerbehebung</a>.</p>
+<p class="lead">Wenn der Spawner leer bleibt oder der Verkauf scheitert, hilft die <a href="#/fehlerbehebung">Fehlersuche</a>.</p>
 <details><summary>Entsteht Loot bei ausgeschaltetem Server?</summary><div><p>Nein. Produktion braucht einen geladenen Chunk und einen Spieler in Reichweite. Es gibt keine Offline-Nachberechnung.</p></div></details>
 <details><summary>Reicht Vault als Wirtschaftsanbindung?</summary><div><p>Nein. EasySpawners verwendet direkt die öffentliche EconomySystem-API und benötigt außerdem MySQL.</p></div></details>
-<details><summary>Wird ein vorbereitetes Update sofort aktiv?</summary><div><p>Nein. Die geprüfte JAR wird für den nächsten normalen Serverstart vorbereitet. Sichere vorher die Daten und folge <a href="#/betrieb">Betrieb und Updates</a>.</p></div></details>
+<details><summary>Wird ein vorbereitetes Update sofort aktiv?</summary><div><p>Nein. Die geprüfte JAR wird für den nächsten normalen Serverstart vorbereitet. Sichere vorher die Daten und folge <a href="#/betrieb">Serverbetrieb</a>.</p></div></details>
 </section>
 
-<!-- SHARED:development-guide -->
-<section class="page" data-id="projektstandard" data-title="Entwicklung" data-group="Projekt">
-<h1>Entwicklung</h1>
-<p><code>common/</code> enthält die Logik ohne Server-API. Die Plattformmodule binden sie an den jeweiligen Server an. Alle Module stehen in <code>pom.xml</code>; <code>scripts/project.json</code> nennt die Module, deren JARs veröffentlicht werden. Fachlich benötigte Zusatzmodule bleiben Teil des jeweiligen Projekts.</p>
-<h2 data-anchor="verbindliche-ablage">Die wichtigsten Dateien</h2>
-<p>Das Offline-Handbuch liegt in <code>docs/index.html</code>. Unter <code>scripts/</code> stehen die Werkzeuge; <code>scripts/project.json</code> nennt Projekt, Repository und Release-Module. <code>target/</code>, <code>dist/</code> und <code>.tools/</code> sind lokale Ausgaben. Auch <code>AGENTS.md</code> bleibt lokal.</p>
-<h2 data-anchor="build-und-pruefung">Bauen</h2>
-<p>Du brauchst JDK 25 oder neuer und Python ab 3.10. Unter Windows startet dieser Befehl alle Prüfungen und baut sämtliche Module:</p>
-<pre data-lang="shell">build_all_jars.bat nobump ci</pre>
-<p>Das Skript findet Maven oder lädt Maven 3.9.11 mit Prüfsummenkontrolle nach <code>.tools/</code>. Unter Linux und macOS kannst du mit installiertem Maven dieselben Schritte ausführen:</p>
-<pre data-lang="shell">python scripts/check-standard.py
-python scripts/check-version.py
-python scripts/check-docs.py
-python -m unittest discover -s scripts -p test_project_tools.py
-mvn -B -ntp clean verify
-python scripts/prepare-release.py</pre>
-<p>Die fertigen JARs, das Quellarchiv und <code>SHA256SUMS.txt</code> liegen danach in <code>dist/</code>. Der Bytecode zielt auf Java 21. Die moderne Paper-Variante braucht trotzdem Java 25, weil der Server das voraussetzt.</p>
-<h2 data-anchor="versionen-und-releases">Eine Version veröffentlichen</h2>
-<p>Ein Build ändert keine Versionsnummer. Für Fehlerkorrekturen und kleine Erweiterungen erhöhen wir Patch, für größere Funktionspakete Minor. Jede Plugin-Reihe behält ihre Hauptnummer. Reine Dokumentations- und Werkzeugpflege braucht keinen Plugin-Release.</p>
-<pre data-lang="shell">powershell -NoProfile -ExecutionPolicy Bypass -File scripts/bump-build.ps1 -Increment patch</pre>
-<p>Danach README, Handbuch und Changelog aktualisieren, vollständig bauen und den Commit nach <code>main</code> pushen. Wenn Build auf Windows und Linux sowie Pages für diesen Commit erfolgreich sind, genau diesen Stand als <code>vMajor.Minor.Patch</code> taggen. GitHub Actions veröffentlicht die JARs und Prüfsummen. Abschließend die Downloads und ihre Metadaten prüfen. Veröffentlichte Versionen werden nicht nachträglich ersetzt.</p>
-<h2 data-anchor="gemeinsamen-standard-pflegen">Die gemeinsame Vorlage pflegen</h2>
-<p>Werkzeuge und Handbuchoberfläche zuerst in PunishSystem ändern. <code>python scripts/sync-standard.py --check</code> zeigt Abweichungen in der gemeinsamen Ablage; <code>--write</code> überträgt die Vorlage. Die gemeinsame Oberfläche und markierte Textbausteine werden identisch übertragen. Plugin-Inhalte, Plattformmodule, Lizenzbedingungen und Versionsnummern bleiben projektspezifisch.</p>
-<p>Die sieben eigenständigen Paper-Plugins verwenden <code>/plugin unterbefehl</code> mit <code>help [Seite]</code>, <code>version</code>, <code>reload</code>, <code>diagnostics</code> und <code>update</code>. PunishSystem behält seine eigenständigen Verwaltungsbefehle, weil <code>/punish</code> Strafvorlagen vorschlägt. Bypässe und Schutzumgehungen gehören nicht in die Verwaltungsbündel.</p>
-<p>Der Abschnitt <code>commands</code> in <code>scripts/project.json</code> beschreibt Namen, Syntax, Rechte, Spielerpflicht und Weiterleitungen der Paper-Plugins. Gemeinsame Java-Vorlagen liegen unter <code>scripts/templates/</code>. <code>sync-standard.py --write</code> überträgt sie und erzeugt den Befehlsindex sowie die README-Einstiege. <code>check-standard.py</code> prüft auch diese Quellen, Rechte, Hilfetexte und Übersichten. Fachlogik und Plattformanbindungen bleiben in den eigenen Modulen.</p>
-<h2 data-anchor="grenzen-der-automatischen-pruefung">Was der Build prüft</h2>
-<p>Der Build prüft Quellen, Tests, Handbuchlinks und fertige Archive. Das ist kein Spielertest: Das Zusammenspiel mit deinen Plugins, vorhandenen Welten und Clients muss auf einem getrennten Server geprüft werden. Die Werkzeuge installieren nichts auf einem laufenden Server.</p>
-</section>
-<!-- /SHARED:development-guide -->
-
-<section class="page" data-id="architektur" data-group="Projekt" data-title="Architektur und Projektstruktur">
-<h1>Architektur und Projektstruktur</h1><p>Die Berechnungen und Speicherung liegen in <code>common</code>. Zwei Paper-Module bauen daraus die JARs für Minecraft 1.21.8 und 26.1.</p>
-<h2 data-anchor="modulgrenze">Module</h2><p><code>common</code> enthält Modelle, Produktion, Verkaufsplanung und SQL. Es hängt nicht von Bukkit oder Paper ab. <code>paper</code> verbindet diese Logik mit Welt, Inventaren und Befehlen. <code>paper-1.21</code> kompiliert dieselben Quellen gegen die ältere API. Installiert wird nur die zum Server passende JAR; sie enthält den gemeinsamen Code bereits.</p>
-<h2 data-anchor="threads">Threads</h2><p>Welt, Spieler und Inventare werden auf dem Serverthread verändert. SQL und Updates haben eigene begrenzte Warteschlangen. Ein Produktionsscheduler betreut alle aktiven Spawner.</p>
-<h2 data-anchor="build">Abhängigkeiten</h2><p>Hikari und der MySQL-Treiber werden mit eigenen Paketnamen eingebettet. Paper-Bibliotheken bleiben außerhalb der JAR. Beide Plattformmodule erzeugen Java-21-Bytecode.</p>
-<h2 data-anchor="referenz">Werkzeuge</h2><p>Die gemeinsamen Build- und Release-Schritte stehen unter <a href="#/projektstandard">Entwicklung</a>. Speicher- und Wiederanlaufregeln findest du unter <a href="#/speicher">Speicherung</a>.</p>
+<section class="page" data-id="projektstandard" data-group="Hilfe" data-title="Downloads" data-aliases="entwicklung architektur referenzabgleich" data-anchor-aliases="bewusste-anpassungen:quellcode build:quellcode build-und-pruefung:quellcode ergebnisse:quellcode fachlicher-inhalt:quellcode gemeinsamen-standard-pflegen:quellcode grenzen-der-automatischen-pruefung:quellcode modulgrenze:quellcode referenz:quellcode testserver:quellcode threads:quellcode verbindliche-ablage:quellcode verifikation:quellcode versionen-und-releases:quellcode versionierung:quellcode">
+<h1>Downloads</h1>
+<p class="lead">Unter <a href="https://github.com/thelightrixx/EasySpawners/releases">Releases auf GitHub</a> findest du die JAR-Dateien und die Prüfsummen für EasySpawners.</p>
+<h2 data-anchor="auswahl">Die richtige Datei wählen</h2>
+<p>Vergleiche deine Serverversion mit den <a href="#/installation">Voraussetzungen</a>. Lies vor einem Wechsel die <a href="#/changelog">Änderungen deiner Version</a> und erstelle eine <a href="#/speicher">Sicherung</a>.</p>
+<h2 data-anchor="quellcode">Quellcode und eigene Builds</h2>
+<p>Die <a href="https://github.com/thelightrixx/EasySpawners#readme">README im Repository</a> erklärt den Build. Für die Installation genügt der passende Download. Beachte beim Weitergeben die <a href="#/lizenz">Lizenzen</a>.</p>
 </section>
 
-<section class="page" data-id="entwicklung" data-group="Projekt" data-title="Entwicklung und Tests">
-<h1>Entwickeln und testen</h1><p>Der vollständige Build und die Veröffentlichung sind unter <a href="#/projektstandard">Entwicklung</a> beschrieben. Diese Seite ergänzt die EasySpawners-spezifischen Tests.</p>
-<h2 data-anchor="build">Build</h2><pre data-lang="shell">build_all_jars.bat nobump ci</pre><p>Der Build prüft beide Paper-Module und ändert keine Version. Für einen kürzeren Entwicklungsdurchlauf kannst du Maven direkt verwenden.</p>
-<h2 data-anchor="ergebnisse">Ergebnisse</h2><p>In <code>dist/</code> liegen beide JARs, das Quellarchiv, Prüfsummen und Release-Hinweise. In der Projektwurzel entstehen lokale JAR-Kopien mit dem Modulnamen in Klammern.</p>
-<h2 data-anchor="versionierung">Versionierung</h2><p>Die Reihe verwendet stabile Versionen im Format <code>v0.Minor.Patch</code>. Der Versionshelfer ändert Maven und Plugin-Metadaten; README und Changelog werden anschließend von Hand angepasst. Das Handbuch wird direkt in <code>docs/index.html</code> gepflegt.</p>
-<h2 data-anchor="testserver">Ein getrennter Testserver</h2><p><code>scripts/dev-test.ps1</code> erwartet eine Paper-JAR und die passende EconomySystem-JAR. Wähle mit <code>-Variant paper</code> oder <code>-Variant paper-1.21</code> den Plugin-Build dazu. Das Skript bereitet einen neuen, leeren Ordner mit Bindung an <code>127.0.0.1:25566</code> vor. Trage dort die Testdatenbank ein. Ein Start benötigt die ausdrückliche EULA-Annahme; vorhandene Server werden nicht zurückgesetzt.</p>
-<h2 data-anchor="verifikation">Was getestet wird</h2><p>JUnit prüft unter anderem Produktion, Verkaufsplanung, Transaktionskennungen, Wiederanlauf und Konfigurationsübernahmen. SQL-Tests verwenden H2 im MySQL-Modus. Für echtes MySQL, EconomySystem, Minecraft-Ereignisse und Claim-Plugins ist zusätzlich ein gemeinsamer Testserver nötig.</p>
-</section>
-
-<section class="page" data-id="referenzabgleich" data-group="Projekt" data-title="Abgleich mit PunishSystem">
-<h1>Gemeinsame Werkzeuge</h1><p>EasySpawners übernimmt Buildskripte, Versionsregeln und Handbuchoberfläche aus PunishSystem. So lassen sich die Projekte auf dieselbe Weise bauen und pflegen.</p><h2 data-anchor="bewusste-anpassungen">Was EasySpawners selbst benötigt</h2><p>Die Module sind <code>common</code>, <code>paper</code> und <code>paper-1.21</code>. Velocity und Bridges gehören nicht dazu. Für Spawner und Auszahlungen benötigt EasySpawners stattdessen MySQL und die öffentliche EconomySystem-API.</p><h2 data-anchor="fachlicher-inhalt">Was gemeinsam gepflegt wird</h2><p><code>scripts/check-standard.py</code> prüft die gemeinsamen Dateien und die Oberfläche. Die Spawner-Regeln, Konfiguration und Texte bleiben in diesem Repository. Einzelheiten zum Übertragen der Vorlage stehen unter <a href="#/projektstandard/gemeinsamen-standard-pflegen">Entwicklung</a>.</p>
-</section>
-
-<section class="page" data-id="lizenz" data-anchor-aliases="mit-lizenz:plugin stand:" data-aliases="projekt" data-group="Projekt" data-title="Lizenzen">
+<section class="page" data-id="lizenz" data-anchor-aliases="mit-lizenz:plugin stand:" data-aliases="projekt" data-group="Hilfe" data-title="Lizenzen">
 <h1>Lizenzen</h1>
 <p class="lead">Plugin, Handbuchoberfläche und Schriften haben die folgenden Lizenzbedingungen. Die vollständigen Texte sind auch offline enthalten.</p>
 <h2 data-anchor="plugin">Plugin und Quellcode</h2>
@@ -1756,7 +1748,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </div></details>
 <!-- /SHARED:font-licenses -->
 </section>
-</main>
+
+  </main>
 
   <aside class="toc" id="toc" aria-label="Auf dieser Seite"></aside>
 </div>
@@ -1996,6 +1989,81 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       g.items.map(function (p) { return '<a href="#/' + p.id + '" data-p="' + p.id + '">' + esc(p.title) + '</a>'; }).join('') + '</div></details>';
   }).join('');
 
+  /* Die Navigation liegt auf kleinen Bildschirmen über dem Text. */
+  var compact = window.matchMedia('(max-width:860px)');
+  var grip = document.createElement('div');
+  var widthKey = root.dataset.project + '-sidebar';
+  var preferred = 272, minimum = 212, maximum = 440;
+  grip.className = 'sidebar-grip';
+  grip.tabIndex = 0;
+  grip.role = 'separator';
+  grip.setAttribute('aria-orientation', 'vertical');
+  grip.setAttribute('aria-controls', 'sidebar');
+  grip.setAttribute('aria-label', 'Breite der Navigation');
+  grip.title = 'Ziehen oder Pfeiltasten zum Ändern der Breite. Doppelklick für Standardbreite.';
+  sidebar.after(grip);
+  try {
+    var saved = Number(localStorage.getItem(widthKey));
+    if (saved >= minimum && saved <= maximum) preferred = saved;
+  } catch (e) { /* Lokaler Speicher ist optional. */ }
+  function resizeNav(px) {
+    var width = Math.max(minimum, Math.min(maximum, Math.round(px)));
+    root.style.setProperty('--sidebar-w', width + 'px');
+    grip.setAttribute('aria-valuemin', minimum);
+    grip.setAttribute('aria-valuemax', maximum);
+    grip.setAttribute('aria-valuenow', width);
+    grip.setAttribute('aria-valuetext', width + ' Pixel');
+    return width;
+  }
+  function saveNav(px) {
+    preferred = resizeNav(px);
+    try { localStorage.setItem(widthKey, String(preferred)); } catch (e) { /* Nur für diese Ansicht. */ }
+  }
+  resizeNav(preferred);
+  var offsetX = 0;
+  grip.addEventListener('pointerdown', function (e) {
+    if (!e.isPrimary || e.button !== 0) return;
+    e.preventDefault();
+    grip.focus({ preventScroll: true });
+    offsetX = e.clientX - sidebar.getBoundingClientRect().right;
+    grip.setPointerCapture(e.pointerId);
+    grip.classList.add('dragging');
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (grip.hasPointerCapture(e.pointerId)) resizeNav(e.clientX - offsetX);
+  });
+  grip.addEventListener('pointerup', function (e) {
+    if (grip.hasPointerCapture(e.pointerId)) saveNav(e.clientX - offsetX);
+  });
+  grip.addEventListener('lostpointercapture', function () {
+    grip.classList.remove('dragging');
+    resizeNav(preferred);
+  });
+  grip.addEventListener('dblclick', function () { saveNav(272); });
+  grip.addEventListener('keydown', function (e) {
+    var sizes = { ArrowLeft: preferred - 12, ArrowRight: preferred + 12, Home: minimum, End: maximum, Enter: 272 };
+    if (!Object.prototype.hasOwnProperty.call(sizes, e.key)) return;
+    e.preventDefault();
+    saveNav(sizes[e.key]);
+  });
+  /* Schmale Seiten zeigen die Spalten untereinander. Die echten Überschriften
+     bleiben für Hilfstechniken und die Druckansicht erhalten. */
+  $$('.tbl table').forEach(function (table) {
+    if (!table.tHead || table.tHead.rows.length !== 1) return;
+    var labels = Array.from(table.tHead.rows[0].cells, function (cell) { return cell.textContent.trim(); });
+    Array.from(table.tBodies).forEach(function (body) {
+      Array.from(body.rows).forEach(function (row) {
+        var index = 0;
+        Array.from(row.cells).forEach(function (cell) {
+          var label = labels.slice(index, index + cell.colSpan).filter(Boolean).join(' / ');
+          if (index && label) cell.dataset.label = label;
+          index += cell.colSpan;
+        });
+      });
+    });
+    table.classList.add('stack-table');
+  });
+
   /* ---------- Vor / Zurück ---------- */
   pages.forEach(function (p, i) {
     var prev = pages[i - 1], next = pages[i + 1];
@@ -2006,7 +2074,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     p.el.insertAdjacentHTML('beforeend', html);
   });
   var projectName = document.documentElement.getAttribute('data-project');
-  $('#main').insertAdjacentHTML('beforeend', '<div class="foot">' + esc(projectName) + ' Handbuch ' + esc($('.ver').textContent) + ' · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '">Quellcode</a> · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '/releases">Downloads</a> · <a href="#/ueberblick">Offline lesen</a></div>');
+  $('#main').insertAdjacentHTML('beforeend', '<div class="foot">' + esc(projectName) + ' Handbuch ' + esc($('.ver').textContent) + ' · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '">Quellcode</a> · <a href="https://github.com/thelightrixx/' + escAttr(projectName) + '/releases">Downloads</a> · <a href="#/ueberblick/offline">Offline lesen</a></div>');
 
   /* ---------- Inhaltsverzeichnis ---------- */
   var toc = $('#toc');
@@ -2116,7 +2184,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       localToc = document.createElement('details');
       localToc.className = 'page-toc';
       localToc.innerHTML = '<summary>Auf dieser Seite</summary><div><div class="page-toc-controls"></div><nav aria-label="Abschnitte dieser Seite"></nav></div>';
-      var intro = $('.hero', p.el) || $('.lead', p.el) || $('h1', p.el);
+      var intro = $('.doc-meta', p.el) || $('h1 + .lead', p.el) || $('h1', p.el);
       intro.insertAdjacentElement('afterend', localToc);
     }
     if (localToc) {
@@ -2168,6 +2236,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   }
   var requestSpy = onScrollRaf(spy);
+  var layoutObserver = new ResizeObserver(requestSpy);
+  layoutObserver.observe($('#main'));
+  layoutObserver.observe(toc);
   function unlock() {
     if (lockAnchor) { lockAnchor = null; requestSpy(); }
   }
@@ -2182,6 +2253,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   /* ---------- Routing ---------- */
   var current = null;
   function closeNav() {
+    if (compact.matches && sidebar.contains(document.activeElement)) menuBtn.focus({ preventScroll: true });
     document.body.classList.remove('nav-open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.setAttribute('aria-label', 'Navigation öffnen');
@@ -2259,7 +2331,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
       var cur = $('a[aria-current]', sidebar);
       if (cur) cur.closest('details').open = true;
-      if (cur && cur.scrollIntoView) { cur.scrollIntoView({ block: 'nearest', behavior: 'auto' }); }
+      if (cur) {
+        var item = cur.getBoundingClientRect(), box = sidebar.getBoundingClientRect();
+        if (item.top < box.top || item.bottom > box.bottom) sidebar.scrollTop += item.top - box.top - box.height / 2;
+      }
       showPage(p);
       $('#main').focus({ preventScroll: true });
       goAnchor(p, anchor, true);
@@ -2288,8 +2363,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   menuBtn.addEventListener('click', function () {
     var open = document.body.classList.toggle('nav-open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) $('a[aria-current]', sidebar).focus({ preventScroll: true });
     menuBtn.setAttribute('aria-label', open ? 'Navigation schließen' : 'Navigation öffnen');
   });
+  compact.addEventListener('change', closeNav);
   $('#scrim').addEventListener('click', closeNav);
   $('.skip').addEventListener('click', function (e) {
     e.preventDefault();
@@ -2467,6 +2544,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (s && s.scrollIntoView) s.scrollIntoView({ block: 'nearest', behavior: smooth && motion.matches ? 'smooth' : 'auto' });
   }
   function openSearch() {
+    closeNav();
     lastFocus = document.activeElement;
     overlay.classList.add('on');
     overlay.inert = false;
@@ -2533,7 +2611,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       var name = $('td:first-child code', row).textContent;
       var card = cards[name];
       var detail = card ? (card.getAttribute('data-alias') || '') + ' ' + (card.getAttribute('data-perm') || '') + ' ' + plain(card) : '';
-      return { row: row, text: searchText(row.textContent + ' ' + detail) };
+      return { row: row, text: searchText(plain(row) + ' ' + detail) };
     });
     function filterCommands() {
       var tokens = searchText(field.value).split(/\s+/).filter(Boolean);
@@ -2542,7 +2620,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         entry.row.hidden = !tokens.every(function (token) { return entry.text.indexOf(token) >= 0; });
         if (!entry.row.hidden) count++;
       });
-      $('#commandCount').textContent = count + ' von ' + entries.length + ' Befehlen';
+      $('#commandCount').textContent = count + ' von ' + entries.length + ' Befehlszeilen';
       $('#commandEmpty').hidden = count !== 0;
     }
     field.addEventListener('input', filterCommands);
@@ -2701,13 +2779,40 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function calculate() {
       const rate = Number($('#hourlyRate').value), price = Number($('#itemPrice').value), count = Number($('#stackCount').value), hours = Number($('#storageHours').value);
       const out = $('#balanceResult');
-      if (![rate, price, count, hours].every(value => Number.isFinite(value) && value > 0) || !Number.isInteger(count) || count > 4096 || hours > 168) {
-        out.textContent = 'Bitte positive Zahlen und höchstens 4096 Spawner eintragen.'; return;
+      const invalid = Array.from(calculator.querySelectorAll('input')).map(field => {
+        const bad = !field.value || !field.validity.valid;
+        field.setAttribute('aria-invalid', String(bad));
+        return bad;
+      }).some(Boolean);
+      out.classList.toggle('error', invalid);
+      if (invalid) {
+        out.textContent = 'Prüfe Stundenwert (ab 0,01), Preis (ab 0,001), Anzahl (1–4096, ganzzahlig) und Speicherzeit (0,01–168 Stunden).';
+        return;
       }
-      const items = rate / price;
+      const items = Number((rate / price).toPrecision(16));
+      const capacity = Math.ceil(items * hours) * count;
+      if (capacity > 1000000000 || items * count * 800 / 72000 > 16000) {
+        out.classList.add('error');
+        out.textContent = 'Mit der Standard-Zyklusdauer von bis zu 800 Ticks überschreitet das Profil die Produktions- oder Speichergrenze.';
+        return;
+      }
+      // Die Kapazität wird pro Spawner aufgerundet. Beim Verkauf zählt jedes ganze Item.
+      const unit = Math.round(price * 1000);
+      const cents = Math.floor(capacity * unit / 10);
+      if (!Number.isSafeInteger(capacity * unit)) {
+        out.textContent = 'Der Preis liegt außerhalb des Rechenbereichs.';
+        return;
+      }
+      const commission = Math.floor(cents * 2 / 5);
       out.replaceChildren(node('b', format.format(rate * count) + ' Spielgeld pro aktiver Stunde'));
-      out.append(node('p', format.format(items * count) + ' Items pro Stunde · ' + Math.ceil(items * hours) * count + ' Items Kapazität · ' + format.format(rate * count * hours) + ' Spielgeld bei vollem Speicher.'));
-      out.append(node('p', 'Besitzer verkauft: ' + format.format(rate * count) + ' · Mitverwalter verkauft: ' + format.format(rate * count * .4) + ' für ihn, ' + format.format(rate * count * .6) + ' für den Besitzer.'));
+      out.append(node('p', format.format(items * count) + ' Items pro Stunde · ' + capacity.toLocaleString('de-DE') + ' Items Kapazität'));
+      if (!cents) {
+        out.append(node('p', 'Bei zwei Nachkommastellen ist der Verkaufserlös null. Ein Verkauf ist so nicht möglich.'));
+        return;
+      }
+      out.append(node('p', 'Verkauf bei vollem Speicher mit Standardprovision und zwei Nachkommastellen'));
+      out.append(node('p', 'Eigener Verkauf · ' + format.format(cents / 100) + ' für den Besitzer'));
+      out.append(node('p', 'Mitverwalter verkauft · ' + format.format(commission / 100) + ' Provision und ' + format.format((cents - commission) / 100) + ' für den Besitzer'));
     }
     calculator.addEventListener('input', calculate); calculate();
   }
