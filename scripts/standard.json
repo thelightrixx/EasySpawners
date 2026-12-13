@@ -11,8 +11,8 @@
     ".github/workflows/pages.yml": "bc2a93867500e340d1c4e784bb4db3be6979e9f39a0915340ba4a300fbb35720",
     "scripts/build.ps1": "48d9c98e8ac73cb8ea4d0002b89fd63ba1bfe898f347ebb2ff66ed788dcf37b0",
     "scripts/bump-build.ps1": "2878ea64519eaa64adedfe836b2b8e8b48c4a2dbf6acf751674fce7d2684ef35",
-    "scripts/project_tools.py": "d34ec93e122395062be250f87ce9d388623fdda65541e9651ea2ba957fb41965",
-    "scripts/test_project_tools.py": "fd72eab57dd79990947ef3cd53c4fb72be2858130dcd82ea52418759ed7599c6",
+    "scripts/project_tools.py": "5175a418da05c9d4954b43bf92878c77e2e5790240b298e7156486c1579c6474",
+    "scripts/test_project_tools.py": "4807f11882902fdd1255b9c6f4ba5e807ef02f12cccdc07c916b7ea406aa07c6",
     "scripts/check-version.py": "ae131c3228ace7e46f5d3b9755223e0a5ec4ad375e08856a4a6480fec318c397",
     "scripts/check-docs.py": "e5591186e6ba6095b2eef013c8c3ad45e1e6552b42e187e31afd8ee9bf83f0a5",
     "scripts/prepare-release.py": "58d4f3a821f2215827a1d3290e127dbcf150a0ec47726b80cb3f20f5c7609cce",
@@ -29,9 +29,9 @@
     "scripts/templates/UpdateDatei.java.template": "bcf2ee8eb2b2d09e64b71304e26cd01de96d7deebe9e0db92a23e21bf0447c6e",
     "scripts/templates/UpdateReloadTest.java.template": "a846301e4702143fd051d6a7ebfce380f42ff286be173f01c1d631e5c6fd5f17"
   },
-  "handbookCss": "b7161894179447616e0792f4215f0ae896e24d11ec7f93b19446602ba53b6c0f",
+  "handbookCss": "a34e1062b736468f55b9d3dc26827a02dd07a8b4614faffa2e3857400154cb88",
   "handbookBoot": "fb715aea6db8b85cd11d0dd3519be566cacaed820ce455f44d1799b771e75a76",
-  "handbookEngine": "386d4a504e6248602305ccd593ad846eaddc8bddd4363e7182874139a9c40d64",
+  "handbookEngine": "b6f020f682bdcf1ac6f264d3c9ff4095b9eccfd2c8d305dc6b437a89e547c966",
   "handbookFragments": {
     "overview-cards": "125da10eb10313393f2ebd48f7d3a5d7c98fb904faa1a04ae02d062c3963c866",
     "navigation-help": "ffa2e5ba76d0b2588a26684eca01962eec8f793095333451be64e228885bf816",
@@ -40,7 +40,7 @@
     "command-syntax": "68598363cc26d334da83d94e9fb164b676c450df532518ea3406da535d7a5958",
     "development-guide": "2fdf4c21466fdf7e84e08e1cb5733faaec5b9ab78cbf14b41798ac33561e8e37",
     "interface-license": "33ea71e12e8e5e29652d50eb714d045ce8b9190f89896111839edba0e3e2fe55",
-    "font-licenses": "1793e256073db3479c676b0c113d8a91a773b7fee8bf9f600130f5d2dc106515"
+    "font-licenses": "1843ef64b8361a3a37eb1e158d202b95cd210ff4cbb0489c9680b8c3a978038a"
   },
   "readmeFragments": {
     "readme-update-note": "1e13a2359f10ba0db42c7b5cb06ca5c1f45520070e55971a0f4d300d365f3d7a",
